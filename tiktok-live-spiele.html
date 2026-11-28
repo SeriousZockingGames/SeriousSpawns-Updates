@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaktive TikTok-Live-Spiele: Zuschauer spawnen Gegner · SeriousSpawns</title>
+<meta name="description" content="Interaktive Spiele für deinen TikTok-Live und Twitch-Stream: Zuschauer schicken Geschenke, Bits und Likes – und spawnen Gegner, Bosse und Chaos in dein Spiel. Über 30 eigene Spiele plus Spawn-Mods. Für Windows.">
+<link rel="canonical" href="https://seriousspawns.com/tiktok-live-spiele.html">
+<link rel="alternate" hreflang="de" href="https://seriousspawns.com/tiktok-live-spiele.html">
+<link rel="alternate" hreflang="en" href="https://seriousspawns.com/en.html">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="Interaktive TikTok-Live-Spiele – deine Zuschauer spawnen Gegner">
+<meta property="og:description" content="Geschenke = Gegner. Über 30 interaktive Spiele für TikTok LIVE und Twitch.">
+<meta property="og:image" content="https://seriousspawns.com/assets/spot-poster.jpg">
+<meta property="og:url" content="https://seriousspawns.com/tiktok-live-spiele.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Was sind interaktive TikTok-Live-Spiele?","acceptedAnswer":{"@type":"Answer","text":"Spiele, die auf deinen Live reagieren: Wenn Zuschauer ein Geschenk schicken, liken oder einen Chat-Befehl schreiben, passiert im Spiel etwas – zum Beispiel erscheint ein Gegner, ein Boss oder ein Effekt. Bei SeriousSpawns steht dabei der Name des Zuschauers direkt über dem Spawn."}},
+{"@type":"Question","name":"Brauche ich OBS für interaktive TikTok-Spiele?","acceptedAnswer":{"@type":"Answer","text":"Nein. SeriousSpawns läuft mit TikTok LIVE Studio. Die Overlays fügst du als Link ein oder nutzt die virtuelle Kamera. OBS geht natürlich auch."}},
+{"@type":"Question","name":"Muss ich mein TikTok-Passwort eingeben?","acceptedAnswer":{"@type":"Answer","text":"Nein. Für TikTok trägst du nur deinen Benutzernamen ein. Für Twitch meldest du dich direkt bei Twitch an – ohne Passwort im Programm."}},
+{"@type":"Question","name":"Was kostet SeriousSpawns?","acceptedAnswer":{"@type":"Answer","text":"Es gibt eine kostenlose Free-Version. Das TikTok Bundle oder das Twitch Bundle kostet 14,99 € im Monat, beides zusammen 24,99 €. Das Gamer Bundle für Spieler ohne Stream kostet 6,99 €. Alle Abos sind monatlich kündbar."}},
+{"@type":"Question","name":"Funktioniert das auch auf Twitch?","acceptedAnswer":{"@type":"Answer","text":"Ja. Auf Twitch lösen Bits, Abos, Follows, Raids und Kanalpunkte die Spawns aus. Ein Abo zählt wie 500 Bits."}}
+]}</script>
+<style>
+  @font-face { font-family:Bungee; src:url(assets/bungee-latin-400-normal.ttf); font-display:swap }
+  @font-face { font-family:Chakra; src:url(assets/chakra-petch-latin-700-normal.ttf); font-display:swap }
+  :root { --bg:#0b0b10; --panel:#14141c; --line:#262634; --text:#ececf3; --mute:#9a9ab0; --red:#ff2d55; --cyan:#25f4ee; --tw2:#bf94ff }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif }
+  a { color:var(--cyan) }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px }
+  nav { position:sticky; top:0; z-index:10; background:rgba(11,11,16,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line) }
+  nav .wrap { display:flex; align-items:center; gap:12px; height:62px; max-width:1080px }
+  nav img { width:36px; height:36px; border-radius:9px } nav b { font-family:Bungee, sans-serif; font-weight:400; font-size:18px } nav b span { color:var(--red) }
+  nav .grow { flex:1 } nav a.home { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none }
+  .btn { display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,#ff2d55,#ff7a3d); color:#fff; text-decoration:none; font-weight:800; padding:14px 26px; border-radius:12px; box-shadow:0 8px 28px rgba(255,45,85,.35) }
+  .btn.small { padding:9px 16px; font-size:14px; box-shadow:none } .btn.ghost { background:transparent; border:1px solid var(--line); box-shadow:none; color:var(--text) }
+  header { padding:56px 0 30px; background:radial-gradient(600px 400px at 15% 20%, rgba(255,45,85,.22), transparent 70%), radial-gradient(600px 400px at 90% 80%, rgba(145,70,255,.2), transparent 70%) }
+  .kicker { font-family:Chakra, sans-serif; color:var(--cyan); letter-spacing:.14em; text-transform:uppercase; font-size:14px }
+  h1 { font-family:Bungee, sans-serif; font-weight:400; font-size:clamp(30px, 5vw, 48px); line-height:1.08; margin:10px 0 16px } h1 em { font-style:normal; color:var(--red) }
+  h2 { font-family:Bungee, sans-serif; font-weight:400; font-size:clamp(22px, 3.4vw, 30px); line-height:1.15; margin:44px 0 12px }
+  h3 { margin:0 0 4px; font-size:18px }
+  .lead { font-size:19px; color:#cfcfe0 } p, li { color:#d4d4e2 }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 6px }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px } .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px } .card p { margin:0; font-size:15px; color:#c4c4d4 }
+  ol.steps { padding-left:22px } ol.steps li { margin:6px 0 }
+  table { width:100%; border-collapse:collapse; font-size:15px } th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line) } th { color:var(--mute); font-weight:600 }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin:10px 0 } summary { cursor:pointer; font-weight:700 } details p { margin:8px 0 0 }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--mute); font-size:14px; margin-top:56px } footer .wrap { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; max-width:1080px } footer a { color:var(--mute) }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="home" href="./"><img src="assets/logo.png" alt="SeriousSpawns Logo"><b>Serious<span>Spawns</span></b></a><span class="grow"></span>
+  <a href="en.html" hreflang="en" style="color:var(--mute);text-decoration:none;font-size:15px">English</a>
+  <a class="btn small" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.7/SeriousSpawns-Setup-0.4.7.exe">⬇ Download</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="kicker">TikTok LIVE · Twitch · Windows</div>
+  <h1>Interaktive <em>TikTok-Live-Spiele</em>: Deine Zuschauer spawnen Gegner</h1>
+  <p class="lead">Mit SeriousSpawns wird dein Live zum Spiel für alle: Eine Rose schickt einen Gegner, eine Galaxy einen Boss, Likes lassen es regnen. Der Name des Zuschauers steht direkt über seinem Spawn – so will jeder mitmachen.</p>
+  <div class="cta"><a class="btn" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.7/SeriousSpawns-Setup-0.4.7.exe">🎁 7 Tage Pro gratis testen</a><a class="btn ghost" href="./#spiele">Alle Spiele ansehen</a></div>
+  <p style="color:var(--mute);font-size:14px">Kostenlose Free-Version · kein TikTok-Passwort nötig · läuft mit TikTok LIVE Studio und OBS</p>
+</div></header>
+
+<main class="wrap">
+  <h2>Was sind interaktive TikTok-Live-Spiele?</h2>
+  <p>Bei einem interaktiven Live-Spiel spielst du nicht allein: Deine Zuschauer greifen ein. Jedes TikTok-Geschenk, jeder Like und jeder Chat-Befehl löst etwas im Spiel aus – einen Gegner, einen Boss, ein Hindernis oder einen Helfer. Auf Twitch funktioniert das genauso mit Bits, Abos, Follows, Raids und Kanalpunkten.</p>
+  <p>Das macht Lives spannender, die Zuschauer bleiben länger, und weil jeder Spawn seinen Namen trägt, wollen sie selbst ins Spiel. SeriousSpawns ist die Software dafür: eigene Spiele, Spawn-Mods für bekannte Spiele und alle Overlays in einem Programm.</p>
+
+  <h2>Über 30 eigene Spiele – gebaut für Lives</h2>
+  <div class="grid">
+    <div class="card"><h3>Boxchaos</h3><p>Bau die Box voll – deine Zuschauer werfen Blöcke, Drachen und Diamanten hinein.</p></div>
+    <div class="card"><h3>Steps</h3><p>Die Treppe zur Himmelspforte mit Superkräften, geheimen Welten und Bossfights.</p></div>
+    <div class="card"><h3>Go-Karts</h3><p>Kart-Rennen gegen KI-Fahrer auf 8 Strecken – der Chat schießt dich von der Piste.</p></div>
+    <div class="card"><h3>Summit Chaos</h3><p>Mit echter Auto-Physik die Bergstraße hoch, während Zuschauer dich bremsen.</p></div>
+    <div class="card"><h3>Stop the Train</h3><p>Bring den Güterzug ans Ziel – der Chat wirft Autos, Panzer und Kühe auf die Gleise.</p></div>
+    <div class="card"><h3>Strike Chaos</h3><p>3D-Bowling mit echter Physik – und Zuschauern, die mitspielen.</p></div>
+  </div>
+  <p>Dazu Horror wie <b>Silence!</b>, Geschicklichkeit wie <b>Himmelsleiter</b> und <b>Under Construction</b>, Brettspiel-Duelle mit <b>Fluch nicht</b> und viele mehr. <b>Dosenwerfen</b> und <b>Golden Feather</b> spielst du schon in der Free-Version. <a href="./#spiele">Zur kompletten Spieleliste →</a></p>
+
+  <h2>Spawn-Mods für bekannte Spiele</h2>
+  <p>Du willst lieber ein bekanntes Spiel streamen? Im Reiter „Mods“ verbindet SeriousSpawns deine Zuschauer auch mit Spielen wie <a href="anleitung/minecraft.html">Minecraft</a> und <a href="anleitung/sons-of-the-forest.html">Sons of the Forest</a>: Geschenke spawnen echte Gegner aus dem Spiel, mit Profilbild und Namen des Zuschauers darüber. Weitere Mods kommen laufend dazu.</p>
+
+  <h2>Mehr als Spiele: alles für deinen Live</h2>
+  <ul>
+    <li><b>Overlays</b> für TikTok LIVE Studio und OBS – Trigger-Tafel, Top-Geschenk, Kamerabildrahmen, Ziele, Timer und mehr, alles auf einem frei anordenbaren Hauptoverlay.</li>
+    <li><b>Streamer vs Streamer</b>: Zwei Streamer, ein Rennen – die Zuschauer beider Lives schicken Hilfe oder Angriffe.</li>
+    <li><b>Bildschirm-Effekte, Voice Changer und VTuber-Avatare</b>, ausgelöst durch Geschenke oder Bits.</li>
+    <li><b>Vorlesen (TTS) und eigene Sounds</b> für Chat und Geschenke.</li>
+  </ul>
+
+  <h2>In 5 Minuten live</h2>
+  <ol class="steps">
+    <li><b>Herunterladen und installieren</b> – Windows 10 oder 11.</li>
+    <li><b>TikTok oder Twitch verbinden</b> – bei TikTok nur den Benutzernamen eintragen.</li>
+    <li><b>Spiel wählen</b> – mit einem Klick installieren und starten.</li>
+    <li><b>Overlay einbinden</b> – Link in LIVE Studio oder OBS einfügen, oder die virtuelle Kamera nutzen.</li>
+    <li><b>Test-Spawn auslösen</b> – sehen, dass alles ankommt, und live gehen.</li>
+  </ol>
+
+  <h2>Preise</h2>
+  <table>
+    <tr><th>Abo</th><th>Preis</th><th>Für wen</th></tr>
+    <tr><td>Free</td><td>0 €</td><td>Zum Ausprobieren, mit Wasserzeichen</td></tr>
+    <tr><td>TikTok Bundle</td><td>14,99 € / Monat</td><td>TikTok-Live-Streamer</td></tr>
+    <tr><td>Twitch Bundle</td><td>14,99 € / Monat</td><td>Twitch-Streamer</td></tr>
+    <tr><td>TikTok + Twitch Bundle</td><td>24,99 € / Monat</td><td>Wer auf beiden Plattformen streamt</td></tr>
+    <tr><td>Gamer Bundle</td><td>6,99 € / Monat</td><td>Spielen allein oder mit Freunden, ohne Stream</td></tr>
+  </table>
+  <p style="color:var(--mute);font-size:14px">Alle Abos sind monatlich kündbar, Jahresabos sind günstiger. <a href="agb.html">Kauf- und Erstattungsbedingungen</a></p>
+
+  <h2>Häufige Fragen</h2>
+  <details><summary>Brauche ich OBS für interaktive TikTok-Spiele?</summary><p>Nein. SeriousSpawns läuft mit TikTok LIVE Studio. Die Overlays fügst du als Link ein oder nutzt die virtuelle Kamera. OBS geht natürlich auch.</p></details>
+  <details><summary>Muss ich mein TikTok-Passwort eingeben?</summary><p>Nein. Für TikTok trägst du nur deinen Benutzernamen ein. Für Twitch meldest du dich direkt bei Twitch an – ohne Passwort im Programm.</p></details>
+  <details><summary>Funktioniert das auch auf Twitch?</summary><p>Ja. Auf Twitch lösen Bits, Abos, Follows, Raids und Kanalpunkte die Spawns aus. Ein Abo zählt wie 500 Bits.</p></details>
+  <details><summary>Kann ich ein eigenes Spiel für meinen Live bekommen?</summary><p>Ja – schreib an <a href="mailto:support@seriousspawns.com">support@seriousspawns.com</a>. Jedes Spiel wird individuell geplant, daher gibt es den Preis auf Anfrage.</p></details>
+
+  <div class="cta" style="margin-top:34px"><a class="btn" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.7/SeriousSpawns-Setup-0.4.7.exe">🎁 7 Tage Pro gratis – ohne Zahlungsdaten</a></div>
+  <p style="color:var(--mute);font-size:13px">SeriousSpawns ist ein unabhängiges Projekt und nicht mit TikTok oder Twitch verbunden.</p>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 SeriousZocking · SeriousSpawns</span>
+  <span><a href="./">Startseite</a> · <a href="en.html" hreflang="en">English</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB &amp; Erstattung</a></span>
+</div></footer>
+</body>
+</html>
