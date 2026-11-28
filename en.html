@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeriousSpawns – Interactive TikTok LIVE & Twitch Games · Viewers Spawn Enemies</title>
+<meta name="description" content="Interactive games for TikTok LIVE and Twitch: with SeriousSpawns your viewers send gifts, bits and likes to spawn enemies, bosses and chaos into your game. 30+ own games, spawn mods, overlays. Windows.">
+<link rel="canonical" href="https://seriousspawns.com/en.html">
+<link rel="alternate" hreflang="de" href="https://seriousspawns.com/">
+<link rel="alternate" hreflang="en" href="https://seriousspawns.com/en.html">
+<link rel="alternate" hreflang="x-default" href="https://seriousspawns.com/">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="SeriousSpawns – Gift it. Spawn it.">
+<meta property="og:description" content="Your TikTok LIVE and Twitch viewers control your game. 30+ interactive games.">
+<meta property="og:image" content="https://seriousspawns.com/assets/spot-poster.jpg">
+<meta property="og:url" content="https://seriousspawns.com/en.html">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What are interactive TikTok LIVE games?","acceptedAnswer":{"@type":"Answer","text":"Games that react to your live stream: when viewers send a gift, like or type a chat command, something happens in the game – an enemy, a boss or an effect appears. In SeriousSpawns the viewer's name is shown right above their spawn."}},
+{"@type":"Question","name":"Do I need OBS?","acceptedAnswer":{"@type":"Answer","text":"No. SeriousSpawns works with TikTok LIVE Studio. Add the overlays as a link or use the virtual camera. OBS works too."}},
+{"@type":"Question","name":"Do I have to enter my TikTok password?","acceptedAnswer":{"@type":"Answer","text":"No. For TikTok you only enter your username. For Twitch you log in directly with Twitch."}},
+{"@type":"Question","name":"How much does SeriousSpawns cost?","acceptedAnswer":{"@type":"Answer","text":"There is a free version. The TikTok Bundle or Twitch Bundle costs €14.99 per month, both together €24.99. The Gamer Bundle for playing without streaming costs €6.99. All subscriptions can be cancelled monthly."}}
+]}</script>
+<style>
+  @font-face { font-family:Bungee; src:url(assets/bungee-latin-400-normal.ttf); font-display:swap }
+  @font-face { font-family:Chakra; src:url(assets/chakra-petch-latin-700-normal.ttf); font-display:swap }
+  :root { --bg:#0b0b10; --panel:#14141c; --line:#262634; --text:#ececf3; --mute:#9a9ab0; --red:#ff2d55; --cyan:#25f4ee; --tw2:#bf94ff }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif }
+  a { color:var(--cyan) }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px }
+  nav { position:sticky; top:0; z-index:10; background:rgba(11,11,16,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line) }
+  nav .wrap { display:flex; align-items:center; gap:12px; height:62px; max-width:1080px }
+  nav img { width:36px; height:36px; border-radius:9px } nav b { font-family:Bungee, sans-serif; font-weight:400; font-size:18px } nav b span { color:var(--red) }
+  nav .grow { flex:1 } nav a.home { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none }
+  .btn { display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,#ff2d55,#ff7a3d); color:#fff; text-decoration:none; font-weight:800; padding:14px 26px; border-radius:12px; box-shadow:0 8px 28px rgba(255,45,85,.35) }
+  .btn.small { padding:9px 16px; font-size:14px; box-shadow:none } .btn.ghost { background:transparent; border:1px solid var(--line); box-shadow:none; color:var(--text) }
+  header { padding:56px 0 30px; background:radial-gradient(600px 400px at 15% 20%, rgba(255,45,85,.22), transparent 70%), radial-gradient(600px 400px at 90% 80%, rgba(145,70,255,.2), transparent 70%) }
+  .kicker { font-family:Chakra, sans-serif; color:var(--cyan); letter-spacing:.14em; text-transform:uppercase; font-size:14px }
+  h1 { font-family:Bungee, sans-serif; font-weight:400; font-size:clamp(30px, 5vw, 48px); line-height:1.08; margin:10px 0 16px } h1 em { font-style:normal; color:var(--red) }
+  h2 { font-family:Bungee, sans-serif; font-weight:400; font-size:clamp(22px, 3.4vw, 30px); line-height:1.15; margin:44px 0 12px }
+  h3 { margin:0 0 4px; font-size:18px }
+  .lead { font-size:19px; color:#cfcfe0 } p, li { color:#d4d4e2 }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 6px }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px } .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px } .card p { margin:0; font-size:15px; color:#c4c4d4 }
+  ol.steps { padding-left:22px } ol.steps li { margin:6px 0 }
+  table { width:100%; border-collapse:collapse; font-size:15px } th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line) } th { color:var(--mute); font-weight:600 }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin:10px 0 } summary { cursor:pointer; font-weight:700 } details p { margin:8px 0 0 }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--mute); font-size:14px; margin-top:56px } footer .wrap { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; max-width:1080px } footer a { color:var(--mute) }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="home" href="./"><img src="assets/logo.png" alt="SeriousSpawns logo"><b>Serious<span>Spawns</span></b></a><span class="grow"></span>
+  <a href="./" hreflang="de" style="color:var(--mute);text-decoration:none;font-size:15px">Deutsch</a>
+  <a class="btn small" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.7/SeriousSpawns-Setup-0.4.7.exe">⬇ Download</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="kicker">TikTok LIVE · Twitch · Windows</div>
+  <h1>Interactive <em>TikTok LIVE games</em>: your viewers spawn the enemies</h1>
+  <p class="lead">SeriousSpawns turns your live stream into a game everyone plays: a Rose sends an enemy, a Galaxy sends a boss, likes make it rain. The viewer's name appears right above their spawn – so everyone wants in.</p>
+  <div class="cta"><a class="btn" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.7/SeriousSpawns-Setup-0.4.7.exe">🎁 Try Pro free for 7 days</a><a class="btn ghost" href="./#spiele">See all games</a></div>
+  <p style="color:var(--mute);font-size:14px">Free version available · no TikTok password needed · works with TikTok LIVE Studio and OBS</p>
+</div></header>
+
+<main class="wrap">
+  <h2>What are interactive TikTok LIVE games?</h2>
+  <p>In an interactive live game you are not playing alone – your viewers take part. Every TikTok gift, like and chat command triggers something in the game: an enemy, a boss, an obstacle or a helper. On Twitch it works the same way with bits, subs, follows, raids and channel points.</p>
+  <p>Streams get more exciting, viewers stay longer, and because every spawn carries their name, they want to be part of it. SeriousSpawns is the software for exactly that: its own games, spawn mods for well-known games and all the overlays you need – in one program.</p>
+
+  <h2>30+ games built for live streams</h2>
+  <div class="grid">
+    <div class="card"><h3>Boxchaos</h3><p>Fill the box – your viewers throw in blocks, dragons and diamonds.</p></div>
+    <div class="card"><h3>Steps</h3><p>Climb the stairs to heaven's gate with superpowers, secret worlds and boss fights.</p></div>
+    <div class="card"><h3>Go-Karts</h3><p>Kart racing against AI drivers on 8 tracks – while chat knocks you off the road.</p></div>
+    <div class="card"><h3>Summit Chaos</h3><p>Drive up the mountain road with real car physics while viewers slow you down.</p></div>
+    <div class="card"><h3>Stop the Train</h3><p>Get the freight train to the station – chat throws cars, tanks and cows on the tracks.</p></div>
+    <div class="card"><h3>Strike Chaos</h3><p>3D bowling with real physics – and viewers who play along.</p></div>
+  </div>
+  <p>Plus horror like <b>Silence!</b>, skill games like <b>Himmelsleiter</b> and <b>Under Construction</b>, board-game duels in <b>Fluch nicht</b> and many more. <b>Dosenwerfen</b> and <b>Golden Feather</b> are playable in the free version.</p>
+
+  <h2>Spawn mods for well-known games</h2>
+  <p>Prefer streaming a game everyone knows? The "Mods" tab connects your viewers to games like Minecraft and Sons of the Forest: gifts spawn real enemies from the game, with the viewer's profile picture and name above them. More mods are added regularly.</p>
+
+  <h2>Everything else your stream needs</h2>
+  <ul>
+    <li><b>Overlays</b> for TikTok LIVE Studio and OBS – trigger board, top gift, camera frame, goals, timers and more on one freely arrangeable main overlay.</li>
+    <li><b>Streamer vs Streamer</b>: two streamers, one race – viewers of both lives send help or attacks.</li>
+    <li><b>Screen effects, voice changer and VTuber avatars</b> triggered by gifts or bits.</li>
+    <li><b>Text-to-speech and custom sounds</b> for chat and gifts.</li>
+  </ul>
+
+  <h2>Live in 5 minutes</h2>
+  <ol class="steps">
+    <li><b>Download and install</b> – Windows 10 or 11.</li>
+    <li><b>Connect TikTok or Twitch</b> – for TikTok just enter your username.</li>
+    <li><b>Pick a game</b> – install and start it with one click.</li>
+    <li><b>Add the overlay</b> – paste the link into LIVE Studio or OBS, or use the virtual camera.</li>
+    <li><b>Send a test spawn</b> – check everything arrives, then go live.</li>
+  </ol>
+  <p style="color:var(--mute);font-size:14px">Note: the app is currently mostly in German; English is being added step by step.</p>
+
+  <h2>Pricing</h2>
+  <table>
+    <tr><th>Plan</th><th>Price</th><th>For</th></tr>
+    <tr><td>Free</td><td>€0</td><td>Trying it out, with watermark</td></tr>
+    <tr><td>TikTok Bundle</td><td>€14.99 / month</td><td>TikTok LIVE streamers</td></tr>
+    <tr><td>Twitch Bundle</td><td>€14.99 / month</td><td>Twitch streamers</td></tr>
+    <tr><td>TikTok + Twitch Bundle</td><td>€24.99 / month</td><td>Streaming on both platforms</td></tr>
+    <tr><td>Gamer Bundle</td><td>€6.99 / month</td><td>Playing solo or with friends, no stream</td></tr>
+  </table>
+  <p style="color:var(--mute);font-size:14px">All subscriptions can be cancelled monthly; yearly plans are cheaper.</p>
+
+  <h2>FAQ</h2>
+  <details><summary>Do I need OBS?</summary><p>No. SeriousSpawns works with TikTok LIVE Studio. Add the overlays as a link or use the virtual camera. OBS works too.</p></details>
+  <details><summary>Do I have to enter my TikTok password?</summary><p>No. For TikTok you only enter your username. For Twitch you log in directly with Twitch.</p></details>
+  <details><summary>Can I get a custom game for my stream?</summary><p>Yes – write to <a href="mailto:support@seriousspawns.com">support@seriousspawns.com</a>. Every game is planned individually, so the price is on request.</p></details>
+
+  <div class="cta" style="margin-top:34px"><a class="btn" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.7/SeriousSpawns-Setup-0.4.7.exe">🎁 7 days of Pro for free – no payment details</a></div>
+  <p style="color:var(--mute);font-size:13px">SeriousSpawns is an independent project and not affiliated with TikTok or Twitch.</p>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 SeriousZocking · SeriousSpawns</span>
+  <span><a href="./" hreflang="de">Deutsch</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Privacy</a> · <a href="agb.html">Terms</a></span>
+</div></footer>
+</body>
+</html>
