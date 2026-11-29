@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sons of the Forest – Guide · SeriousSpawns</title>
+<meta name="description" content="How to set up the SeriousSpawns mod for Sons of the Forest – solo or in co-op with up to 4 streamers. Every streamer gets their own community's spawns right in front of them.">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="canonical" href="https://seriousspawns.com/en/guide/sons-of-the-forest.html">
+<link rel="alternate" hreflang="de" href="https://seriousspawns.com/anleitung/sons-of-the-forest.html">
+<link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/guide/sons-of-the-forest.html">
+<style>
+  @font-face { font-family:Bungee; src:url(../../assets/bungee-latin-400-normal.ttf); font-display:swap }
+  @font-face { font-family:Chakra; src:url(../../assets/chakra-petch-latin-700-normal.ttf); font-display:swap }
+  :root { --bg:#0b0b10; --panel:#14141c; --panel2:#191923; --line:#262634; --text:#ececf3; --mute:#9a9ab0; --red:#ff2d55; --cyan:#25f4ee; --ok:#3ddc84; --tw:#9146ff; --tw2:#bf94ff; --gold:#ffc61f; --blue:#3b8cff }
+  * { box-sizing:border-box }
+  html { scroll-behavior:smooth }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif }
+  a { color:var(--cyan) }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px }
+  nav { position:sticky; top:0; z-index:10; background:rgba(11,11,16,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line) }
+  nav .wrap { display:flex; align-items:center; gap:14px; height:58px }
+  nav img { width:34px; height:34px; border-radius:9px }
+  nav b { font-family:Bungee, sans-serif; font-weight:400; font-size:17px } nav b span { color:var(--red) }
+  nav .grow { flex:1 } nav a.l { color:var(--mute); text-decoration:none; font-size:14px } nav a.l:hover { color:var(--text) }
+  header { padding:54px 0 30px; background:radial-gradient(600px 360px at 10% 10%, rgba(255,45,85,.2), transparent 70%), radial-gradient(520px 340px at 95% 90%, rgba(31,58,36,.55), transparent 70%) }
+  .kicker { font-family:Chakra, sans-serif; color:var(--cyan); letter-spacing:.14em; text-transform:uppercase; font-size:13px }
+  h1 { font-family:Bungee, sans-serif; font-weight:400; font-size:clamp(30px, 5vw, 50px); line-height:1.08; margin:8px 0 14px } h1 em { font-style:normal; color:var(--red) }
+  .lead { font-size:18px; color:#cfcfe0; max-width:720px; margin:0 }
+  h2 { font-family:Chakra, sans-serif; font-size:26px; margin:46px 0 6px; scroll-margin-top:70px } h2 .n { color:var(--red); margin-right:8px }
+  h3 { font-size:18px; margin:22px 0 6px }
+  .sub { color:var(--mute); margin:0 0 18px }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px } .toc a { font-family:Chakra, sans-serif; font-size:13px; text-decoration:none; color:var(--text); border:1px solid var(--line); background:var(--panel); padding:6px 12px; border-radius:30px } .toc a:hover { border-color:var(--red) }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin:14px 0 }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0 } .grid2 .card, .grid3 .card { margin:0 } .grid3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px }
+  ol.steps { list-style:none; counter-reset:s; padding:0; margin:14px 0 }
+  ol.steps > li { counter-increment:s; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px 16px 64px; margin:10px 0; position:relative }
+  ol.steps > li::before { content:counter(s); position:absolute; left:18px; top:12px; font-family:Bungee, sans-serif; font-size:26px; color:var(--red) }
+  ol.steps > li > b:first-child { display:block; font-size:16.5px; margin-bottom:2px }
+  ul { padding-left:20px } li { margin:4px 0 }
+  .note { border-left:4px solid var(--cyan); background:rgba(37,244,238,.06); padding:12px 16px; border-radius:0 12px 12px 0; margin:14px 0 }
+  .warn { border-left-color:var(--gold); background:rgba(255,198,31,.07) }
+  .bad { border-left-color:var(--red); background:rgba(255,45,85,.07) }
+  .tag { font-family:Chakra, sans-serif; font-size:12px; border-radius:6px; padding:2px 8px; margin-left:4px; vertical-align:middle }
+  .t-pro { background:var(--red); color:#fff } .t-test { background:#2a2a38; color:var(--gold) } .t-new { background:var(--gold); color:#1a1400 }
+  code, kbd { font-family:Consolas, monospace; font-size:14px; background:#1e1e2a; border:1px solid var(--line); border-radius:6px; padding:1px 6px }
+  kbd { border-bottom-width:3px }
+  table { width:100%; border-collapse:collapse; font-size:15px } th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top } th { font-family:Chakra, sans-serif; color:var(--mute); font-size:13px; text-transform:uppercase; letter-spacing:.08em }
+  .elite { display:flex; gap:12px; flex-wrap:wrap } .elite div { flex:1; min-width:200px; border-radius:14px; padding:14px 16px; background:var(--panel2); border:1px solid var(--line) }
+  .e1 { box-shadow:inset 0 0 0 1px rgba(59,140,255,.6) } .e1 b { color:var(--blue) }
+  .e2 { box-shadow:inset 0 0 0 1px rgba(255,45,85,.6) } .e2 b { color:var(--red) }
+  .e3 { box-shadow:inset 0 0 0 1px rgba(255,198,31,.6) } .e3 b { color:var(--gold) }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 } .chips span { font-size:13.5px; border-radius:30px; padding:4px 11px; background:var(--panel2); border:1px solid var(--line) }
+  .chips.harm span { border-color:rgba(255,45,85,.45) } .chips.help span { border-color:rgba(61,220,132,.5) } .chips.mob span { border-color:rgba(255,198,31,.4) }
+  .koop { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin:18px 0 }
+  .koop .box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; text-align:center }
+  .koop .box b { font-family:Chakra, sans-serif; font-size:17px } .koop .arrow { font-family:Bungee, sans-serif; color:var(--red); font-size:22px }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:8px 0 } details[open] { border-color:#3a3a4c }
+  summary { cursor:pointer; font-weight:700 } details p, details ul { margin:8px 0 2px; color:#d6d6e4 }
+  footer { border-top:1px solid var(--line); padding:26px 0; color:var(--mute); font-size:14px; margin-top:60px } footer a { color:var(--mute) }
+  @media (max-width:760px) { .grid2, .grid3 { grid-template-columns:1fr } .koop { grid-template-columns:1fr } .koop .arrow { transform:rotate(90deg); justify-self:center } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <img src="../../assets/logo.png" alt=""><b>Serious<span>Spawns</span></b><div class="grow"></div>
+  <a class="l" href="../">Home</a><a class="l" href="#troubleshooting">Help</a><a class="l" href="../../anleitung/sons-of-the-forest.html" hreflang="de" lang="de" onclick="try{localStorage.setItem('ssLang','de')}catch(e){}">🇩🇪 Deutsch</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="kicker">Mod guide · Pro</div>
+  <h1>Sons of the Forest <em>×</em> SeriousSpawns</h1>
+  <p class="lead">Your viewers send cannibals, mutants, bosses and chaos effects straight into your game – with their name above the enemy's head. Solo or in <b>co-op with up to 4 streamers</b>: everyone gets exactly the spawns that <b>their own community</b> sends in <b>their own stream</b> – right in front of them.</p>
+  <div class="toc">
+    <a href="#requirements">1 · Requirements</a><a href="#install">2 · Install</a><a href="#spawns">3 · Set up spawns</a>
+    <a href="#coop">4 · Co-op with several streamers</a><a href="#elite">5 · Elite &amp; super babies</a><a href="#pause">6 · Pauses &amp; protection</a>
+    <a href="#list">7 · All spawns</a><a href="#extras">8 · Extras</a><a href="#troubleshooting">9 · Troubleshooting</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="note warn"><b>Note:</b> all mods for third-party games are in development. Game crashes or occasional bugs are possible. Back up important saves first and report bugs via the error report in SeriousSpawns – that makes the mod better for everyone.</div>
+
+  <h2 id="requirements"><span class="n">1</span>Requirements</h2>
+  <p class="sub">What you need – in co-op this applies to <b>every</b> streamer.</p>
+  <div class="grid2">
+    <div class="card"><b>✔ SeriousSpawns</b> with a <span class="tag t-pro">Pro</span> subscription (TikTok, Twitch or bundle)<br><span style="color:var(--mute)">The <b>Mods</b> tab is included in every Pro subscription.</span></div>
+    <div class="card"><b>✔ Sons of the Forest</b> installed on your PC via Steam<br><span style="color:var(--mute)">The mod only works with the Steam version.</span></div>
+    <div class="card"><b>✔ Windows PC with internet</b><br><span style="color:var(--mute)">In co-op, the mods connect via seriousspawns.com.</span></div>
+    <div class="card"><b>✔ No other spawn mods</b><br><span style="color:var(--mute)">SeriousSpawns automatically deactivates Stream to Earn, Crowd Control and similar mods during installation (nothing is deleted).</span></div>
+  </div>
+
+  <h2 id="install"><span class="n">2</span>Install the mod</h2>
+  <p class="sub">One-time only, takes about 5 minutes.</p>
+  <ol class="steps">
+    <li><b>Open the “Mods” tab</b>Open SeriousSpawns and click <b>Mods</b> on the left. Choose the <b>Sons of the Forest</b> tile.</li>
+    <li><b>Let it find the game folder</b>Click <b>Search automatically</b>. If nothing is found, click <b>SOTF folder…</b> and choose the folder containing <code>SonsOfTheForest.exe</code> (usually <code>C:\Program Files (x86)\Steam\steamapps\common\Sons Of The Forest</code>).</li>
+    <li><b>Press “Install”</b>SeriousSpawns downloads the mod tool <b>BepInEx</b> if it's missing and copies the SeriousSpawns mod into the game. All three ticks in the tile turn green.</li>
+    <li><b>Start the game once</b>Click <b>▶ Start</b>. <b>On the very first start</b> BepInEx prepares the game – this takes 1–3 minutes and a black console window appears. That's normal, just wait.</li>
+    <li><b>Load a save</b>As soon as you're in the game, <b>“SeriousSpawns ready”</b> appears at the top centre. Click <b>Test connection</b> in the mod tile – it then says “Connected (mod v…)”.</li>
+  </ol>
+  <div class="note">SeriousSpawns installs mod updates automatically as soon as the game is closed. You don't need to install anything again.</div>
+
+  <h2 id="spawns"><span class="n">3</span>Set up spawns</h2>
+  <p class="sub">Just like in every SeriousSpawns game.</p>
+  <ol class="steps">
+    <li><b>Activate the mod</b>Click <b>Activate</b> in the tile. From now on your triggers go to Sons of the Forest.</li>
+    <li><b>Create triggers</b>Decide what each gift, number of likes, follows, bits, subs or chat command triggers – e.g. <i>Rose → random enemy</i>, <i>99+ diamonds → cannibal horde</i>. A few sensible rules are already preset.</li>
+    <li><b>Test</b>Use the <b>test spawns</b> to check every spawn instantly. Test spawns carry the name <b>@seriousspawns.com</b>.</li>
+    <li><b>Adjust settings</b> (optional)
+      <table style="margin-top:8px">
+        <tr><th>Setting</th><th>Meaning</th></tr>
+        <tr><td>Max. simultaneous sent enemies per streamer</td><td>How many of your spawns are alive at the same time (default 50, up to 120). In co-op <b>every streamer has their own 50</b>. If more arrive, identical spawns are bundled into <b>elite enemies</b> – <b>nothing is lost</b>.</td></tr>
+        <tr><td>Delay between spawns</td><td>Pause between two spawns in milliseconds (default 700).</td></tr>
+        <tr><td>Spawn distance</td><td>How far in front of you enemies appear (0 = automatic, right in front of you).</td></tr>
+        <tr><td>Elite bundling from …</td><td>From this many waiting spawns, identical enemies are merged into elite enemies (default 20, counted <b>per streamer</b>).</td></tr>
+        <tr><td>Super babies from …</td><td>From this many mutant babies they are stacked (default 6).</td></tr>
+        <tr><td>Viewer names / messages / sign</td><td>Names above enemies, messages at the top, “Spawns paused” sign – each on/off.</td></tr>
+        <tr><td>Remove sent enemies after your death</td><td>After your death your spawns disappear (default on).</td></tr>
+      </table>
+    </li>
+  </ol>
+  <div class="note">Above every enemy is the viewer's <b>display name</b> (without @). The line below shows where it came from: <b style="color:var(--red)">red = TikTok</b>, <b style="color:var(--tw2)">purple = Twitch</b>. Below that you see the <b>health bar</b>.</div>
+
+  <h2 id="coop"><span class="n">4</span>Co-op with several streamers <span class="tag t-new">New</span></h2>
+  <p class="sub">Up to 4 streamers in one world – each with their own community.</p>
+  <div class="koop">
+    <div class="box"><b>Your community</b><br><span style="color:var(--mute)">sends gifts in <b>your</b> stream</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Your enemy</b><br><span style="color:var(--mute)">appears <b>right in front of you</b> and hunts <b>only you</b></span></div>
+  </div>
+  <h3>How it works</h3>
+  <ul>
+    <li>In Sons of the Forest multiplayer only the <b>host</b> (whoever opens the world) may create enemies. That's why other spawn mods simply switch co-op off.</li>
+    <li>SeriousSpawns solves this: each guest's mod sends their viewers' spawns via seriousspawns.com to the host's mod. The host creates the enemy <b>right in front of the guest</b> – and both see it.</li>
+    <li>The mods find each other <b>automatically</b> via the Steam lobby. There's no room code and nothing to configure.</li>
+  </ul>
+  <h3>Setup – step by step</h3>
+  <ol class="steps">
+    <li><b>Everyone installs the mod</b>All streamers do <a href="#install">step 2</a> on their own PC – guests too. Without the mod, a streamer's spawns don't arrive.</li>
+    <li><b>Everyone sets up their own triggers</b>Each streamer starts their own SeriousSpawns, connects <b>their</b> TikTok LIVE or Twitch stream and activates the mod. Triggers can differ for each person.</li>
+    <li><b>Host opens the world</b>One streamer starts Sons of the Forest and loads a multiplayer save (or creates a new multiplayer game).</li>
+    <li><b>Guests join</b>The others join as usual via the game menu or the Steam invite.</li>
+    <li><b>Check the connection</b>At the bottom centre everyone sees <b>“KOOP · Host/Guest · 2 streamers connected”</b> (or 3 or 4). If it says “connecting …”, wait a few seconds.</li>
+    <li><b>Test</b>Everyone sends a test spawn from their SeriousSpawns. The enemy must <b>appear in front of the streamer who sent it</b> – with “@seriousspawns.com” above its head.</li>
+  </ol>
+  <h3>What every streamer gets</h3>
+  <div class="grid2">
+    <div class="card"><b>👹 Enemies &amp; hordes</b><br>appear <b>right in front of you</b> (6–8 m, in your viewing direction) and attack <b>only you</b>. “Enemy behind you” really comes from behind.</div>
+    <div class="card"><b>🏷 Names &amp; health bars</b><br>are shown on <b>your</b> screen for <b>your</b> spawns – so your viewers see them on your stream.</div>
+    <div class="card"><b>⚖ Fairly shared</b><br>Everyone has their <b>own quota</b> of up to <b>50 simultaneous enemies</b> – with four players up to 200 on the island. The queue alternates between streamers – one big chat never blocks the others.</div>
+    <div class="card"><b>⭐ Your own elite enemies</b><br>Bundling only happens <b>within your community</b>. Viewers of different streamers never end up in the same elite enemy.</div>
+    <div class="card"><b>💚 Effects for you</b><br>Heal, rage mode, super jump, turbo, invisibility, fake death, kidnapping, gifts, tunnel vision and more only affect <b>you</b>.</div>
+    <div class="card"><b>🌍 Effects for the world</b><br>Night/day, seasons, storms and “whole island angry” affect the whole world – i.e. all players.</div>
+  </div>
+  <h3>Good to know</h3>
+  <ul>
+    <li><b>The host has to stay in the game.</b> If they leave the world, co-op ends for everyone.</li>
+    <li>If the <b>host is in the menu or dead</b>, the guests' spawns still keep coming.</li>
+    <li>If <b>you</b> are in the menu, a cutscene, a loading screen or dead, <b>your</b> spawns wait and arrive automatically afterwards.</li>
+    <li>Photo shoot and spawn check (<kbd>F8</kbd>) only work for the host or in singleplayer.</li>
+    <li>Wins/minus wins, death counter and speedrun timer are counted by each SeriousSpawns for its own streamer.</li>
+  </ul>
+
+  <h2 id="elite"><span class="n">5</span>Elite enemies &amp; super babies</h2>
+  <p class="sub">Up to <b>50 sent enemies</b> per streamer are alive at the same time. Lots of gifts at once? Instead of an endless queue, identical spawns are bundled into strong enemies – you can tell instantly by their colour and glow.</p>
+  <div class="elite">
+    <div class="e1"><b>PHANTOM · blue</b><br>2–3 spawns. Leaps at you from a distance.</div>
+    <div class="e2"><b>BERSERKER · red</b><br>4–6 spawns. Faster, its rage scream knocks you over.</div>
+    <div class="e3"><b>TANK · gold</b><br>7–10 spawns. Armoured, lots of health, ground slam near you.</div>
+  </div>
+  <p>Above the elite enemy are all the viewers inside it (“Lisa, Tom, Max +3”). <b>Mutant babies</b> in large numbers hurt FPS – so they're stacked into <b>super babies</b> up to 1 m tall (jump, rage and armour baby), and more babies make them grow. <b>At night</b> all spawns arrive one elite tier stronger. <b>Bosses</b> are never bundled – they come for real, several times.</p>
+  <p>Dead spawns disappear after a few seconds so there's room for reinforcements right away – endless hordes without piles of corpses.</p>
+
+  <h2 id="pause"><span class="n">6</span>Pauses &amp; story protection</h2>
+  <ul>
+    <li>No spawns arrive in the <b>pause menu, loading screen, cutscenes or after your death</b>. Your viewers see a flickering <b>“SPAWNS PAUSED”</b> sign with the number of waiting spawns. Afterwards it continues automatically.</li>
+    <li><b>Kelvin, Virginia, Timmy and the final boss</b> are never hit by effects like lightning, fire, electric shock or ONE SHOT – your story stays safe.</li>
+    <li>Enemies created by the game itself and their corpses are never removed.</li>
+  </ul>
+
+  <h2 id="list"><span class="n">7</span>All spawns</h2>
+  <h3>Enemies</h3>
+  <div class="chips mob"><span>Random enemy</span><span>Cannibal (random)</span><span>Mutant (random)</span><span>Cannibal</span><span>Cannibal leader</span><span>Gold mask</span><span>Faceless</span><span>Painted cannibals</span><span>Mud cannibals</span><span>Heavy cannibals</span><span>Fingers</span><span>Twins</span><span>Armsy</span><span>Legsy</span><span>Holey</span><span>Mr. &amp; Mrs. Puffton</span><span>Mutant baby</span><span>Super baby</span><span>Demon</span><span>Demon boss</span><span>Puffy boss</span><span>Puffy boss (female)</span><span>Final boss</span></div>
+  <h3>Animals</h3>
+  <div class="chips mob"><span>Moose</span><span>Deer</span><span>Raccoon</span><span>Skunk</span><span>Bat</span><span>Eagle</span><span>Seagull</span><span>Rabbit</span><span>Squirrel</span><span>Shark (water)</span><span>Orca (water)</span></div>
+  <h3>⚡ Against you</h3>
+  <div class="chips harm"><span>Cannibal horde</span><span>Mutant horde</span><span>Cannibal raid</span><span>Creepy party</span><span>Boss rush</span><span>Random enemy chaos</span><span>Giant enemies</span><span>Mini enemies</span><span>Enemy behind you</span><span>Pull enemies in</span><span>Get Serious horror</span><span>Whole island angry</span><span>Everyone armoured</span><span>Fake death</span><span>Fake drowning</span><span>Skunk stench</span><span>Tunnel vision</span><span>Blood-red vision</span><span>Item stolen</span><span>Kidnapping</span><span>Falling tree</span><span>Winter</span><span>Autumn</span><span>Night</span><span>Storm</span><span>Time lapse</span><span>Damage</span><span>Knocked down</span></div>
+  <h3>💚 For you</h3>
+  <div class="chips help"><span>SERIOUS RAGE MODE</span><span>ONE SHOT</span><span>Lightning strike</span><span>Electric shock wave</span><span>Ring of fire</span><span>Enemies explode</span><span>Enemies freeze</span><span>Enemies burn</span><span>Sent enemies die</span><span>Sent enemies gone</span><span>Full heal</span><span>Free gear</span><span>Kelvin brings you something</span><span>Kelvin clone</span><span>Virginia</span><span>Slow motion</span><span>Day</span><span>Summer</span><span>Spring</span><span>Super jump</span><span>Turbo run</span><span>Invisible</span></div>
+  <div class="note">Greyed-out spawns in SeriousSpawns aren't known to your game version yet – they unlock as soon as the mod finds them in the game. Spawns marked <span class="tag t-test">🧪 Test</span> are new and still being tried out.</div>
+
+  <h2 id="extras"><span class="n">8</span>Extras</h2>
+  <div class="grid2">
+    <div class="card"><b>📸 Tile images</b><br>For spawn tiles, the wheel of fortune and more: look at a free, flat area in the game, run the game in a <b>borderless window</b> and click <b>“📸 Take tile images”</b> in the mod tile. Each enemy is briefly placed in front of the camera and photographed (1–2 minutes, don't move).</div>
+    <div class="card"><b>🔁 Spawn check</b><br>Press <kbd>F8</kbd> in the game: every enemy type is fetched once and checked – with a percentage and time remaining. Press <kbd>F8</kbd> again to cancel.</div>
+    <div class="card"><b>💀 Death counter &amp; speedrun</b><br>Your deaths in the game are counted automatically – with a tick you can link them to the death counter and speedrun timer in SeriousSpawns.</div>
+    <div class="card"><b>🧹 Remove all enemies</b><br>The button in the mod tile removes all <b>your</b> sent enemies and clears your queue.</div>
+  </div>
+
+  <h2 id="troubleshooting"><span class="n">9</span>Troubleshooting</h2>
+  <details><summary>“SeriousSpawns ready” doesn't appear at the top</summary><ul>
+    <li>Are all three ticks in the mod tile green? If not, press <b>Install</b>.</li>
+    <li>On the very first start after installation BepInEx needs 1–3 minutes – start the game again if necessary.</li>
+    <li>The message only appears once a <b>save is loaded</b>, not in the main menu.</li></ul></details>
+  <details><summary>“Test connection” says “Game is not running”</summary><p>The game must be running and a save loaded. Check that the correct game folder is shown in the tile.</p></details>
+  <details><summary>Spawns don't arrive – the “SPAWNS PAUSED” sign is visible</summary><p>That's intended: you're in the menu, a loading screen, a cutscene or have just died. The spawns wait and arrive automatically afterwards.</p></details>
+  <details><summary>“NO SPAWNS IN THIS AREA” sign</summary><p>The game couldn't create an enemy at this spot for 12 seconds (e.g. in some caves or story areas). Move on a little – the spawns then come by themselves.</p></details>
+  <details><summary>Co-op: the bottom says “connecting …”</summary><ul>
+    <li>The PC needs internet. Check whether a firewall or virus scanner is blocking the game.</li>
+    <li>The connection is retried every 5 seconds – wait a moment.</li>
+    <li>Everyone must be in the <b>same</b> multiplayer world.</li></ul></details>
+  <details><summary>Co-op: a guest's spawns don't arrive</summary><ul>
+    <li>Has the guest installed the mod? (tile: all three ticks green)</li>
+    <li>Does the guest see “KOOP · Guest · … connected” at the bottom?</li>
+    <li>Is the mod <b>activated</b> in the guest's SeriousSpawns?</li>
+    <li>Is the guest currently in the menu or dead? Then their spawns wait.</li></ul></details>
+  <details><summary>Enemies appear twice</summary><p>Another spawn mod (e.g. Stream to Earn) is still active. Press <b>Install</b> in the tile once more – SeriousSpawns safely moves other spawn mods into the folder <code>_deaktiviert</code>.</p></details>
+  <details><summary>The game stutters with very many spawns</summary><p>Lower “Max. simultaneous sent enemies” or “Elite bundling from …”. Spawns are then merged into elite enemies earlier – same fun, fewer characters. In co-op the number applies <b>per streamer</b> – with four players and 50 that's up to 200 enemies. On weaker PCs or in full co-op, 25–30 is a good starting value; the host PC carries most of the load.</p></details>
+  <details><summary>The game crashed</summary><p>Please send an <b>error report</b> in SeriousSpawns. The mod writes a log that helps with debugging. The mod doesn't change any save files.</p></details>
+  <p style="margin-top:22px">More questions? Write to us: <a href="mailto:support@seriousspawns.com">support@seriousspawns.com</a></p>
+</main>
+
+<footer><div class="wrap">
+  © SeriousSpawns by SeriousZocking · <a href="../legal-notice.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a><br>
+  Sons of the Forest is a trademark of Endnight Games. SeriousSpawns is an independent fan project and is not affiliated with Endnight Games.
+</div></footer>
+</body>
+</html>
