@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://seriousspawns.com/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seriousspawns.com/tiktok-live-spiele.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seriousspawns.com/en.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seriousspawns.com/anleitung/minecraft.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seriousspawns.com/anleitung/sons-of-the-forest.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seriousspawns.com/agb.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seriousspawns.com/datenschutz.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seriousspawns.com/impressum.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seriousspawns.com/konsole-bedingungen.html</loc><lastmod>2026-11-28</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://seriousspawns.com/</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/"/></url>
+  <url><loc>https://seriousspawns.com/en/</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/"/></url>
+  <url><loc>https://seriousspawns.com/tiktok-live-spiele.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/tiktok-live-spiele.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en.html"/></url>
+  <url><loc>https://seriousspawns.com/en.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/tiktok-live-spiele.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en.html"/></url>
+  <url><loc>https://seriousspawns.com/anleitung/minecraft.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/anleitung/minecraft.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/guide/minecraft.html"/></url>
+  <url><loc>https://seriousspawns.com/en/guide/minecraft.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/anleitung/minecraft.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/guide/minecraft.html"/></url>
+  <url><loc>https://seriousspawns.com/anleitung/sons-of-the-forest.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/anleitung/sons-of-the-forest.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/guide/sons-of-the-forest.html"/></url>
+  <url><loc>https://seriousspawns.com/en/guide/sons-of-the-forest.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/anleitung/sons-of-the-forest.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/guide/sons-of-the-forest.html"/></url>
+  <url><loc>https://seriousspawns.com/agb.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/agb.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/terms.html"/></url>
+  <url><loc>https://seriousspawns.com/en/terms.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/agb.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/terms.html"/></url>
+  <url><loc>https://seriousspawns.com/datenschutz.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/datenschutz.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/privacy.html"/></url>
+  <url><loc>https://seriousspawns.com/en/privacy.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/datenschutz.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/privacy.html"/></url>
+  <url><loc>https://seriousspawns.com/impressum.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/impressum.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/legal-notice.html"/></url>
+  <url><loc>https://seriousspawns.com/en/legal-notice.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/impressum.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/legal-notice.html"/></url>
+  <url><loc>https://seriousspawns.com/konsole-bedingungen.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/konsole-bedingungen.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/console-terms.html"/></url>
+  <url><loc>https://seriousspawns.com/en/console-terms.html</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://seriousspawns.com/konsole-bedingungen.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/console-terms.html"/></url>
 </urlset>
