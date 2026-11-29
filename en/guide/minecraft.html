@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft (Java) – Guide · SeriousSpawns</title>
+<meta name="description" content="How to set up SeriousSpawns for Minecraft Java: your own server in one click, 40+ classic spawns like TNT rain, inviting friends and help with problems.">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="canonical" href="https://seriousspawns.com/en/guide/minecraft.html">
+<link rel="alternate" hreflang="de" href="https://seriousspawns.com/anleitung/minecraft.html">
+<link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/guide/minecraft.html">
+<style>
+  @font-face { font-family:Bungee; src:url(../../assets/bungee-latin-400-normal.ttf); font-display:swap }
+  @font-face { font-family:Chakra; src:url(../../assets/chakra-petch-latin-700-normal.ttf); font-display:swap }
+  :root { --bg:#0b0b10; --panel:#14141c; --panel2:#191923; --line:#262634; --text:#ececf3; --mute:#9a9ab0; --red:#ff2d55; --cyan:#25f4ee; --ok:#3ddc84; --tw:#9146ff; --tw2:#bf94ff; --gold:#ffc61f; --blue:#3b8cff }
+  * { box-sizing:border-box }
+  html { scroll-behavior:smooth }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif }
+  a { color:var(--cyan) }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px }
+  nav { position:sticky; top:0; z-index:10; background:rgba(11,11,16,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line) }
+  nav .wrap { display:flex; align-items:center; gap:14px; height:58px }
+  nav img { width:34px; height:34px; border-radius:9px }
+  nav b { font-family:Bungee, sans-serif; font-weight:400; font-size:17px } nav b span { color:var(--red) }
+  nav .grow { flex:1 } nav a.l { color:var(--mute); text-decoration:none; font-size:14px } nav a.l:hover { color:var(--text) }
+  header { padding:54px 0 30px; background:radial-gradient(600px 360px at 10% 10%, rgba(255,45,85,.2), transparent 70%), radial-gradient(520px 340px at 95% 90%, rgba(47,107,47,.55), transparent 70%) }
+  .kicker { font-family:Chakra, sans-serif; color:var(--cyan); letter-spacing:.14em; text-transform:uppercase; font-size:13px }
+  h1 { font-family:Bungee, sans-serif; font-weight:400; font-size:clamp(30px, 5vw, 50px); line-height:1.08; margin:8px 0 14px } h1 em { font-style:normal; color:var(--red) }
+  .lead { font-size:18px; color:#cfcfe0; max-width:720px; margin:0 }
+  h2 { font-family:Chakra, sans-serif; font-size:26px; margin:46px 0 6px; scroll-margin-top:70px } h2 .n { color:var(--red); margin-right:8px }
+  h3 { font-size:18px; margin:22px 0 6px }
+  .sub { color:var(--mute); margin:0 0 18px }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px } .toc a { font-family:Chakra, sans-serif; font-size:13px; text-decoration:none; color:var(--text); border:1px solid var(--line); background:var(--panel); padding:6px 12px; border-radius:30px } .toc a:hover { border-color:var(--red) }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin:14px 0 }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0 } .grid2 .card, .grid3 .card { margin:0 } .grid3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px }
+  ol.steps { list-style:none; counter-reset:s; padding:0; margin:14px 0 }
+  ol.steps > li { counter-increment:s; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px 16px 64px; margin:10px 0; position:relative }
+  ol.steps > li::before { content:counter(s); position:absolute; left:18px; top:12px; font-family:Bungee, sans-serif; font-size:26px; color:var(--red) }
+  ol.steps > li > b:first-child { display:block; font-size:16.5px; margin-bottom:2px }
+  ul { padding-left:20px } li { margin:4px 0 }
+  .note { border-left:4px solid var(--cyan); background:rgba(37,244,238,.06); padding:12px 16px; border-radius:0 12px 12px 0; margin:14px 0 }
+  .warn { border-left-color:var(--gold); background:rgba(255,198,31,.07) }
+  .bad { border-left-color:var(--red); background:rgba(255,45,85,.07) }
+  .tag { font-family:Chakra, sans-serif; font-size:12px; border-radius:6px; padding:2px 8px; margin-left:4px; vertical-align:middle }
+  .t-pro { background:var(--red); color:#fff } .t-test { background:#2a2a38; color:var(--gold) } .t-new { background:var(--gold); color:#1a1400 }
+  code, kbd { font-family:Consolas, monospace; font-size:14px; background:#1e1e2a; border:1px solid var(--line); border-radius:6px; padding:1px 6px }
+  kbd { border-bottom-width:3px }
+  table { width:100%; border-collapse:collapse; font-size:15px } th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top } th { font-family:Chakra, sans-serif; color:var(--mute); font-size:13px; text-transform:uppercase; letter-spacing:.08em }
+  .elite { display:flex; gap:12px; flex-wrap:wrap } .elite div { flex:1; min-width:200px; border-radius:14px; padding:14px 16px; background:var(--panel2); border:1px solid var(--line) }
+  .e1 { box-shadow:inset 0 0 0 1px rgba(59,140,255,.6) } .e1 b { color:var(--blue) }
+  .e2 { box-shadow:inset 0 0 0 1px rgba(255,45,85,.6) } .e2 b { color:var(--red) }
+  .e3 { box-shadow:inset 0 0 0 1px rgba(255,198,31,.6) } .e3 b { color:var(--gold) }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 } .chips span { font-size:13.5px; border-radius:30px; padding:4px 11px; background:var(--panel2); border:1px solid var(--line) }
+  .chips.harm span { border-color:rgba(255,45,85,.45) } .chips.help span { border-color:rgba(61,220,132,.5) } .chips.mob span { border-color:rgba(255,198,31,.4) }
+  .koop { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin:18px 0 }
+  .koop .box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; text-align:center }
+  .koop .box b { font-family:Chakra, sans-serif; font-size:17px } .koop .arrow { font-family:Bungee, sans-serif; color:var(--red); font-size:22px }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:8px 0 } details[open] { border-color:#3a3a4c }
+  summary { cursor:pointer; font-weight:700 } details p, details ul { margin:8px 0 2px; color:#d6d6e4 }
+  footer { border-top:1px solid var(--line); padding:26px 0; color:var(--mute); font-size:14px; margin-top:60px } footer a { color:var(--mute) }
+  @media (max-width:760px) { .grid2, .grid3 { grid-template-columns:1fr } .koop { grid-template-columns:1fr } .koop .arrow { transform:rotate(90deg); justify-self:center } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <img src="../../assets/logo.png" alt=""><b>Serious<span>Spawns</span></b><div class="grow"></div>
+  <a class="l" href="../">Home</a><a class="l" href="#troubleshooting">Help</a><a class="l" href="../../anleitung/minecraft.html" hreflang="de" lang="de" onclick="try{localStorage.setItem('ssLang','de')}catch(e){}">🇩🇪 Deutsch</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="kicker">Mod guide · Pro</div>
+  <h1>Minecraft <em>×</em> SeriousSpawns</h1>
+  <p class="lead">Your viewers make <b>TNT rain down on your head</b>, send creepers, zombie hordes, the Warden – or save you with a totem and diamond armour. With the viewers' names and profile pictures. And the best part: SeriousSpawns sets up the matching server <b>in one click</b>.</p>
+  <div class="toc">
+    <a href="#requirements">1 · Requirements</a><a href="#setup">2 · Setup (1 click)</a><a href="#play">3 · Join the game</a>
+    <a href="#spawns">4 · Set up spawns</a><a href="#modes">5 · Modes</a><a href="#friends">6 · Invite friends</a>
+    <a href="#own-server">7 · Your own server</a><a href="#extras">8 · Graphics &amp; controller</a><a href="#troubleshooting">9 · Troubleshooting</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="note warn"><b>Note:</b> the Minecraft mod is in development. Occasional bugs are possible. Back up important worlds first and please send bugs via “Report a problem” in SeriousSpawns – that makes the mod better for everyone.</div>
+  <div class="note">Button names in this guide are given in English; if your program still shows German, the German label is in brackets.</div>
+
+  <h2 id="requirements"><span class="n">1</span>Requirements</h2>
+  <div class="grid2">
+    <div class="card"><b>✔ SeriousSpawns</b> with a <span class="tag t-pro">Pro</span> subscription<br><span style="color:var(--mute)">The <b>Mods</b> tab is included in every Pro subscription.</span></div>
+    <div class="card"><b>✔ Minecraft: Java Edition</b> on your PC<br><span style="color:var(--mute)">Whether from the Microsoft Store, the Minecraft Launcher or Xbox app Game Pass – what matters is the <b>Java</b> version. Bedrock (Windows edition, console, mobile) is not supported.</span></div>
+    <div class="card"><b>✔ Minecraft started once</b><br><span style="color:var(--mute)">Start Minecraft Java once via the launcher. The launcher then downloads the Java the server needs.</span></div>
+    <div class="card"><b>✔ Windows PC with internet</b><br><span style="color:var(--mute)">For the first download of the official server (approx. 60 MB) directly from Mojang.</span></div>
+  </div>
+
+  <h2 id="setup"><span class="n">2</span>Setup – in one click</h2>
+  <p class="sub">One-time only, takes 1–3 minutes the first time.</p>
+  <ol class="steps">
+    <li><b>Open SeriousSpawns → “Mods” tab → “Minecraft (Java)” tile</b>Press <b>Activate</b> there if it isn't active yet.</li>
+    <li><b>Enter your Minecraft name</b>Field “Your Minecraft name” („Dein Minecraft-Name“). This is your <b>Java player name</b> (shown at the top of the launcher or above your head in game) – not your Xbox gamertag. Java names have no spaces.</li>
+    <li><b>Press “🧱 Create server automatically”</b> („Server automatisch erstellen“)SeriousSpawns downloads the <b>official</b> Minecraft server in exactly your version, switches on remote control (RCON), installs the SeriousSpawns data pack and starts the server. By clicking you accept the <a href="https://aka.ms/MinecraftEULA" target="_blank" rel="noopener">Minecraft EULA</a>.</li>
+    <li><b>Done when all three ticks are green</b>✔ Server folder found · ✔ RCON on · ✔ SeriousSpawns data pack. From now on SeriousSpawns starts the server by itself as soon as you open it.</li>
+  </ol>
+  <div class="note">The server runs invisibly in the background and only while SeriousSpawns is open. Your world is kept (folder <code>%LOCALAPPDATA%\SeriousSpawns\Minecraft-Server</code>).</div>
+
+  <h2 id="play"><span class="n">3</span>Join the game</h2>
+  <ol class="steps">
+    <li><b>Start Minecraft Java</b>The same version as when the server was created (usually simply the latest).</li>
+    <li><b>Multiplayer → Direct Connection</b>Enter <code>localhost</code> as the server address and press <b>Join Server</b>.</li>
+    <li><b>Send a test spawn</b>In SeriousSpawns press “Test connection” („Verbindung testen“) or trigger a spawn in the test area – test spawns carry the name <b>@seriousspawns.com</b>.</li>
+  </ol>
+  <div class="note">Tip: save the server in Minecraft under <b>Add Server</b> (address <code>localhost</code>) – then a double-click is all you need next time.</div>
+
+  <h2 id="spawns"><span class="n">4</span>Set up spawns</h2>
+  <p class="sub">As with all mods: gifts, likes, follows or chat commands decide what happens in the game.</p>
+  <p>Under <b>⚙ Trigger &amp; Overlay</b> you assign a spawn to each gift. A few suggestions are already set (e.g. Donut → TNT over your head, Perfume → TNT rain, GG → heal). Spawns from TikTok are labelled in <b>red</b>, from Twitch in <b>purple</b> – with the viewer's name and profile picture above the enemy.</p>
+  <h3>Classics <span class="tag t-new">new</span></h3>
+  <div class="chips harm"><span>TNT over your head</span><span>TNT rain (12)</span><span>TNT ring</span><span>Creeper</span><span>Charged creeper</span><span>Zombie horde (5)</span><span>Skeleton archers (3)</span><span>Spiders (3)</span><span>Witch</span><span>Silverfish swarm</span><span>Phantoms (from the air)</span><span>Vexes</span><span>Ravager</span><span>Boss: Warden</span><span>Boss: Wither</span><span>Ghast</span><span>Lightning strike</span><span>Anvil rain</span><span>Arrow rain</span><span>Cobweb trap</span><span>Up in the air!</span><span>Blindness</span><span>Darkness</span><span>Nausea</span><span>Snail's pace</span><span>Ravenous hunger</span><span>Random teleport</span><span>Night</span><span>Thunderstorm</span><span>Chicken rain</span></div>
+  <h3>Helpers</h3>
+  <div class="chips help"><span>Heal + full</span><span>Regeneration</span><span>Speed</span><span>Super jump</span><span>Invulnerable (10 s)</span><span>16 steaks</span><span>Golden apples</span><span>Diamonds</span><span>Totem of Undying</span><span>Diamond armour</span><span>Iron golem bodyguard</span><span>Day</span><span>Clear weather</span><span>Remove all classic enemies</span></div>
+  <div class="note">TNT and thrown spawns always appear <b>above</b> you, flying enemies never inside the ground. The <b>crash protection</b> (“max. mobs”, default 150) prevents too many enemies at once from slowing the game down.</div>
+
+  <h2 id="modes"><span class="n">5</span>More modes</h2>
+  <div class="grid2">
+    <div class="card"><b>🧪 Mutant lab</b><br>Giant zombie, turbo skeleton, invisible spider, splitting creeper, mutant wave – plus an antidote.</div>
+    <div class="card"><b>📏 Size roulette</b><br>You tiny or huge, enemies tiny or huge – for 20–25 seconds.</div>
+    <div class="card"><b>👑 Boss builder</b><br>Viewers build a boss together: more health, armour, minions, rage – and then release it.</div>
+    <div class="card"><b>🚀 Jetpack mode</b><br>Gift or drain fuel, EMP, parachute, rocket launch.</div>
+    <div class="card"><b>😱 Get Serious horror</b><br>30 seconds of darkness, noises and jump scares.</div>
+    <div class="card"><b>🖼️ Profile picture block</b><br>A block with the viewer's profile picture falls from the sky – or a whole tower of them.</div>
+  </div>
+  <h3>Pyramid War (2–4 streamers) <span class="tag t-test">Beta</span></h3>
+  <p>Every streamer defends their pyramid; the viewers attack the other pyramids or build walls and shields. The mode only starts when you press “Start Pyramid War” („Pyramiden-Krieg starten“) – until then your world stays a completely normal map. “End Pyramid War” cleans everything up again.</p>
+
+  <h2 id="friends"><span class="n">6</span>Invite friends</h2>
+  <p class="sub">Normally your server is only for you (localhost). You can change this under “Invite players” („Mitspieler einladen“) – it applies from the next server start.</p>
+  <div class="grid2">
+    <div class="card"><b>🏠 Home network</b><br>For people on the same Wi-Fi/LAN. Choose “Home network”, restart the server, then <b>“👥 Show address for players”</b> – your friends enter this address (e.g. <code>192.168.178.20</code>) under Direct Connection. The first time, Windows asks whether Java may access the network: <b>Allow</b> (private network).</div>
+    <div class="card"><b>🌐 Internet</b><br>For friends anywhere – without router settings, via the free service <b>playit.gg</b>. Press “🌐 Set up playit.gg”: SeriousSpawns installs and starts playit.gg and opens the website. Sign up there once for free, link the program (claim) and choose <b>Add Tunnel → Minecraft Java</b>. Enter the address shown (e.g. <code>abc.joinmc.link</code>) under “Internet address” – that's the address you give your friends.</div>
+  </div>
+  <div class="note warn">Spawns always go to <b>your</b> character (the name you entered). Other players see everything – and are of course allowed to help you.</div>
+
+  <h2 id="own-server"><span class="n">7</span>Use your own server (advanced)</h2>
+  <p>Already have a server (Vanilla, Paper or Spigot, Java 1.20 to 26.x)? Instead of “Create server automatically”, press <b>“Server folder…”</b>, choose the folder containing <code>server.properties</code> and press <b>Install</b>. SeriousSpawns switches on RCON and puts the data pack into the world. Then restart the server once. For servers on another PC, enter its address under “Server address”; the RCON port (default 25575) must be reachable.</p>
+  <p>Select the matching version under “Minecraft version” (detected automatically for the automatic server).</p>
+
+  <h2 id="extras"><span class="n">8</span>Graphics &amp; controller</h2>
+  <div class="grid2">
+    <div class="card" id="graphics"><b>🧱 “Serious Realism” texture pack</b> <span class="tag t-new">optional</span><br>More realistic textures for grass, stone, wood, bricks and more – no mod needed. It's <b>only switched on if you want it</b>: in the Minecraft tile press <b>“🧱 Switch on texture pack”</b> (close Minecraft first) – or in game go to <b>Options → Resource Packs</b> and move “Serious Realism” to the right. “Switch off texture pack” makes everything normal again.</div>
+    <div class="card"><b>🎮 Controller pack</b><br>Play Minecraft Java with a controller – Xbox, PlayStation and many others, no mod needed. Set “Controller pack” to <b>On</b>; it works while Minecraft is in the foreground. Sensitivity and vibration are adjustable.</div>
+  </div>
+
+    <div class="grid2" style="margin-top:14px">
+    <figure class="card" style="margin:0;padding:10px"><img src="../../assets/mc-realism-haus.jpg" alt="Minecraft with the Serious Realism texture pack" style="width:100%;border-radius:10px;display:block" loading="lazy"><figcaption style="color:var(--mute);font-size:14px;margin-top:6px">This is what a world looks like with “Serious Realism”</figcaption></figure>
+    <figure class="card" style="margin:0;padding:10px"><img src="../../assets/mc-realism-texturen.jpg" alt="Textures from Serious Realism" style="width:100%;border-radius:10px;display:block" loading="lazy"><figcaption style="color:var(--mute);font-size:14px;margin-top:6px">Some of the new textures at a glance</figcaption></figure>
+  </div>
+
+  <h2 id="troubleshooting"><span class="n">9</span>Troubleshooting</h2>
+  <details><summary>“Connection failed” on localhost</summary><ul>
+    <li>Is SeriousSpawns open? The server only runs while SeriousSpawns is running. If needed, press “▶ Start server”.</li>
+    <li>Are all three ticks in the tile green? If not, press “Create server automatically” again.</li>
+    <li>Same version? The server has the version that was installed when it was created. If you've updated Minecraft since, simply press “Create server automatically” again – your world is kept.</li>
+    <li>The start log is in <code>ss-start.log</code> in the server folder – please include it with your error report.</li></ul></details>
+  <details><summary>“No Java found”</summary><p>Start Minecraft Java once in the normal way via the launcher (up to the main menu). The launcher downloads its Java while doing so. Then press “▶ Start server”.</p></details>
+  <details><summary>“You are not white-listed on this server”</summary><p>Please update SeriousSpawns and press “▶ Start server” – the whitelist is switched off automatically.</p></details>
+  <details><summary>“That player does not exist” / spawns don't reach me</summary><p>“Your Minecraft name” doesn't contain your Java player name. Enter the name shown above your head in the game (no spaces, not the Xbox gamertag). If the name is correct, you automatically get admin rights when you join.</p></details>
+  <details><summary>“Test connection” reports an error</summary><ul>
+    <li>The server must be running and you must be <b>in the game</b>.</li>
+    <li>Own server: does <code>server.properties</code> contain <code>enable-rcon=true</code>? Restart the server once after installing.</li></ul></details>
+  <details><summary>Friends can't join my server</summary><ul>
+    <li>Home network: are you on the same Wi-Fi? Did Windows allow Java onto the network? (Windows Firewall → “Allow an app through firewall” → tick “Private” for Java)</li>
+    <li>Internet: is playit.gg running (icon at the bottom right)? Is the tunnel “Minecraft Java” created and pointing to <code>127.0.0.1:25565</code>?</li>
+    <li>After changing “Invite players”, stop and start the server once.</li></ul></details>
+  <details><summary>The texture pack isn't visible</summary><p>It is deliberately off at first. Close Minecraft and press “🧱 Switch on texture pack” in the tile – or open <b>Options → Resource Packs</b> in game and move “Serious Realism” to the right (active). If it shows in red as “incompatible”, update SeriousSpawns.</p></details>
+  <details><summary>The controller doesn't work</summary><ul>
+    <li>Is Minecraft <b>activated</b> as a game in SeriousSpawns and “Controller pack” set to <b>On</b>?</li>
+    <li>The controller only works while the Minecraft window is in front (click into the game once).</li>
+    <li>The tile shows whether a controller was detected. Steam can “grab” controllers: close Steam or switch off Steam Input for Minecraft there.</li></ul></details>
+  <details><summary>Too many enemies spawn / the game stutters</summary><p>Lower “Crash protection: max. mobs” (e.g. to 80). “Remove all classic enemies” cleans up immediately.</p></details>
+  <details><summary>The pyramids suddenly appeared</summary><p>Pyramid War was started. Press “End Pyramid War” – then the world is back to normal.</p></details>
+  <p style="margin-top:22px">More questions? Write to us: <a href="mailto:support@seriousspawns.com">support@seriousspawns.com</a></p>
+</main>
+
+<footer><div class="wrap">
+  © SeriousSpawns by SeriousZocking · <a href="../legal-notice.html">Legal notice</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a><br>
+  Minecraft is a trademark of Mojang Synergies AB / Microsoft. SeriousSpawns is an independent fan project and is not affiliated with Mojang or Microsoft. The server is downloaded directly from Mojang; the Minecraft EULA applies.
+</div></footer>
+</body>
+</html>
