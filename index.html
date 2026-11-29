@@ -7,8 +7,10 @@
 <meta name="description" content="Interaktive Spiele für TikTok LIVE und Twitch: Mit SeriousSpawns spawnen deine Zuschauer per Geschenk, Bits, Likes und Chat Gegner, Bosse und Effekte in dein Spiel. Über 30 eigene Spiele, Overlays, Streamer vs Streamer – 7 Tage Pro gratis.">
 <link rel="canonical" href="https://seriousspawns.com/">
 <link rel="alternate" hreflang="de" href="https://seriousspawns.com/">
-<link rel="alternate" hreflang="en" href="https://seriousspawns.com/en.html">
-<link rel="alternate" hreflang="x-default" href="https://seriousspawns.com/">
+<link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://seriousspawns.com/en/">
+<script>/* 🌍 Sprache: Wer nicht Deutsch eingestellt hat, landet auf der englischen Seite (Suchmaschinen nicht; Wahl über den Sprachlink wird gemerkt) */
+(function(){try{var s=localStorage.getItem('ssLang');if(s==='de'||/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|embed/i.test(navigator.userAgent))return;var l=String((navigator.languages&&navigator.languages[0])||navigator.language||'de').toLowerCase();if(s==='en'||l.slice(0,2)!=='de')location.replace('en/'+location.hash)}catch(e){}})();</script>
 <meta property="og:url" content="https://seriousspawns.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SeriousSpawns">
@@ -126,12 +128,14 @@
   @media (max-width:420px) { nav .btn.small { padding:8px 12px; font-size:13px } }
   @media (max-width:820px) { ol.tl, ol.steps.five { grid-template-columns:1fr 1fr } }
   @media (max-width:520px) { ol.tl, ol.steps.five { grid-template-columns:1fr } }
+  nav a.l { white-space:nowrap } nav a.lang { white-space:nowrap; display:inline !important }
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <img src="assets/logo.png" alt=""><b>Serious<span>Spawns</span></b><span class="grow"></span>
   <a class="l" href="#features">Funktionen</a><a class="l tw" href="#twitch">Twitch</a><a class="l" href="#spiele">Spiele</a><a class="l" href="#plaene">Abos</a><a class="l kon" href="#konsole">Konsole</a><a class="l" href="#kauf">Kauf &amp; Support</a> <a class="l" href="#start">In 5 Minuten live</a>
+  <a class="l lang" href="en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('ssLang','en')}catch(e){}" title="English version">🇬🇧 English</a>
   <a class="btn small" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.8/SeriousSpawns-Setup-0.4.8.exe">🎁 7 Tage Pro gratis</a>
 </div></nav>
 
@@ -365,7 +369,7 @@
 
 <footer><div class="wrap">
   <span>© 2026 SeriousZocking · SeriousSpawns</span>
-  <span><a href="tiktok-live-spiele.html">Interaktive TikTok-Live-Spiele</a> · <a href="en.html" hreflang="en">English</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB &amp; Erstattung</a></span>
+  <span><a href="tiktok-live-spiele.html">Interaktive TikTok-Live-Spiele</a> · <a href="en/" hreflang="en" onclick="try{localStorage.setItem('ssLang','en')}catch(e){}">English</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB &amp; Erstattung</a></span>
 </div></footer>
 </body>
 </html>
