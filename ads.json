@@ -25,11 +25,31 @@
   },
   "tiktok": {
     "gross": null,
-    "klein": null
+    "klein": {
+      "kunde": "Your Wish 3D (eigene Firma, Kimberley Pust)",
+      "bis": "",
+      "bild": "https://yourwish3d.github.io/img/werbung-seriousspawns-klein.png",
+      "titel": "Your Wish 3D – 3D-Druck aus Lünen",
+      "text": "Ersatzteile · Geschenke · Unikate",
+      "farbe": "#ff7a1a",
+      "weblink": true,
+      "url": "https://yourwish3d.github.io",
+      "knopf": "Ansehen"
+    }
   },
   "twitch": {
     "gross": null,
-    "klein": null
+    "klein": {
+      "kunde": "Your Wish 3D (eigene Firma, Kimberley Pust)",
+      "bis": "",
+      "bild": "https://yourwish3d.github.io/img/werbung-seriousspawns-klein.png",
+      "titel": "Your Wish 3D – 3D-Druck aus Lünen",
+      "text": "Ersatzteile · Geschenke · Unikate",
+      "farbe": "#ff7a1a",
+      "weblink": true,
+      "url": "https://yourwish3d.github.io",
+      "knopf": "Ansehen"
+    }
   },
   "_beispiel": {
     "kunde": "Muster GmbH",
