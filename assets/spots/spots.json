@@ -1,0 +1,68 @@
+{
+ "_info": "Werbespot-Slideshow der Startseite – gepflegt von tools/website-spots.js (START-DEV fragt bei neuen Spots). Reihenfolge = Abspielreihenfolge.",
+ "spots": [
+  {
+   "s": "spot-7-tage",
+   "t": "7 Tage Pro gratis",
+   "te": "7 days Pro free",
+   "quelle": "desktop/seriousspawns/promo/seriousspawns-7-tage-pro-gratis-33s.mp4",
+   "seit": "2026-12-11"
+  },
+  {
+   "s": "spot-live",
+   "t": "Live im Stream",
+   "te": "Live on stream",
+   "quelle": "videos/seriousspawns highlights/2026-12-08/seriousspawns-werbeclip-2026-12-08.mp4",
+   "seit": "2026-12-11"
+  },
+  {
+   "s": "spot-mods",
+   "t": "Spawn-Mods für große Spiele",
+   "te": "Spawn mods for big games",
+   "quelle": "desktop/seriousspawns/promo/seriousspawns-mods-werbespot-60s.mp4",
+   "seit": "2026-12-11"
+  },
+  {
+   "s": "spot-tiktok-twitch",
+   "t": "TikTok & Twitch",
+   "te": "TikTok & Twitch",
+   "quelle": "desktop/seriousspawns/werbung/tiktok-twitch-werbung.mp4",
+   "seit": "2026-12-11"
+  },
+  {
+   "s": "spot-sotf",
+   "t": "Sons of the Forest",
+   "te": "Sons of the Forest",
+   "quelle": "desktop/seriousspawns/werbung/seriousspawns_sotf_werbespot.mp4",
+   "seit": "2026-12-11"
+  },
+  {
+   "s": "spot-breaking-bonbon",
+   "t": "Breaking Bonbon",
+   "te": "Breaking Bonbon",
+   "quelle": "desktop/seriousspawns/promo/breaking-bonbon-werbespot-50s-gpu.mp4",
+   "seit": "2026-12-11"
+  },
+  {
+   "s": "spot-ultimate",
+   "t": "Ein Programm. Alles.",
+   "te": "One program. Everything.",
+   "quelle": "desktop/seriousspawns/werbung/seriousspawns-ultimate-werbung.mp4",
+   "seit": "2026-12-11"
+  }
+ ],
+ "bekannt": [
+  "desktop/seriousspawns/promo/breaking-bonbon-werbespot-50s.mp4",
+  "desktop/seriousspawns/promo/moses_is_coming_2027.mp4",
+  "desktop/seriousspawns/promo/seriousspawns-mods-werbespot-50s.mp4",
+  "desktop/seriousspawns/promo/seriouszocking-4-jahre-live-tiktok.mp4",
+  "desktop/seriousspawns/werbung/boxchaos-tiktok-werbung-v2.mp4",
+  "desktop/seriousspawns/werbung/boxchaos-tiktok-werbung.mp4",
+  "desktop/seriousspawns/werbung/steps-tiktok-werbung.mp4",
+  "desktop/seriousspawns/werbung/technik-werbung.mp4",
+  "desktop/seriousspawns/werbung/zombie-garden-tiktok-werbung-v2.mp4",
+  "desktop/seriousspawns/werbung/zombie-garden-tiktok-werbung.mp4",
+  "desktop/seriousspawns/werbung/konsole/seriouszocken_startanimation_entwurf1.mp4",
+  "desktop/seriousspawns/werbung/konsole/seriouszocken_startanimation_entwurf2.mp4"
+ ]
+}
