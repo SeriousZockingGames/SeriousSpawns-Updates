@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mit PayPal abonnieren – SeriousSpawns</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png">
+<!-- 💳 PayPal-Kaufseite (2026-12-11, by SeriousZocking): ?abo=pro|twitch|bundle|player&z=m|y[&lang=en]
+     Plan-IDs + Client-ID kommen live von race.seriousspawns.com/pay/config. Nach „Abonnieren“ holt die Seite den Lizenzschlüssel (/pay/claim),
+     derselbe Schlüssel und später die Rechnung kommen zusätzlich per E-Mail. -->
+<style>
+:root{--bg:#0b0b10;--card:#15151d;--line:#262634;--text:#ececf3;--mute:#9a9aab;--red:#b3121f;--red2:#8b0f1a;--cyan:#25f4ee;--ok:#7dffb8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#3a0a12 0%,var(--bg) 60%);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+.w{max-width:620px;margin:0 auto;padding:28px 18px 60px}a{color:var(--cyan)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.logo{font:800 22px "Segoe UI",system-ui;letter-spacing:.3px;color:#fff;text-decoration:none}.logo span{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 18px}
+.price{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}.price b{font-size:34px}.price span{color:var(--mute)}
+.per{display:flex;gap:8px;margin:12px 0 18px}.per button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0f0f16;color:var(--text);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}.per button.on{border-color:var(--red);background:rgba(179,18,31,.18)}
+ul{margin:8px 0 16px;padding-left:20px;color:#d7d7e2}li{margin:3px 0}
+label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcfdc;margin:10px 0}label.ok input{margin-top:4px;width:18px;height:18px;accent-color:var(--red)}
+#pp{margin-top:16px;min-height:50px;transition:opacity .2s}#pp.off{opacity:.35;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin-top:12px}.err{background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.4);border-radius:12px;padding:12px;margin-top:14px}
+.key{font:17px/1.4 Consolas,monospace;background:#0b0b10;border:1px solid var(--red);border-radius:12px;padding:14px;color:var(--ok);word-break:break-all;margin:10px 0}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 15px inherit;cursor:pointer;text-decoration:none}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;padding-left:34px;position:relative;margin:8px 0}.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--red2);color:#fff;font:700 13px/24px inherit;text-align:center}
+.foot{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><a class="logo" href="/" id="home">Serious<span>Spawns</span></a><a href="#" id="lang" style="font-size:14px">English</a></div>
+  <div class="card" id="kauf">
+    <h1 id="t">…</h1><p class="sub" id="st"></p>
+    <div class="per"><button type="button" data-z="m" id="bm"></button><button type="button" data-z="y" id="by"></button></div>
+    <div class="price"><b id="preis"></b><span id="preisz"></span></div>
+    <ul id="liste"></ul>
+    <label class="ok"><input type="checkbox" id="c1"><span id="c1t"></span></label>
+    <label class="ok"><input type="checkbox" id="c2"><span id="c2t"></span></label>
+    <div id="pp" class="off"></div>
+    <div id="msg"></div>
+    <p class="hint" id="h"></p>
+  </div>
+  <div class="card" id="fertig" hidden>
+    <h1 id="ft"></h1><p class="sub" id="fst"></p>
+    <div class="key" id="key"></div>
+    <button class="btn" id="copy"></button>
+    <ol class="steps" id="fsteps"></ol>
+    <p class="hint" id="fh"></p>
+  </div>
+  <p class="foot"><a href="/agb.html" id="lagb"></a> · <a href="/datenschutz.html" id="ldat"></a> · <a href="/impressum.html" id="limp"></a></p>
+</div>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+  let en = Q.get('lang') === 'en' || (!Q.get('lang') && !/^de/i.test(navigator.language || 'de'));
+  let abo = ['pro', 'twitch', 'bundle', 'player'].includes(Q.get('abo')) ? Q.get('abo') : 'pro', z = Q.get('z') === 'y' ? 'y' : 'm', CFG = null, sdk = null;
+  const API = 'https://race.seriousspawns.com/pay/';
+  const L = {
+    de: { name: { pro: 'TikTok Bundle', twitch: 'Twitch Bundle', bundle: 'TikTok + Twitch Bundle', player: 'Gamer Bundle' }, t: 'Mit PayPal abonnieren', st: 'Sicher bezahlen mit PayPal – dein Lizenzschlüssel erscheint sofort hier und kommt per E-Mail.',
+      m: 'Monatlich', y: 'Jährlich', pm: '/ Monat', py: '/ Jahr', spar: s => `– du sparst ${s} %`,
+      liste: { pro: ['TikTok-Verbindung, Trigger und alle Overlays ohne Wasserzeichen', 'Alle Spiele und Mods, neue kommen laufend dazu', 'Streamer vs Streamer, Multiplayer und Auto-Spawn', 'VTuber-Avatare, Voice Changer, Herzschlag, Bildschirm-Effekte'],
+        twitch: ['Twitch-Verbindung: Bits, Abos, Follows, Raids, Chat und Kanalpunkte', 'Alle Spiele und Mods', 'Eigene Twitch-Overlays in Lila, Hauptoverlay auch im Querformat', 'VTuber-Avatare, Voice Changer, Herzschlag, Bildschirm-Effekte'],
+        bundle: ['Alles aus dem TikTok Bundle und dem Twitch Bundle', 'Jederzeit zwischen TikTok und Twitch wechseln', 'Multi-Chat: TikTok und Twitch in einem Fenster'], player: ['Alle Spiele im Singleplayer und Multiplayer', 'Auto-Spawn in den Stufen Leicht, Mittel und Schwer', 'Keine Streamer-Funktionen (keine TikTok-/Twitch-Verbindung, keine Overlays)'] },
+      c1: 'Ich habe die <a href="/agb.html" target="_blank">AGB</a> und die <a href="/datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen.',
+      c2: 'Ich möchte, dass ihr sofort mit der Bereitstellung beginnt (Lizenzschlüssel gleich nach dem Kauf). Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere – die freiwillige 14-Tage-Geld-zurück-Garantie bleibt.',
+      h: 'Das Abo verlängert sich automatisch und ist jederzeit zum Ende des Zeitraums kündbar – in deinem PayPal-Konto unter „Automatische Zahlungen“. Verkäufer bei PayPal-Zahlung: SeriousZocking (Kleinunternehmer, keine USt. nach § 19 UStG). Die Rechnung kommt per E-Mail.',
+      nicht: 'PayPal wird gerade eingerichtet und ist in Kürze verfügbar. Bis dahin kannst du über <a href="/#preise">Polar</a> abonnieren.', laden: 'PayPal wird geladen …', pruef: 'Zahlung bestätigt – dein Schlüssel wird erstellt …',
+      ft: 'Danke für dein Abo! 🎉', fst: 'Das ist dein Lizenzschlüssel:', copy: 'Schlüssel kopieren', kopiert: '✓ Kopiert',
+      fsteps: ['SeriousSpawns öffnen (noch nicht installiert? <a href="/">hier herunterladen</a>)', 'Links auf „Abo“ klicken', 'Schlüssel einfügen und auf „Aktivieren“ klicken'],
+      fh: e => `Den Schlüssel schicken wir dir auch per E-Mail${e ? ' an ' + e : ''}. Die Rechnung folgt in einer eigenen Mail, sobald PayPal die Zahlung bestätigt.`, alt: e => `Dein Schlüssel wurde schon früher per E-Mail${e ? ' an ' + e : ''} verschickt.`,
+      fehler: 'Etwas ist schiefgelaufen. Keine Sorge: Wenn PayPal abgebucht hat, kommt dein Schlüssel per E-Mail. Sonst schreib an support@seriousspawns.com.', abbruch: 'Zahlung abgebrochen – es wurde nichts abgebucht.',
+      agb: 'AGB', dat: 'Datenschutz', imp: 'Impressum', lang: 'English' },
+    en: { name: { pro: 'TikTok Bundle', twitch: 'Twitch Bundle', bundle: 'TikTok + Twitch Bundle', player: 'Gamer Bundle' }, t: 'Subscribe with PayPal', st: 'Pay securely with PayPal – your licence key appears right here and is also sent by email.',
+      m: 'Monthly', y: 'Yearly', pm: '/ month', py: '/ year', spar: s => `– save ${s} %`,
+      liste: { pro: ['TikTok connection, triggers and all overlays without watermark', 'All games and mods, new ones added all the time', 'Streamer vs Streamer, multiplayer and auto-spawn', 'VTuber avatars, voice changer, heart rate, screen effects'],
+        twitch: ['Twitch connection: bits, subs, follows, raids, chat and channel points', 'All games and mods', 'Own purple Twitch overlays, main overlay also in landscape', 'VTuber avatars, voice changer, heart rate, screen effects'],
+        bundle: ['Everything in the TikTok Bundle and the Twitch Bundle', 'Switch between TikTok and Twitch any time', 'Multi-chat: TikTok and Twitch in one window'], player: ['All games in singleplayer and multiplayer', 'Auto-spawn in easy, medium and hard', 'No streamer features (no TikTok/Twitch connection, no overlays)'] },
+      c1: 'I have read the <a href="/agb.html" target="_blank">terms</a> and the <a href="/datenschutz.html" target="_blank">privacy policy</a>.',
+      c2: 'I want you to start right away (licence key immediately after purchase). I understand that I thereby lose my statutory right of withdrawal – the voluntary 14-day money-back guarantee still applies.',
+      h: 'The subscription renews automatically and can be cancelled at any time, effective at the end of the period – in your PayPal account under “Automatic payments”. Seller for PayPal payments: SeriousZocking (German small business, no VAT under § 19 UStG). The invoice is sent by email.',
+      nicht: 'PayPal is being set up and will be available shortly. Meanwhile you can subscribe via <a href="/en/#preise">Polar</a>.', laden: 'Loading PayPal …', pruef: 'Payment confirmed – creating your key …',
+      ft: 'Thank you for subscribing! 🎉', fst: 'This is your licence key:', copy: 'Copy key', kopiert: '✓ Copied',
+      fsteps: ['Open SeriousSpawns (not installed yet? <a href="/en/">download here</a>)', 'Click “Subscription” (Abo) on the left', 'Paste the key and click “Activate”'],
+      fh: e => `We also send the key by email${e ? ' to ' + e : ''}. The invoice follows in a separate email once PayPal confirms the payment.`, alt: e => `Your key was already sent by email${e ? ' to ' + e : ''}.`,
+      fehler: 'Something went wrong. Don’t worry: if PayPal charged you, your key will arrive by email. Otherwise write to support@seriousspawns.com.', abbruch: 'Payment cancelled – nothing was charged.',
+      agb: 'Terms', dat: 'Privacy', imp: 'Imprint', lang: 'Deutsch' } };
+  const T = () => L[en ? 'en' : 'de'];
+  const fmt = p => en ? '€' + (+p).toFixed(2) : (+p).toFixed(2).replace('.', ',') + ' €';
+  const msg = (h, err) => { $('msg').innerHTML = h ? `<div class="${err ? 'err' : 'hint'}">${h}</div>` : ''; };
+  function render() {
+    const t = T(); document.documentElement.lang = en ? 'en' : 'de'; document.title = t.t + ' – SeriousSpawns';
+    $('t').textContent = t.t + ': ' + t.name[abo]; $('st').textContent = t.st; $('bm').textContent = t.m; $('by').textContent = t.y;
+    $('bm').classList.toggle('on', z === 'm'); $('by').classList.toggle('on', z === 'y');
+    const pl = CFG?.plans?.[abo], pm = pl?.m?.price, py = pl?.y?.price, p = z === 'y' ? py : pm;
+    $('preis').textContent = p ? fmt(p) : ''; $('preisz').textContent = p ? (z === 'y' ? t.py + (pm && py ? ' ' + t.spar(Math.floor((1 - py / (pm * 12)) * 100)) : '') : t.pm) : '';
+    $('liste').innerHTML = t.liste[abo].map(x => `<li>${x}</li>`).join('');
+    $('c1t').innerHTML = t.c1; $('c2t').innerHTML = t.c2; $('h').textContent = t.h;
+    $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/';
+    $('copy').textContent = t.copy; $('ft').textContent = t.ft; $('fst').textContent = t.fst; $('fsteps').innerHTML = t.fsteps.map(x => `<li>${x}</li>`).join('');
+    freigabe();
+  }
+  const freigabe = () => $('pp').classList.toggle('off', !($('c1').checked && $('c2').checked));
+  $('c1').onchange = $('c2').onchange = freigabe;
+  $('bm').onclick = () => { z = 'm'; render(); buttons(); }; $('by').onclick = () => { z = 'y'; render(); buttons(); };
+  $('lang').onclick = e => { e.preventDefault(); en = !en; render(); };
+  $('copy').onclick = () => { navigator.clipboard?.writeText($('key').textContent).then(() => { $('copy').textContent = T().kopiert; setTimeout(() => $('copy').textContent = T().copy, 1800); }); };
+  async function claim(id) {
+    msg(T().pruef);
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await fetch(API + 'claim', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subscriptionID: id }) }), j = await r.json();
+        if (j.ok) { $('kauf').hidden = true; $('fertig').hidden = false; if (j.key) { $('key').textContent = j.key; $('fh').textContent = T().fh(j.email); } else { $('key').hidden = $('copy').hidden = true; $('fh').textContent = T().alt(j.email); } scrollTo(0, 0); return; }
+        if (r.status === 400 || r.status === 403) { msg(j.error || T().fehler, true); return; }
+      } catch {}
+      await new Promise(r => setTimeout(r, 3000));
+    }
+    msg(T().fehler + ' (' + id + ')', true);
+  }
+  function buttons() {
+    if (!sdk || !CFG) return; const pl = CFG.plans?.[abo]?.[z]; $('pp').innerHTML = ''; if (!pl) return;
+    paypal.Buttons({ style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'subscribe' },
+      createSubscription: (d, a) => a.subscription.create({ plan_id: pl.id, application_context: { brand_name: 'SeriousSpawns', shipping_preference: 'NO_SHIPPING', user_action: 'SUBSCRIBE_NOW', locale: en ? 'en-US' : 'de-DE' } }),
+      onApprove: d => claim(d.subscriptionID), onCancel: () => msg(T().abbruch), onError: () => msg(T().fehler, true) }).render('#pp');
+  }
+  render();
+  fetch(API + 'config').then(r => r.json()).then(c => {
+    CFG = c; render();
+    if (!c.ready || !c.clientId) { msg(T().nicht, true); $('pp').hidden = true; return; }
+    msg(T().laden);
+    const s = document.createElement('script');
+    s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(c.clientId)}&vault=true&intent=subscription&currency=EUR&components=buttons`;
+    s.onload = () => { sdk = true; msg(''); buttons(); }; s.onerror = () => msg(T().fehler, true);
+    document.head.appendChild(s);
+  }).catch(() => msg(T().nicht, true));
+})();
+</script>
+</body>
+</html>
