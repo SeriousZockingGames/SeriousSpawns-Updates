@@ -139,7 +139,7 @@
   <img src="assets/logo.png" alt=""><b>Serious<span>Spawns</span></b><span class="grow"></span>
   <a class="l" href="#features">Funktionen</a><a class="l tw" href="#twitch">Twitch</a><a class="l" href="#mods">Mods</a><a class="l" href="#spiele">Spiele</a><a class="l" href="#plaene">Abos</a><a class="l kon" href="#konsole">Konsole</a><a class="l" href="#kauf">Kauf &amp; Support</a> <a class="l" href="#start">In 5 Minuten live</a>
   <a class="l lang" href="en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('ssLang','en')}catch(e){}" title="English version">🇬🇧 English</a>
-  <a class="btn small" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.10/SeriousSpawns-Setup-0.4.10.exe">🎁 7 Tage Pro gratis</a>
+  <a class="btn small" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/latest">🎁 7 Tage Pro gratis</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -148,14 +148,25 @@
     <h1>Deine Zuschauer <em>steuern</em> dein Spiel.</h1>
     <p class="lead">SeriousSpawns verbindet deinen TikTok-Live oder Twitch-Stream mit deinem Spiel. Geschenke, Bits, Likes und Chat-Befehle lassen Gegner, Effekte und Chaos auftauchen – live, während du spielst.</p>
     <div class="dl">
-      <a class="btn big trial" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.10/SeriousSpawns-Setup-0.4.10.exe"><span class="bt"><b>🎁 7 Tage Pro gratis</b><small>Herunterladen · kein Key · keine Zahlungsdaten</small></span></a>
+      <a class="btn big trial" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/latest"><span class="bt"><b>🎁 7 Tage Pro gratis</b><small>Herunterladen · kein Key · keine Zahlungsdaten</small></span></a>
       <a class="btn ghost" href="#start">In 5 Minuten live →</a>
     </div>
     <div class="trust"><span>✓ Alle Spiele & Pro-Funktionen 7 Tage frei</span><span>✓ Kein Abo, das sich von selbst verlängert</span><span>✓ Danach einfach weiter als Free</span></div>
     <div class="chips"><span class="t1">TikTok LIVE</span><span class="t2">Twitch</span><span>Über 30 eigene Spiele</span><span>VTuber · Voice Changer · Puls</span></div>
     <div class="meta">Version 0.4.10 · Läuft auf Windows 10 &amp; 11 (64 Bit) · 1.12.2026</div>
   </div>
-  <div class="phone"><video src="assets/spot.mp4" poster="assets/spot-poster.jpg" autoplay muted loop playsinline></video></div>
+  <style>/* 🎬 Spot-Slideshow (2026-12-11): mehrere Werbespots nacheinander im Handy-Rahmen */
+.phone.ss-show{position:relative}.ss-dots{position:absolute;left:0;right:0;top:8px;display:flex;gap:4px;padding:0 10px;z-index:2}.ss-dots i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;cursor:pointer}.ss-dots i b{display:block;height:100%;width:0;background:#fff}.ss-dots i.done b{width:100%}
+.ss-btn{position:absolute;z-index:2;border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:50%;width:34px;height:34px;font:700 16px/34px system-ui,sans-serif;cursor:pointer;opacity:.85;padding:0;text-align:center}.ss-btn:hover{opacity:1;background:rgba(0,0,0,.65)}.ss-ton{right:10px;bottom:10px}.ss-prev{left:8px;top:50%;transform:translateY(-50%);opacity:0;transition:opacity .2s}.ss-next{right:8px;top:50%;transform:translateY(-50%);opacity:0;transition:opacity .2s}.phone.ss-show:hover .ss-prev,.phone.ss-show:hover .ss-next{opacity:.85}
+@media (hover:none){.ss-prev,.ss-next{opacity:.6}}</style>
+  <div class="phone ss-show"><video id="ssVid" src="assets/spots/spot-7-tage.mp4" poster="assets/spots/spot-7-tage.jpg" autoplay muted playsinline preload="auto"></video><div class="ss-dots" id="ssDots"></div><button type="button" class="ss-btn ss-prev" id="ssPrev" aria-label="Voriger Spot">‹</button><button type="button" class="ss-btn ss-next" id="ssNext" aria-label="Nächster Spot">›</button><button type="button" class="ss-btn ss-ton" id="ssTon" aria-label="Ton an/aus">🔇</button></div>
+<script>(()=>{const P='assets/spots/',L=[{s:'spot-7-tage',t:'7 Tage Pro gratis'},{s:'spot-live',t:'Live im Stream'},{s:'spot-mods',t:'Spawn-Mods für große Spiele'},{s:'spot-tiktok-twitch',t:'TikTok & Twitch'},{s:'spot-sotf',t:'Sons of the Forest'},{s:'spot-breaking-bonbon',t:'Breaking Bonbon'},{s:'spot-ultimate',t:'Ein Programm. Alles.'}],v=document.getElementById('ssVid'),D=document.getElementById('ssDots');let i=0;
+const bau=()=>{D.innerHTML=L.map((x,k)=>'<i title="'+x.t+'" data-k="'+k+'"><b></b></i>').join('');bars=[...D.children];};let bars=[];bau();fetch(P+'spots.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const n=(j.spots||[]).filter(x=>x&&x.s).map(x=>({s:x.s,t:x.t}));if(n.length&&n.map(x=>x.s).join()!==L.map(x=>x.s).join()){const cur=L[i].s;L.splice(0,L.length,...n);bau();const k=L.findIndex(x=>x.s===cur);if(k<0)go(0);else{i=k;bars.forEach((b,m)=>b.classList.toggle('done',m<i))}}}).catch(()=>{});
+const go=k=>{i=(k+L.length)%L.length;bars.forEach((b,n)=>{b.classList.toggle('done',n<i);b.firstChild.style.width=n<i?'100%':'0'});v.poster=P+L[i].s+'.jpg';v.src=P+L[i].s+'.mp4';v.play().catch(()=>{});const n=new Image();n.src=P+L[(i+1)%L.length].s+'.jpg';};
+v.addEventListener('timeupdate',()=>{if(v.duration)bars[i].firstChild.style.width=(v.currentTime/v.duration*100)+'%'});
+v.addEventListener('ended',()=>go(i+1));v.addEventListener('error',()=>setTimeout(()=>go(i+1),800));
+D.onclick=e=>{const t=e.target.closest('i');if(t)go(+t.dataset.k)};document.getElementById('ssPrev').onclick=()=>go(i-1);document.getElementById('ssNext').onclick=()=>go(i+1);
+const ton=document.getElementById('ssTon');ton.onclick=()=>{v.muted=!v.muted;ton.textContent=v.muted?'🔇':'🔊';v.play().catch(()=>{})};})();</script>
 </div></header>
 
 <section id="test" class="trial-sec"><div class="wrap">
@@ -419,7 +430,7 @@
 
 <section class="cta"><div class="wrap">
   <h2>Gift it. Spawn it.</h2><p class="sub">Herunterladen, in 5 Minuten einrichten und im nächsten Live ausprobieren – 7 Tage mit allem, was Pro kann.</p>
-  <a class="btn big trial" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.10/SeriousSpawns-Setup-0.4.10.exe"><span class="bt"><b>🎁 7 Tage Pro gratis</b><small>SeriousSpawns 0.4.10 herunterladen</small></span></a>
+  <a class="btn big trial" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/latest"><span class="bt"><b>🎁 7 Tage Pro gratis</b><small>SeriousSpawns 0.4.10 herunterladen</small></span></a>
 </div></section>
 
 <footer><div class="wrap">
