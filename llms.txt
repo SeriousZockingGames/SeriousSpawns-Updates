@@ -1,0 +1,30 @@
+# SeriousSpawns
+
+> SeriousSpawns is a Windows app for interactive live streams on TikTok LIVE and Twitch. Viewers spawn enemies, bosses and effects into the streamer's game with gifts, likes, follows, chat commands, bits, subs and channel points – with their name and profile picture above every spawn. It includes 52 original interactive games and spawn mods for 17 well-known games.
+
+Key facts:
+- Platforms: TikTok LIVE and Twitch. Runs on Windows 10 (1809+) and Windows 11, 64-bit. Works with TikTok LIVE Studio (virtual camera, no OBS needed) and with OBS.
+- Games: 52 original games made for live streams (e.g. Go-Karts, Boxchaos, Steps, Stop the Train, Summit Chaos, Strike Chaos, Putt Chaos, Zombie Garden).
+- Spawn mods for 17 games: Resident Evil Requiem, Resident Evil 2, 3, 4, 7 and Village, Resident Evil HD Remaster and 0 HD Remaster, Minecraft, Dark Souls III, Devil May Cry 5, Sons of the Forest, Dead Rising 4, Mortal Shell 2, Little Nightmares III, The Classrooms and Slackers – Carts of Glory. The user must own the game.
+- Also included: overlays, text-to-speech, sounds, screen effects, voice changer, VTuber avatars, camera filters.
+- Pricing: Free version (watermark, 2 free games). TikTok Bundle €14.99/month, Twitch Bundle €14.99/month, TikTok + Twitch Bundle €24.99/month, Gamer Bundle €6.99/month. 7-day Pro trial without payment details.
+- Languages: German and English.
+- Made by SeriousZocking, a TikTok LIVE streamer. Independent project, not affiliated with TikTok, Twitch or game publishers.
+
+## English
+
+- [Home](https://seriousspawns.com/en/): overview and download
+- [FAQ](https://seriousspawns.com/en/faq.html): short answers about games, mods, pricing and setup
+- [Interactive TikTok LIVE games](https://seriousspawns.com/en.html): all original games
+- [Interactive Twitch games](https://seriousspawns.com/en/twitch-interactive-games.html)
+- [Spawn mods](https://seriousspawns.com/en/spawn-mods.html): mods for well-known games, with setup guides
+- [Streaming software](https://seriousspawns.com/en/streaming-software.html): overlays, virtual camera, pricing table
+
+## Deutsch
+
+- [Startseite](https://seriousspawns.com/): Überblick und Download
+- [Fragen & Antworten](https://seriousspawns.com/faq.html)
+- [Interaktive TikTok-Live-Spiele](https://seriousspawns.com/tiktok-live-spiele.html)
+- [Interaktive Twitch-Spiele](https://seriousspawns.com/twitch-interaktive-spiele.html)
+- [Spawn-Mods](https://seriousspawns.com/spawn-mods.html)
+- [Streaming-Programm](https://seriousspawns.com/streaming-software.html)
