@@ -3,7 +3,7 @@
     "Werbeflächen oben rechts im Programm – getrennt für TikTok- und Twitch-Modus.",
     "gross = große Fläche (340×76), klein = kleine Fläche darunter (340×40). null = nicht vermietet.",
     "Buchung eintragen: unter tiktok bzw. twitch bei gross/klein die Felder ausfüllen (Vorlage: _beispiel kopieren). Bei TikTok + Twitch in beiden eintragen.",
-    "Felder: kunde (nur zur Übersicht) · bis (letzter Tag JJJJ-MM-TT, danach automatisch wieder eigene Werbung) · bild (fertiges Bannerbild, ersetzt Logo und Texte: groß 680×152, klein 680×80) · logo · titel · text · farbe (#rrggbb) · weblink (true = Weblink gebucht, nur dann klickbar) · url (nur https) · knopf (Knopftext).",
+    "Felder: kunde (nur zur Übersicht) · bis (letzter Tag JJJJ-MM-TT, danach automatisch wieder eigene Werbung) · bild (fertiges Bannerbild, ersetzt Logo und Texte: groß 680×152, klein 680×80) · banner (wie bild, aber erst ab der Programmversion nach 0.4.16 – ältere Versionen zeigen stattdessen logo + titel + text; für die große Fläche immer banner statt bild nehmen) · logo · titel · text · farbe (#rrggbb) · weblink (true = Weblink gebucht, nur dann klickbar) · url (nur https) · knopf (Knopftext).",
     "Nicht vermietet: groß zeigt „Werbung – mich kann man mieten“, klein zeigt die eigene Werbung aus „eigen“.",
     "Bilder des Kunden nach website/assets/ legen und als https://seriousspawns.com/assets/<datei> eintragen.",
     "Für alle Nutzer: WEBSITE-VEROEFFENTLICHEN.bat ausführen – sichtbar innerhalb einer Stunde, ohne Update. Im Entwicklermodus (START-DEV) gilt diese Datei sofort.",
@@ -24,7 +24,18 @@
     "gross": null
   },
   "tiktok": {
-    "gross": null,
+    "gross": {
+      "kunde": "MBA Media Group (Live-Agentur, TikTok @mba.media.group) – 4 Wochen ab 16.12.2026",
+      "bis": "2027-01-13",
+      "banner": "https://seriousspawns.com/assets/mba-media-group-banner-gross.png",
+      "logo": "https://seriousspawns.com/assets/mba-media-group-logo.png",
+      "titel": "MBA Media Group",
+      "text": "Live Agentur · TikTok",
+      "farbe": "#c81a23",
+      "weblink": true,
+      "url": "https://www.tiktok.com/@mba.media.group",
+      "knopf": " "
+    },
     "klein": {
       "kunde": "Your Wish 3D (eigene Firma, Kimberley Pust)",
       "bis": "",
