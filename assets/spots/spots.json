@@ -2,6 +2,14 @@
  "_info": "Werbespot-Slideshow der Startseite – gepflegt von tools/website-spots.js (START-DEV fragt bei neuen Spots). Reihenfolge = Abspielreihenfolge.",
  "spots": [
   {
+   "s": "spot-re-requiem",
+   "se": "spot-re-requiem-en",
+   "t": "Resident Evil Requiem",
+   "te": "Resident Evil Requiem",
+   "quelle": "desktop/seriousspawns werbung/seriousspawns-re-requiem-werbespot-2026-12-16-de.mp4",
+   "seit": "2026-12-16"
+  },
+  {
    "s": "spot-7-tage",
    "t": "7 Tage Pro gratis",
    "te": "7 days Pro free",
