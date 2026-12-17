@@ -2,6 +2,14 @@
  "_info": "Werbespot-Slideshow der Startseite – gepflegt von tools/website-spots.js (START-DEV fragt bei neuen Spots). Reihenfolge = Abspielreihenfolge.",
  "spots": [
   {
+   "s": "spot-community-pets",
+   "se": "spot-community-pets-en",
+   "t": "Community Pets",
+   "te": "Community Pets",
+   "quelle": "desktop/seriousspawns werbung/seriousspawns-community-pets-werbespot-2026-12-17-de.mp4",
+   "seit": "2026-12-17"
+  },
+  {
    "s": "spot-re-requiem",
    "se": "spot-re-requiem-en",
    "t": "Resident Evil Requiem",
