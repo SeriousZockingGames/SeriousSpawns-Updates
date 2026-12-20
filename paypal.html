@@ -76,7 +76,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
       fsteps: ['SeriousSpawns öffnen (noch nicht installiert? <a href="/">hier herunterladen</a>)', 'Links auf „Abo“ klicken', 'Schlüssel einfügen und auf „Aktivieren“ klicken'],
       fh: e => `Den Schlüssel schicken wir dir auch per E-Mail${e ? ' an ' + e : ''}. Die Rechnung folgt in einer eigenen Mail, sobald PayPal die Zahlung bestätigt.`, alt: e => `Dein Schlüssel wurde schon früher per E-Mail${e ? ' an ' + e : ''} verschickt.`,
       fehler: 'Etwas ist schiefgelaufen. Keine Sorge: Wenn PayPal abgebucht hat, kommt dein Schlüssel per E-Mail. Sonst schreib an support@seriousspawns.com.', abbruch: 'Zahlung abgebrochen – es wurde nichts abgebucht.',
-      codePh: 'Rabattcode / Agenturcode (optional)', codeBtn: 'Einlösen', codeWeg: 'Entfernen', codeOk: (n, p) => `✓ ${n} – du sparst ${p} % bei jeder Zahlung`, codeBad: 'Dieser Code ist ungültig oder gilt nicht für dieses Abo.', codeFehler: 'Code konnte gerade nicht geprüft werden – bitte gleich nochmal versuchen.',
+      codePh: 'Rabattcode / Agenturcode (optional)', codeBtn: 'Einlösen', codeWeg: 'Entfernen', codeOk: (n, p) => `✓ ${n} – du sparst ${p} % bei jeder Zahlung`, codeDeal: (n, r) => `🎄 ${n} – Aktionspreis im 1. Jahr, danach ${r} / Jahr`, codeBad: 'Dieser Code ist ungültig oder gilt nicht für dieses Abo.', codeFehler: 'Code konnte gerade nicht geprüft werden – bitte gleich nochmal versuchen.',
       agb: 'AGB', dat: 'Datenschutz', imp: 'Impressum', lang: 'English' },
     en: { name: { pro: 'TikTok Bundle', twitch: 'Twitch Bundle', bundle: 'TikTok + Twitch Bundle', player: 'Gamer Bundle' }, t: 'Subscribe with PayPal', st: 'Pay securely with PayPal – your licence key appears right here and is also sent by email.',
       m: 'Monthly', y: 'Yearly', pm: '/ month', py: '/ year', spar: s => `– save ${s} %`,
@@ -91,7 +91,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
       fsteps: ['Open SeriousSpawns (not installed yet? <a href="/en/">download here</a>)', 'Click “Subscription” (Abo) on the left', 'Paste the key and click “Activate”'],
       fh: e => `We also send the key by email${e ? ' to ' + e : ''}. The invoice follows in a separate email once PayPal confirms the payment.`, alt: e => `Your key was already sent by email${e ? ' to ' + e : ''}.`,
       fehler: 'Something went wrong. Don’t worry: if PayPal charged you, your key will arrive by email. Otherwise write to support@seriousspawns.com.', abbruch: 'Payment cancelled – nothing was charged.',
-      codePh: 'Discount / agency code (optional)', codeBtn: 'Apply', codeWeg: 'Remove', codeOk: (n, p) => `✓ ${n} – you save ${p} % on every payment`, codeBad: 'This code is invalid or not valid for this subscription.', codeFehler: 'The code could not be checked right now – please try again in a moment.',
+      codePh: 'Discount / agency code (optional)', codeBtn: 'Apply', codeWeg: 'Remove', codeOk: (n, p) => `✓ ${n} – you save ${p} % on every payment`, codeDeal: (n, r) => `🎄 ${n} – special price for the first year, then ${r} / year`, codeBad: 'This code is invalid or not valid for this subscription.', codeFehler: 'The code could not be checked right now – please try again in a moment.',
       agb: 'Terms', dat: 'Privacy', imp: 'Imprint', lang: 'Deutsch' } };
   const T = () => L[en ? 'en' : 'de'];
   const fmt = p => en ? '€' + (+p).toFixed(2) : (+p).toFixed(2).replace('.', ',') + ' €';
@@ -101,12 +101,12 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
     $('t').textContent = t.t + ': ' + t.name[abo]; $('st').textContent = t.st; $('bm').textContent = t.m; $('by').textContent = t.y;
     $('bm').classList.toggle('on', z === 'm'); $('by').classList.toggle('on', z === 'y');
     const pl = CFG?.plans?.[abo], pm = pl?.m?.price, py = pl?.y?.price, p = z === 'y' ? py : pm;
-    const pr = p && RAB ? (Math.round(+p * (100 - RAB.prozent)) / 100) : p;   // gleiche Rundung wie im Worker
+    const pr = p && RAB ? (RAB.deal ? +RAB.preis : Math.round(+p * (100 - RAB.prozent)) / 100) : p;   // gleiche Rundung wie im Worker · 🎄 Aktion: fester Preis im 1. Jahr
     $('preisalt').hidden = !(p && RAB); $('preisalt').textContent = p ? fmt(p) : '';
     $('preis').textContent = pr ? fmt(pr) : ''; $('preisz').textContent = p ? (z === 'y' ? t.py + (pm && py ? ' ' + t.spar(Math.floor((1 - py / (pm * 12)) * 100)) : '') : t.pm) : '';
     $('liste').innerHTML = t.liste[abo].map(x => `<li>${x}</li>`).join('');
     $('code').placeholder = t.codePh; $('codeBtn').textContent = RAB ? t.codeWeg : t.codeBtn; $('code').readOnly = !!RAB;
-    if (RAB) { $('codeMsg').className = 'ok'; $('codeMsg').innerHTML = `<span class="rab">−${RAB.prozent} %</span> ` + t.codeOk(RAB.name, RAB.prozent).replace(/^✓ /, ''); }
+    if (RAB) { $('codeMsg').className = 'ok'; $('codeMsg').innerHTML = `<span class="rab">−${RAB.prozent} %</span> ` + (RAB.deal ? t.codeDeal(RAB.name, p ? fmt(p) : '') : t.codeOk(RAB.name, RAB.prozent).replace(/^✓ /, '')); }
     $('c1t').innerHTML = t.c1; $('c2t').innerHTML = t.c2; $('h').textContent = t.h;
     $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/';
     $('copy').textContent = t.copy; $('ft').textContent = t.ft; $('fst').textContent = t.fst; $('fsteps').innerHTML = t.fsteps.map(x => `<li>${x}</li>`).join('');
@@ -114,14 +114,14 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
   }
   const freigabe = () => $('pp').classList.toggle('off', !($('c1').checked && $('c2').checked));
   $('c1').onchange = $('c2').onchange = freigabe;
-  $('bm').onclick = () => { z = 'm'; render(); buttons(); }; $('by').onclick = () => { z = 'y'; render(); buttons(); };
+  $('bm').onclick = () => { z = 'm'; render(); buttons(); if (RAB) einloesen(RAB.code, false); }; $('by').onclick = () => { z = 'y'; render(); buttons(); if (RAB) einloesen(RAB.code, false); };   // 🎄 Code gilt evtl. nur fürs Jahresabo → beim Wechsel neu prüfen
   $('lang').onclick = e => { e.preventDefault(); en = !en; render(); };
   $('copy').onclick = () => { navigator.clipboard?.writeText($('key').textContent).then(() => { $('copy').textContent = T().kopiert; setTimeout(() => $('copy').textContent = T().copy, 1800); }); };
   async function einloesen(code, still) {
     code = String(code || '').trim(); if (!code) return;
     try {
       const r = await fetch(API + 'code', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, abo, z }) }), j = await r.json();
-      if (j.ok) { RAB = { code: j.code, prozent: j.prozent, name: j.name }; $('code').value = j.code.toUpperCase(); render(); buttons(); return; }
+      if (j.ok) { RAB = { code: j.code, prozent: j.prozent, name: j.name, deal: !!j.deal, preis: j.preis }; $('code').value = j.code.toUpperCase(); render(); buttons(); return; }
       RAB = null; if (!still) { $('codeMsg').className = 'bad'; $('codeMsg').textContent = r.status === 404 ? T().codeBad : (j.error || T().codeFehler); } render(); buttons();
     } catch { if (!still) { $('codeMsg').className = 'bad'; $('codeMsg').textContent = T().codeFehler; } }
   }
