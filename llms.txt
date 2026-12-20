@@ -7,6 +7,7 @@ Key facts:
 - Games: 52 original games made for live streams (e.g. Go-Karts, Boxchaos, Steps, Stop the Train, Summit Chaos, Strike Chaos, Putt Chaos, Zombie Garden).
 - Spawn mods for 18 games: Fallout 4, Resident Evil Requiem, Resident Evil 2, 3, 4, 7 and Village, Resident Evil HD Remaster and 0 HD Remaster, Minecraft, Dark Souls III, Devil May Cry 5, Sons of the Forest, Dead Rising 4, Mortal Shell 2, Little Nightmares III, The Classrooms and Slackers – Carts of Glory. The user must own the game.
 - Resident Evil Requiem spawn mod: every enemy can be spawned in every area (spawns wait during cutscenes, loading screens and a few story scenes); up to 80 enemies at once in the developer's own test on an RTX 4080 SUPER. Details: https://seriousspawns.com/en/mods/resident-evil-requiem.html
+- Controller support: all original games are playable with Xbox, PlayStation and other gamepads (wired or Bluetooth), with the same button layout in every game; mouse and keyboard work too. In spawn mods the game's own controller support is used.
 - Also included: overlays, text-to-speech, sounds, screen effects, voice changer, VTuber avatars, camera filters.
 - Pricing: Free version (watermark, 2 free games). TikTok Bundle €14.99/month, Twitch Bundle €14.99/month, TikTok + Twitch Bundle €24.99/month, Gamer Bundle €6.99/month. 7-day Pro trial without payment details.
 - Languages: German and English.
