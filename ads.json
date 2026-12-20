@@ -7,7 +7,8 @@
     "Nicht vermietet: groß zeigt „Werbung – mich kann man mieten“, klein zeigt die eigene Werbung aus „eigen“.",
     "Bilder des Kunden nach website/assets/ legen und als https://seriousspawns.com/assets/<datei> eintragen.",
     "Für alle Nutzer: WEBSITE-VEROEFFENTLICHEN.bat ausführen – sichtbar innerhalb einer Stunde, ohne Update. Im Entwicklermodus (START-DEV) gilt diese Datei sofort.",
-    "konsole = SeriousZocken Konsole (Reiter „Konsole“ im Programm + Bereich auf der Website): nach jedem Verkauf „verkauft“ um 1 erhöhen, dann WEBSITE-VEROEFFENTLICHEN.bat. Bei verkauft = gesamt zeigen Programm und Website automatisch „ausverkauft“."
+    "konsole = SeriousZocken Konsole (Reiter „Konsole“ im Programm + Bereich auf der Website): nach jedem Verkauf „verkauft“ um 1 erhöhen, dann WEBSITE-VEROEFFENTLICHEN.bat. Bei verkauft = gesamt zeigen Programm und Website automatisch „ausverkauft“.",
+    "aktion = Aktion im Programm (z. B. Christmas-Deal 2026): ankuendigungAb–ab zeigt beim Start einmal die Ankündigung, ab–bis einmal die Aktion und auf der Abo-Seite die Aktionspreise (Code geht automatisch mit). Zeiten in UTC (23:00Z = 0 Uhr deutsche Zeit). aktiv:false schaltet alles ab. Braucht die Programmversion nach 0.4.16."
   ],
   "eigen": {
     "klein": {
@@ -80,5 +81,60 @@
     "preis": "999 €",
     "paypalUrl": "https://www.paypal.com/ncp/payment/UJUFBN5MQRT7U",
     "neuBis": "2026-11-29"
+  },
+  "aktion": {
+    "id": "christmas-2026",
+    "aktiv": true,
+    "ankuendigungAb": "2026-12-22T23:00:00Z",
+    "ab": "2026-12-23T23:00:00Z",
+    "bis": "2026-12-26T23:00:00Z",
+    "codes": {
+      "pro": {
+        "code": "XMAS50",
+        "preis": "99,99 €",
+        "alt": "149,99 €",
+        "preisEn": "€99.99",
+        "altEn": "€149.99"
+      },
+      "twitch": {
+        "code": "XMAS50",
+        "preis": "99,99 €",
+        "alt": "149,99 €",
+        "preisEn": "€99.99",
+        "altEn": "€149.99"
+      },
+      "bundle": {
+        "code": "XMAS80",
+        "preis": "169,99 €",
+        "alt": "249,99 €",
+        "preisEn": "€169.99",
+        "altEn": "€249.99"
+      },
+      "player": {
+        "code": "XMAS20",
+        "preis": "49,99 €",
+        "alt": "69,99 €",
+        "preisEn": "€49.99",
+        "altEn": "€69.99"
+      }
+    },
+    "de": {
+      "ankTitel": "🎄 Ab morgen: Christmas-Deal",
+      "ankText": "Vom 24. bis 26. Dezember gibt es alle Jahresabos günstiger – nur im ersten Jahr. TikTok oder Twitch Bundle 99,99 € statt 149,99 €, TikTok + Twitch Bundle 169,99 € statt 249,99 €, Gamer Bundle 49,99 € statt 69,99 €.",
+      "titel": "🎄 Christmas-Deal – nur bis 26.12.",
+      "text": "Alle Jahresabos sind jetzt im ersten Jahr günstiger: TikTok oder Twitch Bundle 99,99 € statt 149,99 €, TikTok + Twitch Bundle 169,99 € statt 249,99 €, Gamer Bundle 49,99 € statt 69,99 €. Der Code wird beim Kauf automatisch eingetragen.",
+      "hinweis": "🎄 Christmas-Deal: Aktionspreis im ersten Jahr, danach normaler Jahrespreis – nur bis 26.12.",
+      "knopf": "Zu den Abos",
+      "spaeter": "Später"
+    },
+    "en": {
+      "ankTitel": "🎄 Christmas Deal starts tomorrow",
+      "ankText": "From 24 to 26 December every yearly subscription is cheaper – for the first year. TikTok or Twitch Bundle €99.99 instead of €149.99, TikTok + Twitch Bundle €169.99 instead of €249.99, Gamer Bundle €49.99 instead of €69.99.",
+      "titel": "🎄 Christmas Deal – only until 26 December",
+      "text": "Every yearly subscription is now cheaper for the first year: TikTok or Twitch Bundle €99.99 instead of €149.99, TikTok + Twitch Bundle €169.99 instead of €249.99, Gamer Bundle €49.99 instead of €69.99. The code is applied automatically at checkout.",
+      "hinweis": "🎄 Christmas Deal: special price for the first year, then the regular yearly price – only until 26 December.",
+      "knopf": "Show plans",
+      "spaeter": "Later"
+    }
   }
 }
