@@ -4,6 +4,7 @@
     "gross = große Fläche (340×76), klein = kleine Fläche darunter (340×40). null = nicht vermietet.",
     "Buchung eintragen: unter tiktok bzw. twitch bei gross/klein die Felder ausfüllen (Vorlage: _beispiel kopieren). Bei TikTok + Twitch in beiden eintragen.",
     "Felder: kunde (nur zur Übersicht) · bis (letzter Tag JJJJ-MM-TT, danach automatisch wieder eigene Werbung) · bild (fertiges Bannerbild, ersetzt Logo und Texte: groß 680×152, klein 680×80) · banner (wie bild, aber erst ab der Programmversion nach 0.4.16 – ältere Versionen zeigen stattdessen logo + titel + text; für die große Fläche immer banner statt bild nehmen) · logo · titel · text · farbe (#rrggbb) · weblink (true = Weblink gebucht, nur dann klickbar) · url (nur https) · knopf (Knopftext).",
+    "Klicks zählen: als url https://race.seriousspawns.com/w/<kennung> eintragen; Kennung + echtes Ziel stehen in race-relay/beliebt.js (WERBUNG). Neue Kennung ZUERST veröffentlichen (START-DEV), danach die url hier umstellen. Anzeige: Administrator › Werbebanner-Klicks.",
     "Nicht vermietet: groß zeigt „Werbung – mich kann man mieten“, klein zeigt die eigene Werbung aus „eigen“.",
     "Bilder des Kunden nach website/assets/ legen und als https://seriousspawns.com/assets/<datei> eintragen.",
     "Für alle Nutzer: WEBSITE-VEROEFFENTLICHEN.bat ausführen – sichtbar innerhalb einer Stunde, ohne Update. Im Entwicklermodus (START-DEV) gilt diese Datei sofort.",
@@ -34,7 +35,7 @@
       "text": "Werbung · Live Agentur",
       "farbe": "#c81a23",
       "weblink": true,
-      "url": "https://www.tiktok.com/@mba.media.group",
+      "url": "https://race.seriousspawns.com/w/mba",
       "knopf": " "
     },
     "klein": {
@@ -45,7 +46,7 @@
       "text": "Ersatzteile · Geschenke · Unikate",
       "farbe": "#ff7a1a",
       "weblink": true,
-      "url": "https://yourwish3d.github.io",
+      "url": "https://race.seriousspawns.com/w/yourwish3d",
       "knopf": "Ansehen"
     }
   },
@@ -59,7 +60,7 @@
       "text": "Ersatzteile · Geschenke · Unikate",
       "farbe": "#ff7a1a",
       "weblink": true,
-      "url": "https://yourwish3d.github.io",
+      "url": "https://race.seriousspawns.com/w/yourwish3d",
       "knopf": "Ansehen"
     }
   },
