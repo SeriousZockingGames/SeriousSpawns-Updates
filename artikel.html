@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeriousSpawns Shop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png">
+<!-- 🛒 Kaufseite für Einmalkäufe (2026-12-24, by SeriousZocking): ?item=stick.gold[&lang=en] – PayPal (Worker /pay/artikel/…) oder Polar (Karte usw.).
+     Artikel, Preise und Polar-Links kommen live von race.seriousspawns.com/pay/config (race-relay/paypal-artikel.json). -->
+<style>
+:root{--bg:#0b0b10;--card:#15151d;--line:#262634;--text:#ececf3;--mute:#9a9aab;--red:#b3121f;--red2:#8b0f1a;--cyan:#25f4ee;--ok:#7dffb8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#3a0a12 0%,var(--bg) 60%);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+.w{max-width:620px;margin:0 auto;padding:28px 18px 60px}a{color:var(--cyan)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.logo{font:800 22px "Segoe UI",system-ui;letter-spacing:.3px;color:#fff;text-decoration:none}.logo span{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 18px}
+.price{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}.price b{font-size:34px}.price span{color:var(--mute)}
+.per{display:flex;gap:8px;margin:12px 0 18px}.per button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0f0f16;color:var(--text);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}.per button.on{border-color:var(--red);background:rgba(179,18,31,.18)}
+ul{margin:8px 0 16px;padding-left:20px;color:#d7d7e2}li{margin:3px 0}
+label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcfdc;margin:10px 0}label.ok input{margin-top:4px;width:18px;height:18px;accent-color:var(--red)}
+#pp{margin-top:16px;min-height:50px;transition:opacity .2s}#pp.off{opacity:.35;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin-top:12px}.err{background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.4);border-radius:12px;padding:12px;margin-top:14px}
+.key{font:17px/1.4 Consolas,monospace;background:#0b0b10;border:1px solid var(--red);border-radius:12px;padding:14px;color:var(--ok);word-break:break-all;margin:10px 0}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 15px inherit;cursor:pointer;text-decoration:none}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;padding-left:34px;position:relative;margin:8px 0}.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--red2);color:#fff;font:700 13px/24px inherit;text-align:center}
+.code{display:flex;gap:8px;margin:6px 0 4px}.code input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0f0f16;color:var(--text);font:600 15px inherit;text-transform:uppercase;letter-spacing:.04em}.code input::placeholder{text-transform:none;letter-spacing:0;font-weight:400;color:var(--mute)}.code .btn{padding:10px 16px}
+#codeMsg{font-size:14px;min-height:0;margin:2px 0 8px}#codeMsg.ok{color:var(--ok)}#codeMsg.bad{color:#ff8f8f}.price s{color:var(--mute);font-size:20px;font-weight:600}.rab{display:inline-block;background:rgba(125,255,184,.12);border:1px solid rgba(125,255,184,.4);color:var(--ok);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+.foot{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}
+.art{display:flex;gap:18px;align-items:center}.art img{width:190px;height:190px;border-radius:14px;border:1px solid var(--line);object-fit:cover;background:#0b0b10}@media(max-width:480px){.art{flex-direction:column;align-items:flex-start}.art img{width:100%;height:auto;aspect-ratio:1}}
+.oder{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:16px 0}.oder:before,.oder:after{content:"";flex:1;height:1px;background:var(--line)}
+#polar{display:block;text-align:center}.alle{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:18px}.alle a{display:block;text-align:center;font-size:12px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:6px}.alle a.on{border-color:var(--red);color:var(--text)}.alle img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><a class="logo" href="/" id="home">Serious<span>Spawns</span></a><a href="#" id="lang" style="font-size:14px">English</a></div>
+  <div class="card" id="kauf">
+    <div class="art"><img id="bild" alt=""><div><h1 id="t">…</h1><p class="sub" id="st" style="margin-bottom:6px"></p><div class="price"><b id="preis"></b><span id="preisz"></span></div></div></div>
+    <ul id="liste"></ul>
+    <div id="kasse">
+    <label class="ok"><input type="checkbox" id="c1"><span id="c1t"></span></label>
+    <label class="ok"><input type="checkbox" id="c2"><span id="c2t"></span></label>
+    <div id="pp" class="off"></div>
+    <div id="msg"></div>
+    <div class="oder" id="oder"></div>
+    <a class="btn ghost" id="polar" target="_blank" rel="noopener"></a>
+    <p class="hint" id="h"></p>
+    </div>
+    <div class="alle" id="alle"></div>
+  </div>
+  <div class="card" id="fertig" hidden>
+    <h1 id="ft"></h1><p class="sub" id="fst"></p>
+    <div class="key" id="key"></div>
+    <button class="btn" id="copy"></button>
+    <ol class="steps" id="fsteps"></ol>
+    <p class="hint" id="fh"></p>
+  </div>
+  <p class="foot"><a href="/agb.html" id="lagb"></a> · <a href="/datenschutz.html" id="ldat"></a> · <a href="/impressum.html" id="limp"></a></p>
+</div>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id), API = 'https://race.seriousspawns.com/pay/';
+  let en = Q.get('lang') === 'en' || (!Q.get('lang') && !/^de/i.test(navigator.language || 'de')), item = Q.get('item') || 'stick.gold', CFG = null, sdk = false, bezahlt = false;
+  const L = {
+    de: { einmal: 'einmalig', liste: ['Für dein Strichmännchen in Serious Dimensions – in allen sieben Welten', 'Einmal kaufen, dauerhaft behalten', 'Schlüssel gilt auf 2 PCs'],
+      c1: 'Ich habe die <a href="/agb.html" target="_blank">AGB</a> und die <a href="/datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen.',
+      c2: 'Ich stimme ausdrücklich zu, dass ihr vor Ablauf der Widerrufsfrist mit der Vertragserfüllung beginnt (Schlüssel gleich nach dem Kauf). Mir ist bekannt, dass ich durch diese Zustimmung mit Beginn der Vertragserfüllung mein Widerrufsrecht verliere (<a href="/agb.html#widerruf" target="_blank">Widerrufsbelehrung</a>).',
+      h: 'Verkäufer bei PayPal-Zahlung: SeriousZocking (Kleinunternehmer, keine USt. nach § 19 UStG), Rechnung per E-Mail. Bei Karte & Co. ist Polar der Verkäufer.',
+      oder: 'oder', polar: 'Mit Karte, Apple Pay oder Google Pay zahlen (Polar)', nicht: 'PayPal ist gerade nicht erreichbar. Du kannst mit Karte über Polar zahlen.', laden: 'PayPal wird geladen …', pruef: 'Zahlung bestätigt – dein Schlüssel wird erstellt …', weg: 'Diesen Artikel gibt es nicht (mehr).',
+      ft: 'Danke für deinen Kauf! 🎉', fst: 'Das ist dein Schlüssel:', copy: 'Schlüssel kopieren', kopiert: '✓ Kopiert', fsteps: ['SeriousSpawns öffnen', 'Links auf „Shop“ klicken', 'Schlüssel einfügen und auf „Einlösen“ klicken'],
+      fh: e => `Schlüssel und Rechnung schicken wir dir auch per E-Mail${e ? ' an ' + e : ''}.`, alt: e => `Dein Schlüssel wurde schon früher per E-Mail${e ? ' an ' + e : ''} verschickt.`,
+      fehler: 'Etwas ist schiefgelaufen. Wenn PayPal abgebucht hat, kommt dein Schlüssel per E-Mail. Sonst schreib an support@seriousspawns.com.', abbruch: 'Zahlung abgebrochen – es wurde nichts abgebucht.', agb: 'AGB', dat: 'Datenschutz', imp: 'Impressum', lang: 'English' },
+    en: { einmal: 'one-time', liste: ['For your stickman in Serious Dimensions – in all seven worlds', 'Buy once, keep it for good', 'Key works on 2 PCs'],
+      c1: 'I have read the <a href="/en/terms.html" target="_blank">terms</a> and the <a href="/en/privacy.html" target="_blank">privacy policy</a>.',
+      c2: 'I expressly agree that you begin performing the contract before the end of the withdrawal period (key immediately after purchase). I understand that by giving this consent I lose my right of withdrawal once performance begins (<a href="/en/terms.html#withdrawal" target="_blank">withdrawal policy</a>).',
+      h: 'Seller for PayPal payments: SeriousZocking (German small business, no VAT under § 19 UStG), invoice by email. For card and other payments the seller is Polar.',
+      oder: 'or', polar: 'Pay by card, Apple Pay or Google Pay (Polar)', nicht: 'PayPal is not available right now. You can pay by card via Polar.', laden: 'Loading PayPal …', pruef: 'Payment confirmed – creating your key …', weg: 'This item is not available (any more).',
+      ft: 'Thank you for your purchase! 🎉', fst: 'This is your key:', copy: 'Copy key', kopiert: '✓ Copied', fsteps: ['Open SeriousSpawns', 'Click “Shop” on the left', 'Paste the key and click “Redeem”'],
+      fh: e => `We also send the key and the invoice by email${e ? ' to ' + e : ''}.`, alt: e => `Your key was already sent by email${e ? ' to ' + e : ''}.`,
+      fehler: 'Something went wrong. If PayPal charged you, your key will arrive by email. Otherwise write to support@seriousspawns.com.', abbruch: 'Payment cancelled – nothing was charged.', agb: 'Terms', dat: 'Privacy', imp: 'Imprint', lang: 'Deutsch' } };
+  const T = () => L[en ? 'en' : 'de'], fmt = p => en ? '€' + (+p).toFixed(2) : (+p).toFixed(2).replace('.', ',') + ' €';
+  const msg = (h, err) => { $('msg').innerHTML = ''; if (h) { const d = document.createElement('div'); d.className = err ? 'err' : 'hint'; d.textContent = h; $('msg').append(d); } };
+  const A = () => { const a = CFG?.artikel; return a && Object.prototype.hasOwnProperty.call(a, item) ? a[item] : null; };
+  function render() {
+    const t = T(), a = A(); document.documentElement.lang = en ? 'en' : 'de';
+    $('t').textContent = a ? (en ? a.en : a.de) : CFG ? t.weg : '…'; document.title = (a ? (en ? a.en : a.de) + ' – ' : '') + 'SeriousSpawns Shop'; $('st').textContent = a ? (en ? a.textEn : a.textDe) : '';
+    $('bild').hidden = !a; if (a) $('bild').src = 'assets/shop/' + a.bild; $('kasse').hidden = !a; $('preis').textContent = a ? fmt(a.price) : ''; $('preisz').textContent = a ? t.einmal : '';
+    $('liste').innerHTML = a ? t.liste.map(x => `<li>${x}</li>`).join('') : ''; $('c1t').innerHTML = t.c1; $('c2t').innerHTML = t.c2; $('h').textContent = t.h; $('oder').textContent = t.oder; $('polar').textContent = t.polar;
+    if (a) $('polar').href = a.polar; else $('polar').removeAttribute('href');
+    $('alle').replaceChildren(...Object.entries(CFG?.artikel || {}).map(([id, x]) => { const l = document.createElement('a'), i = document.createElement('img'); l.href = '?item=' + encodeURIComponent(id) + (en ? '&lang=en' : '&lang=de'); l.className = id === item ? 'on' : ''; i.src = 'assets/shop/' + x.bild; i.alt = ''; i.loading = 'lazy'; l.append(i, (en ? x.en : x.de).replace(/^.*[„“](.+)[“”]$/, '$1')); return l; }));
+    $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/'; $('lagb').href = en ? '/en/terms.html' : '/agb.html'; $('ldat').href = en ? '/en/privacy.html' : '/datenschutz.html';
+    $('copy').textContent = t.copy; $('ft').textContent = t.ft; $('fst').textContent = t.fst; $('fsteps').innerHTML = t.fsteps.map(x => `<li>${x}</li>`).join(''); freigabe();
+  }
+  const freigabe = () => $('pp').classList.toggle('off', bezahlt || !($('c1').checked && $('c2').checked));
+  $('c1').onchange = $('c2').onchange = freigabe; $('lang').onclick = e => { e.preventDefault(); en = !en; render(); };
+  $('copy').onclick = () => { navigator.clipboard?.writeText($('key').textContent).then(() => { $('copy').textContent = T().kopiert; setTimeout(() => $('copy').textContent = T().copy, 1800); }); };
+  const post = (w, b) => fetch(API + 'artikel/' + w, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
+  async function holen(id) {
+    bezahlt = true; freigabe(); msg(T().pruef);
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await post('capture', { orderID: id, zustimmung: { agb: $('c1').checked, widerruf: $('c2').checked, sprache: en ? 'en' : 'de' } }), j = await r.json();
+        if (j.ok) { $('kauf').hidden = true; $('fertig').hidden = false; if (j.key) { $('key').textContent = j.key; $('fh').textContent = T().fh(j.email); } else { $('key').hidden = $('copy').hidden = true; $('fh').textContent = T().alt(j.email); } scrollTo(0, 0); return; }
+        if (r.status === 400 || r.status === 403) { bezahlt = false; freigabe(); msg(en ? T().fehler : j.error || T().fehler, true); return; }
+      } catch {}
+      await new Promise(r => setTimeout(r, 3000));
+    }
+    msg(T().fehler + ' (' + id + ')', true);
+  }
+  function buttons() {
+    if (!sdk || !A()) return; $('pp').innerHTML = '';
+    paypal.Buttons({ style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'buynow' },
+      createOrder: () => post('create', { item, lang: en ? 'en' : 'de' }).then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'create'); return j.id; }),
+      onApprove: d => holen(d.orderID), onCancel: () => msg(T().abbruch), onError: () => { if (!bezahlt) msg(T().fehler, true); } }).render('#pp');
+  }
+  render();
+  fetch(API + 'config').then(r => r.json()).then(c => {
+    CFG = c; render(); if (!A()) return;
+    if (!c.ready || !c.clientId) { msg(T().nicht); $('pp').hidden = true; return; }
+    msg(T().laden); const s = document.createElement('script');
+    s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(c.clientId)}&intent=capture&currency=EUR&components=buttons&disable-funding=card,sepa`;
+    s.onload = () => { sdk = true; msg(''); buttons(); }; s.onerror = () => msg(T().nicht, true); document.head.appendChild(s);
+  }).catch(() => { msg(T().nicht, true); });
+})();
+</script>
+</body>
+</html>
