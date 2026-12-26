@@ -2,6 +2,22 @@
  "_info": "Werbespot-Slideshow der Startseite – gepflegt von tools/website-spots.js (START-DEV fragt bei neuen Spots). Reihenfolge = Abspielreihenfolge.",
  "spots": [
   {
+   "s": "spot-sotf-bye9",
+   "t": "SOTF",
+   "te": "SOTF",
+   "quelle": "desktop/seriousspawns/werbung/seriousspawns_sotf_werbespot.mp4",
+   "seit": "2026-12-26"
+  },
+  {
+   "s": "spot-serious-dimensions-outnow-de-mit-musik-axqm",
+   "se": "spot-serious-dimensions-outnow-en-mit-musik-bf01",
+   "t": "Serious Dimensions",
+   "te": "Serious Dimensions",
+   "quelle": "desktop/seriousspawns/werbung/serious-dimensions-outnow-de-mit-musik.mp4",
+   "quelleEn": "desktop/seriousspawns/werbung/serious-dimensions-outnow-en-mit-musik.mp4",
+   "seit": "2026-12-26"
+  },
+  {
    "s": "spot-super-mario-world",
    "se": "spot-super-mario-world-en",
    "t": "Super Mario World",
@@ -23,43 +39,6 @@
    "te": "Ultimate",
    "quelle": "desktop/seriousspawns/werbung/seriousspawns-ultimate-werbung.mp4",
    "seit": "2026-12-22"
-  },
-  {
-   "s": "spot-community-pets",
-   "se": "spot-community-pets-en",
-   "t": "Community Pets",
-   "te": "Community Pets",
-   "quelle": "desktop/seriousspawns werbung/seriousspawns-community-pets-werbespot-2026-12-17-de.mp4",
-   "seit": "2026-12-17"
-  },
-  {
-   "s": "spot-re-requiem",
-   "se": "spot-re-requiem-en",
-   "t": "Resident Evil Requiem",
-   "te": "Resident Evil Requiem",
-   "quelle": "desktop/seriousspawns werbung/seriousspawns-re-requiem-werbespot-2026-12-16-de.mp4",
-   "seit": "2026-12-16"
-  },
-  {
-   "s": "spot-7-tage",
-   "t": "7 Tage Pro gratis",
-   "te": "7 days Pro free",
-   "quelle": "desktop/seriousspawns/promo/seriousspawns-7-tage-pro-gratis-33s.mp4",
-   "seit": "2026-12-11"
-  },
-  {
-   "s": "spot-live",
-   "t": "Live im Stream",
-   "te": "Live on stream",
-   "quelle": "videos/seriousspawns highlights/2026-12-08/seriousspawns-werbeclip-2026-12-08.mp4",
-   "seit": "2026-12-11"
-  },
-  {
-   "s": "spot-mods",
-   "t": "Spawn-Mods für große Spiele",
-   "te": "Spawn mods for big games",
-   "quelle": "desktop/seriousspawns/promo/seriousspawns-mods-werbespot-60s.mp4",
-   "seit": "2026-12-11"
   }
  ],
  "bekannt": [
@@ -79,6 +58,13 @@
   "desktop/seriousspawns/werbung/seriousspawns-storm-pier-promo-en-with-music.mp4",
   "desktop/seriousspawns/werbung/storm pier vorschau.mp4",
   "desktop/seriousspawns/werbung/serious-dimensions-trailer-en.mp4",
-  "desktop/seriousspawns/promo/breaking-bonbon-werbespot-50s-gpu.mp4"
+  "desktop/seriousspawns/promo/breaking-bonbon-werbespot-50s-gpu.mp4",
+  "desktop/seriousspawns/werbung/serious-dimensions-outnow-de-nur-effekte.mp4",
+  "desktop/seriousspawns/werbung/serious-dimensions-outnow-en-mit-musik.mp4",
+  "desktop/seriousspawns/werbung/serious-dimensions-outnow-en-nur-effekte.mp4"
+ ],
+ "aussortiert": [
+  "spot-serious-dimensions-outnow-de-nur-effekte-b6a6",
+  "spot-serious-dimensions-outnow-en-nur-effekte-bm0l"
  ]
 }
