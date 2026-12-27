@@ -26,14 +26,6 @@
    "seit": "2026-12-25"
   },
   {
-   "s": "spot-serious-dimensions",
-   "se": "spot-serious-dimensions-en",
-   "t": "Serious Dimensions",
-   "te": "Serious Dimensions",
-   "quelle": "desktop/seriousspawns/werbung/serious-dimensions-werbespot-de.mp4",
-   "seit": "2026-12-24"
-  },
-  {
    "s": "spot-ultimate-e15s",
    "t": "Ultimate",
    "te": "Ultimate",
@@ -61,7 +53,8 @@
   "desktop/seriousspawns/promo/breaking-bonbon-werbespot-50s-gpu.mp4",
   "desktop/seriousspawns/werbung/serious-dimensions-outnow-de-nur-effekte.mp4",
   "desktop/seriousspawns/werbung/serious-dimensions-outnow-en-mit-musik.mp4",
-  "desktop/seriousspawns/werbung/serious-dimensions-outnow-en-nur-effekte.mp4"
+  "desktop/seriousspawns/werbung/serious-dimensions-outnow-en-nur-effekte.mp4",
+  "desktop/seriousspawns/werbung/serious-dimensions-werbespot-de.mp4"
  ],
  "aussortiert": [
   "spot-serious-dimensions-outnow-de-nur-effekte-b6a6",
