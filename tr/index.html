@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok LIVE ve Twitch için interaktif oyunlar | SeriousSpawns</title>
+<meta name="description" content="İzleyicilerin oyununu kontrol etsin: hediyeler, beğeniler ve bitler canlı yayında düşman ve boss çıkarır. Windows için 58 oyun, 7 gün ücretsiz Pro.">
+<link rel="canonical" href="https://seriousspawns.com/tr/">
+<link rel="alternate" hreflang="de" href="https://seriousspawns.com/">
+<link rel="alternate" hreflang="en" href="https://seriousspawns.com/en/">
+<link rel="alternate" hreflang="pt" href="https://seriousspawns.com/pt/">
+<link rel="alternate" hreflang="es" href="https://seriousspawns.com/es/">
+<link rel="alternate" hreflang="id" href="https://seriousspawns.com/id/">
+<link rel="alternate" hreflang="tr" href="https://seriousspawns.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://seriousspawns.com/en/">
+<link rel="icon" href="/assets/favicon.png">
+<meta property="og:site_name" content="SeriousSpawns">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="TikTok LIVE ve Twitch için interaktif oyunlar | SeriousSpawns">
+<meta property="og:description" content="İzleyicilerin oyununu kontrol etsin: hediyeler, beğeniler ve bitler canlı yayında düşman ve boss çıkarır. Windows için 58 oyun, 7 gün ücretsiz Pro.">
+<meta property="og:image" content="https://seriousspawns.com/assets/spot-poster.jpg">
+<meta property="og:url" content="https://seriousspawns.com/tr/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SeriousSpawns", "url": "https://seriousspawns.com/tr/", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": "tr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SeriousSpawns Türkçe mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, programın dil menüsünde Türkçe var. Destek ekibi İngilizce veya Almanca yanıt verir."}}, {"@type": "Question", "name": "OBS gerekli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. TikTok LIVE Studio yeterli. OBS de çalışır."}}, {"@type": "Question", "name": "TikTok şifremi vermem gerekiyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. TikTok için kullanıcı adın yeterli. Twitch’te doğrudan resmi Twitch sayfasından giriş yaparsın."}}, {"@type": "Question", "name": "Daha çok para kazanır mıyım?", "acceptedAnswer": {"@type": "Answer", "text": "Garantisi yok. Ama hediyeler görünür ve eğlenceli olur, bu da izleyiciye katılmak için bir sebep verir."}}, {"@type": "Question", "name": "Telefonda veya Mac’te çalışır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Windows 10 (1809 veya daha yeni) ya da Windows 11 yüklü 64 bit bir bilgisayar gerekir."}}]}</script>
+<style>
+@font-face{font-family:Bungee;src:url(/assets/bungee-latin-400-normal.ttf);font-display:swap}
+@font-face{font-family:Chakra;src:url(/assets/chakra-petch-latin-700-normal.ttf);font-display:swap}
+:root{--bg:#0b0b10;--panel:#14141c;--line:#262634;--text:#ececf3;--mute:#9a9ab0;--red:#ff2d55;--cyan:#25f4ee;--tw:#9146ff;--tw2:#bf94ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--cyan)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,11,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:62px;max-width:1080px}
+nav img{width:36px;height:36px;border-radius:9px}nav b{font-family:Bungee,sans-serif;font-weight:400;font-size:18px}nav b span{color:var(--red)}
+nav .grow{flex:1}nav a.home{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+nav .links a{color:var(--mute);text-decoration:none;font-size:14px;margin-left:14px}nav .links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ff2d55,#ff7a3d);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:12px;box-shadow:0 8px 28px rgba(255,45,85,.35)}
+.btn.small{padding:9px 16px;font-size:14px;box-shadow:none}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.btn.tw{background:linear-gradient(135deg,#9146ff,#bf94ff);box-shadow:0 8px 28px rgba(145,70,255,.35)}
+header{padding:50px 0 28px;background:radial-gradient(600px 400px at 15% 20%,rgba(255,45,85,.22),transparent 70%),radial-gradient(600px 400px at 90% 80%,rgba(145,70,255,.2),transparent 70%)}
+header.twh{background:radial-gradient(600px 400px at 15% 20%,rgba(145,70,255,.32),transparent 70%),radial-gradient(600px 400px at 90% 80%,rgba(37,244,238,.12),transparent 70%)}
+.crumbs{font-size:13px;color:var(--mute);margin-bottom:10px}.crumbs a{color:var(--mute)}
+.kicker{font-family:Chakra,sans-serif;color:var(--cyan);letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+h1{font-family:Bungee,sans-serif;font-weight:400;font-size:clamp(28px,5vw,46px);line-height:1.1;margin:10px 0 16px}h1 em{font-style:normal;color:var(--red)}.twh h1 em{color:var(--tw2)}
+h2{font-family:Bungee,sans-serif;font-weight:400;font-size:clamp(21px,3.2vw,29px);line-height:1.18;margin:46px 0 12px}
+h3{margin:0 0 4px;font-size:18px}
+.lead{font-size:19px;color:#cfcfe0}p,li{color:#d4d4e2}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+.hero-img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);margin:18px 0 0;display:block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.card p{margin:0;font-size:15px;color:#c4c4d4}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.g:hover{transform:translateY(-2px);border-color:#3a3a50}
+.g img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#1b1b26}.mods .g img{aspect-ratio:460/215}
+.g div{padding:12px 14px}.g b{display:block;font-size:16px}.g p{margin:4px 0 0;font-size:14px;color:#b9b9cb;line-height:1.5}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--red);color:#fff;margin-left:6px;vertical-align:2px}.tag.soon{background:#3a3a50}.tag.free{background:#18a058}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0}
+.hubs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}.hubs a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--text)}.hubs a b{display:block;font-size:17px}.hubs a span{color:#b9b9cb;font-size:14px}
+.note{color:var(--mute);font-size:13px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px;margin-top:56px}footer .wrap{max-width:1080px}footer a{color:var(--mute)}footer .cols{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px}
+@media(max-width:820px){.games{grid-template-columns:repeat(2,1fr)}nav .links{display:none}}
+@media(max-width:560px){.grid,.hubs,.games{grid-template-columns:1fr}}
+/* handy-nav */@media(max-width:480px){nav .wrap{gap:8px;padding:0 12px}nav b{font-size:15px}nav .btn.small{white-space:nowrap;padding:8px 10px;font-size:13px}}
+</style>
+<style>.langs{margin:0 0 12px}.langs a{white-space:nowrap}.spot{display:block;width:min(270px,70vw);aspect-ratio:9/16;border-radius:26px;border:6px solid #1c1c26;background:#000;margin:26px auto 0}h1,h2{font-family:Segoe UI,system-ui,sans-serif!important;font-weight:800!important}.kicker{font-family:Segoe UI,system-ui,sans-serif;font-weight:700}</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="home" href="/tr/"><img src="/assets/logo.png" alt="SeriousSpawns Logo" width="36" height="36"><b>Serious<span>Spawns</span></b></a>
+  <span class="links"><a href="/tr/tiktok-canli-oyunlari.html">TikTok LIVE oyunları</a><a href="/tr/tiktok-modlari.html">Spawn modları</a></span>
+  <span class="grow"></span>
+  <a href="/en/" hreflang="en" onclick="try{localStorage.setItem('ssLang','en')}catch(e){}" style="color:var(--mute);text-decoration:none;font-size:14px">English</a>
+  <a class="btn small" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.25/SeriousSpawns-Setup-0.4.25.exe">⬇ İndir</a>
+</div></nav>
+
+<header><div class="wrap">
+  
+  <div class="kicker">TikTok LIVE ve Twitch yayıncıları için</div>
+  <h1>İzleyicilerin oyununu <em>kontrol ediyor</em></h1>
+  <p class="lead">SeriousSpawns, TikTok veya Twitch yayınını oyununa bağlar. Hediyeler, beğeniler, bitler ve sohbet komutları sen oynarken düşman, boss ve kaos çıkarır.</p>
+  <div class="cta"><a class="btn" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.25/SeriousSpawns-Setup-0.4.25.exe">🎁 7 gün ücretsiz Pro</a><a class="btn ghost" href="#jogos">Oyunları gör</a></div>
+  <p class="note">Kayıt yok, TikTok şifresi yok, ödeme bilgisi yok. Windows 10 ve 11.</p>
+</div></header>
+<main class="wrap">
+  <video class="spot" src="/assets/spots/spot-serious-dimensions-outnow-en-mit-musik-bf01.mp4" poster="/assets/spots/spot-serious-dimensions-outnow-en-mit-musik-bf01.jpg" controls muted playsinline preload="none"></video>
+  <h2>Nasıl çalışır</h2>
+  <div class="grid"><div class="card"><h3>🎁 Hediyeler düşman olur</h3><p>Bir Gül düşman, bir Galaksi boss gönderir. Hangi hediyenin ne yapacağına sen karar verirsin.</p></div><div class="card"><h3>🏷️ İsim oyunda görünür</h3><p>İzleyicinin adı gönderdiği şeyin üstünde durur ve yayındaki herkes görür.</p></div><div class="card"><h3>🎮 Gerçekten sen oynarsın</h3><p>Kendi kendine çalışan bir oyun değil: sen oynarsın, sohbet yardım eder ya da işini zorlaştırır.</p></div><div class="card"><h3>📺 TikTok LIVE Studio veya OBS</h3><p>Sanal kamerayı kullan ya da overlay bağlantısını yapıştır. OBS şart değil.</p></div></div>
+  <h2 id="jogos">Yayının için popüler oyunlar</h2>
+  <p>Canlı yayın için hazırlanmış 58 özgün oyun var ve yenileri gelmeye devam ediyor. Her birini tek tıkla kurarsın.</p>
+  <div class="games"><a class="g" href="/en/games/serious-dimensions.html" hreflang="en"><img src="/assets/serious-dimensions.jpg" alt="Serious Dimensions" loading="lazy"><div><b>Serious Dimensions</b><p>Yedi dünyada tek koşu: her portal bir sonraki bölüme açılır, sana neyin çarpacağına sohbet karar verir.</p></div></a><a class="g" href="/en/games/go-karts.html" hreflang="en"><img src="/assets/en/go-karts.jpg" alt="Go-Karts" loading="lazy"><div><b>Go-Karts</b><p>7 sürücüye karşı kart yarışı; süper güçler ve uzaya uzanan 8 pist.</p></div></a><a class="g" href="/en/games/robo-mart.html" hreflang="en"><img src="/assets/robo-mart.jpg" alt="Robo Mart" loading="lazy"><div><b>Robo Mart</b><p>Leş gibi bir süpermarkette robot süpürgeyi yönet ve hep daha iyi robotlar al.</p></div></a><a class="g" href="/en/games/community-pets.html" hreflang="en"><img src="/assets/community-pets.jpg" alt="Community Pets" loading="lazy"><div><b>Community Pets</b><p>İzleyiciler kendi büyülü hayvanlarını yumurtadan efsanevi hâline kadar büyütür.</p></div></a><a class="g" href="/en/games/boxchaos.html" hreflang="en"><img src="/assets/boxchaos.jpg" alt="Boxchaos" loading="lazy"><div><b>Boxchaos</b><p>Sohbet blok, ejderha ve elmas atarken kutuyu doldur.</p></div></a><a class="g" href="/en/games/steps.html" hreflang="en"><img src="/assets/steps.jpg" alt="Steps" loading="lazy"><div><b>Steps</b><p>Cennetin kapısına çıkan merdiven; süper güçler, gizli dünyalar ve bosslar.</p></div></a></div>
+  <p><a href="/tr/tiktok-canli-oyunlari.html">TikTok LIVE oyunları →</a></p>
+  <h2>Ünlü oyunlar için spawn modları</h2>
+  <p>İzleyicilerin 18 ünlü oyuna gerçek düşmanlar gönderir. Her düşmanın üstünde isim ve profil fotoğrafı görünür.</p>
+  <div class="games mods"><a class="g" href="/en/mods/resident-evil-requiem.html" hreflang="en"><img src="/assets/mods/re9-requiem.jpg" alt="Resident Evil Requiem" loading="lazy"><div><b>Resident Evil Requiem</b><p>Her bölgede dev sürüler: zombiler, Lickerlar, Mr. X ve HUNK.</p></div></a><a class="g" href="/en/mods/dying-light-the-beast.html" hreflang="en"><img src="/assets/mods/dying-light-the-beast.jpg" alt="Dying Light: The Beast" loading="lazy"><div><b>Dying Light: The Beast</b><p>Enfekteler, Volatilelar, Baron askerleri ve kimeralar; co-op da var.</p></div></a><a class="g" href="/en/mods/fallout-4.html" hreflang="en"><img src="/assets/mods/fallout4.jpg" alt="Fallout 4" loading="lazy"><div><b>Fallout 4</b><p>Yağmacılar, süper mutantlar, ölüm pençeleri ve hatta atom bombası.</p></div></a><a class="g" href="/en/mods/resident-evil-4.html" hreflang="en"><img src="/assets/mods/re4-remake.jpg" alt="Resident Evil 4" loading="lazy"><div><b>Resident Evil 4</b><p>Ganadolar, ada askerleri ve tarikatçılar; sürüler ve dev düşmanlarla.</p></div></a><a class="g" href="/en/mods/minecraft.html" hreflang="en"><img src="/assets/mods/minecraft.jpg" alt="Minecraft (Java)" loading="lazy"><div><b>Minecraft (Java)</b><p>İzleyicilerinin profil fotoğraflı blokları ve yaratıklar.</p></div></a><a class="g" href="/en/mods/dark-souls-iii.html" hreflang="en"><img src="/assets/mods/ds3.jpg" alt="Dark Souls III" loading="lazy"><div><b>Dark Souls III</b><p>Lothric’in düşmanları ve tüm bossları, istediğin bölgede.</p></div></a></div>
+  <p><a href="/tr/tiktok-modlari.html">Tüm modları gör →</a></p>
+  <h2>5 dakikada yayında</h2>
+  <ol class="steps"><li>SeriousSpawns’u indir ve kur.</li><li>TikTok kullanıcı adını yaz ya da Twitch ile giriş yap.</li><li>Bir oyun seç ve kur düğmesine bas.</li><li>Overlay bağlantısını TikTok LIVE Studio’ya veya OBS’ye yapıştır ya da sanal kamerayı kullan.</li><li>Bir test spawnı dene ve yayına başla.</li></ol>
+  <p class="note">Windows “Windows kişisel bilgisayarınızı korudu” derse “Ek bilgi”ye, ardından “Yine de çalıştır”a tıkla.</p>
+  <h2>Fiyatlar</h2>
+  <table><tr><th>Paket</th><th>Fiyat</th><th>Kimin için</th></tr><tr><td>Free</td><td>0 €</td><td>Denemek için, filigranlı ve 2 ücretsiz oyun</td></tr><tr><td>TikTok Bundle</td><td>14,99 € / ay</td><td>TikTok LIVE yayıncıları</td></tr><tr><td>Twitch Bundle</td><td>14,99 € / ay</td><td>Twitch yayıncıları</td></tr><tr><td>TikTok + Twitch Bundle</td><td>24,99 € / ay</td><td>İki platformda yayın yapanlar</td></tr><tr><td>Gamer Bundle</td><td>6,99 € / ay</td><td>Yayın yapmadan tek başına veya arkadaşlarla oynamak</td></tr></table><p class="note">Fiyatlar euro cinsindendir; bankan tutarı çevirir. İstediğin zaman, ödenen dönemin sonuna kadar iptal edebilirsin.</p>
+  <p><a href="/en/#plans">Paketleri gör ve satın al (İngilizce) →</a></p>
+  <h2>Sık sorulan sorular</h2>
+  <details><summary>SeriousSpawns Türkçe mi?</summary><p>Evet, programın dil menüsünde Türkçe var. Destek ekibi İngilizce veya Almanca yanıt verir.</p></details><details><summary>OBS gerekli mi?</summary><p>Hayır. TikTok LIVE Studio yeterli. OBS de çalışır.</p></details><details><summary>TikTok şifremi vermem gerekiyor mu?</summary><p>Hayır. TikTok için kullanıcı adın yeterli. Twitch’te doğrudan resmi Twitch sayfasından giriş yaparsın.</p></details><details><summary>Daha çok para kazanır mıyım?</summary><p>Garantisi yok. Ama hediyeler görünür ve eğlenceli olur, bu da izleyiciye katılmak için bir sebep verir.</p></details><details><summary>Telefonda veya Mac’te çalışır mı?</summary><p>Hayır. Windows 10 (1809 veya daha yeni) ya da Windows 11 yüklü 64 bit bir bilgisayar gerekir.</p></details>
+  <h2>Topluluğa katıl</h2>
+  <div class="hubs"><a href="https://discord.gg/zV96KSF4T9" target="_blank" rel="noopener"><b>Discord →</b><span>SeriousSpawns</span></a><a href="https://www.tiktok.com/@seriouszocking" target="_blank" rel="noopener"><b>TikTok →</b><span>@seriouszocking</span></a></div>
+  <div class="cta"><a class="btn" href="https://github.com/SeriousZockingGames/SeriousSpawns-Updates/releases/download/v0.4.25/SeriousSpawns-Setup-0.4.25.exe">🎁 7 gün ücretsiz Pro</a></div>
+  <p class="note">Tüm oyunlar ve Pro özellikler 7 gün açık. Spawn modları yalnızca abonelikle gelir. Sonra ücretsiz sürümle devam edersin. Hiçbir ücret alınmaz.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs"><a href="/" hreflang="de" lang="de" onclick="try{localStorage.setItem('ssLang','de')}catch(e){}">Deutsch</a> · <a href="/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('ssLang','en')}catch(e){}">English</a> · <a href="/pt/" hreflang="pt" lang="pt" onclick="try{localStorage.setItem('ssLang','pt')}catch(e){}">Português</a> · <a href="/es/" hreflang="es" lang="es" onclick="try{localStorage.setItem('ssLang','es')}catch(e){}">Español</a> · <a href="/id/" hreflang="id" lang="id" onclick="try{localStorage.setItem('ssLang','id')}catch(e){}">Bahasa Indonesia</a></div>
+  <div class="cols"><a href="/tr/">Ana sayfa</a><a href="/tr/tiktok-canli-oyunlari.html">TikTok LIVE oyunları</a><a href="/tr/tiktok-modlari.html">Spawn modları</a><a href="/en/legal-notice.html">Yasal bilgi (EN)</a><a href="/en/privacy.html">Gizlilik (EN)</a><a href="/en/terms.html">Koşullar ve iadeler (EN)</a><a href="https://discord.gg/zV96KSF4T9" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@seriouszocking" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@SeriousZocking" target="_blank" rel="noopener">YouTube</a></div>
+  <div>© 2026 SeriousZocking · SeriousSpawns · SeriousSpawns bağımsız bir projedir; TikTok, Twitch veya adı geçen oyunların yayıncılarıyla bağlantısı yoktur.</div>
+</div></footer>
+</body>
+</html>
