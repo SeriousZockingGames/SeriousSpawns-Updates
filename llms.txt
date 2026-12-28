@@ -1,10 +1,10 @@
 # SeriousSpawns
 
-> SeriousSpawns is a Windows app for interactive live streams on TikTok LIVE and Twitch. Viewers spawn enemies, bosses and effects into the streamer's game with gifts, likes, follows, chat commands, bits, subs and channel points – with their name and profile picture above every spawn. It includes 58 original interactive games and spawn mods for 19 well-known games.
+> SeriousSpawns is a Windows app for interactive live streams on TikTok LIVE and Twitch. Viewers spawn enemies, bosses and effects into the streamer's game with gifts, likes, follows, chat commands, bits, subs and channel points – with their name and profile picture above every spawn. It includes 60 original interactive games and spawn mods for 19 well-known games.
 
 Key facts:
 - Platforms: TikTok LIVE and Twitch. Runs on Windows 10 (1809+) and Windows 11, 64-bit. Works with TikTok LIVE Studio (virtual camera, no OBS needed) and with OBS.
-- Games: 58 original games made for live streams (e.g. Go-Karts, Boxchaos, Steps, Stop the Train, Summit Chaos, Strike Chaos, Putt Chaos, Zombie Garden).
+- Games: 60 original games made for live streams (e.g. Go-Karts, Boxchaos, Steps, Stop the Train, Summit Chaos, Strike Chaos, Putt Chaos, Zombie Garden).
 - Spawn mods for 19 games: Resident Evil Requiem, Days Gone, Dying Light: The Beast, Fallout 4, Resident Evil HD Remaster, Resident Evil 4, Resident Evil 3, Resident Evil Village, Resident Evil 7, Dark Souls III, Little Nightmares III, Resident Evil 2, Devil May Cry 5, Dead Rising 4, Mortal Shell 2, The Classrooms, Minecraft (Java), Slackers – Carts of Glory, Sons of the Forest. The user must own the game.
 - Resident Evil Requiem spawn mod: every enemy can be spawned in every area (spawns wait during cutscenes, loading screens and a few story scenes); up to 80 enemies at once in the developer's own test on an RTX 4080 SUPER. Details: https://seriousspawns.com/en/mods/resident-evil-requiem.html
 - Resident Evil Village spawn mod: viewers spawn Lycans, Varcolacs, Moroaicas, Samcas and Heisenberg's soldiers (incl. tank and jet soldiers) as single enemies or hordes, with elite tiers and their name above every enemy. Details: https://seriousspawns.com/en/mods/resident-evil-village.html
