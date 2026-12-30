@@ -12,6 +12,17 @@
     + '.rv-card.top{border-color:rgba(255,201,74,.55);box-shadow:0 0 22px rgba(255,201,74,.1)}.rv-card blockquote{margin:0;font-size:15.5px;line-height:1.5;color:var(--text,#ececf3);white-space:pre-wrap}'
     + '.rv-card figcaption{margin-top:auto;font-size:13.5px;color:var(--mute,#9a9ab0)}.rv-card figcaption b{color:var(--text,#ececf3)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  // 🎮 Spiele & Mods (2026-12-30): eigener Block darunter, ebenfalls nur Freigegebenes
+  fetch('https://race.seriousspawns.com/reviews/spiele', { mode: 'cors' }).then(function (r) { return r.json(); }).then(function (d) {
+    var all = [], sp = (d && d.spiele) || {};
+    Object.keys(sp).forEach(function (id) { (sp[id].list || []).forEach(function (r) { all.push({ r: r, g: sp[id] }); }); });
+    if (!all.length) return;
+    all.sort(function (a, b) { return (b.r.top - a.r.top) || ((b.r.lang === lang) - (a.r.lang === lang)) || String(b.r.t).localeCompare(String(a.r.t)); });
+    var el = document.createElement('div'); el.innerHTML = '<h3 style="margin:26px 0 12px">' + (en ? 'Reviews of games and mods' : 'Bewertungen zu Spielen und Mods') + '</h3><div class="rv-grid">' + all.slice(0, 12).map(function (x) {
+      return '<figure class="rv-card' + (x.r.top ? ' top' : '') + '"><b>' + (x.g.art === 'mod' ? '🧩 ' : '🎮 ') + esc(x.g.name) + '</b>' + stars(x.r.stars) + '<blockquote>„' + esc(x.r.text) + '“</blockquote><figcaption>— <b>' + esc(x.r.name) + '</b> · ' + esc(x.r.plattform) + '</figcaption></figure>';
+    }).join('') + '</div>';
+    box.parentNode.insertBefore(el, box.nextSibling); sec.hidden = false;
+  }).catch(function () {});
   fetch('https://race.seriousspawns.com/reviews/public', { mode: 'cors' }).then(function (r) { return r.json(); }).then(function (d) {
     var list = (d && d.list) || []; if (!list.length) return;
     list = list.slice().sort(function (a, b) { return (b.top - a.top) || ((b.lang === lang) - (a.lang === lang)); }).slice(0, 12);
