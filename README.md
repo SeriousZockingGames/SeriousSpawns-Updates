@@ -4,7 +4,7 @@
 
 👉 **Website & Download: [seriousspawns.com](https://seriousspawns.com/)**
 
-- [Interaktive TikTok-Live-Spiele](https://seriousspawns.com/tiktok-live-spiele.html) – 63 eigene Spiele für Lives
+- [Interaktive TikTok-Live-Spiele](https://seriousspawns.com/tiktok-live-spiele.html) – 64 eigene Spiele für Lives
 - [Interaktive Twitch-Spiele](https://seriousspawns.com/twitch-interaktive-spiele.html) – Bits, Abos und Kanalpunkte spawnen Gegner
 - [Spawn-Mods](https://seriousspawns.com/spawn-mods.html) – Resident Evil, Minecraft, Devil May Cry 5 und mehr
 - [Resident Evil Requiem Spawn-Mod](https://seriousspawns.com/mods/resident-evil-requiem.html) – riesige Horden in jedem Gebiet
