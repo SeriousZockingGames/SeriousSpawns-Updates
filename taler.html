@@ -49,7 +49,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
     <div id="msg" role="status"></div>
   </div>
   <div class="card" id="fertig" hidden><h1 id="ft"></h1><p id="fst"></p><p class="hint" id="fh"></p></div>
-  <p class="foot"><a href="/agb.html" id="lagb"></a> · <a href="/datenschutz.html" id="ldat"></a> · <a href="/impressum.html" id="limp"></a></p>
+  <p class="foot"><a href="/kuendigen.html" id="lkue"></a> · <a href="/widerruf.html" id="lwid"></a> · <a href="/agb.html" id="lagb"></a> · <a href="/datenschutz.html" id="ldat"></a> · <a href="/impressum.html" id="limp"></a></p>
 </div>
 <script>
 (() => {
@@ -72,7 +72,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
     const t = T(); document.documentElement.lang = en ? 'en' : 'de'; document.title = t.t + ' – SeriousSpawns'; $('t').textContent = t.t; $('st').textContent = konto ? t.st(konto) : ''; $('kasse').hidden = stand !== 'ok';
     $('pakete').replaceChildren(...wahl.map(x => { const b = document.createElement('button'), s = document.createElement('small'); b.type = 'button'; b.setAttribute('aria-pressed', x === n); s.textContent = fmt(x); b.append(String(x), s); b.onclick = () => { if (!bezahlt) { n = x; render(); } }; return b; }));
     $('liste').replaceChildren(...t.liste.map(x => { const l = document.createElement('li'); l.textContent = x; return l; })); $('c1t').innerHTML = t.c1; $('c2t').textContent = t.c2; $('h').textContent = t.h; $('ft').textContent = t.ft;
-    $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/'; $('lagb').href = en ? '/en/terms.html' : '/agb.html'; $('ldat').href = en ? '/en/privacy.html' : '/datenschutz.html';
+    $('lkue').textContent = en ? 'Cancel contracts here' : 'Verträge hier kündigen'; $('lkue').href = '/kuendigen.html?lang=' + (en ? 'en' : 'de'); $('lwid').textContent = en ? 'Withdraw from contract' : 'Vertrag widerrufen'; $('lwid').href = '/widerruf.html?lang=' + (en ? 'en' : 'de'); $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/'; $('lagb').href = en ? '/en/terms.html' : '/agb.html'; $('ldat').href = en ? '/en/privacy.html' : '/datenschutz.html';
     if (!bezahlt) { if (stand === 'laden') msg(t.laden); else if (stand !== 'ok') msg(t[stand], true); } freigabe();
   }
   $('c1').onchange = $('c2').onchange = freigabe; $('lang').onclick = e => { e.preventDefault(); en = !en; render(); };
