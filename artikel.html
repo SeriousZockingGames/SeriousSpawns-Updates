@@ -58,7 +58,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
     <ol class="steps" id="fsteps"></ol>
     <p class="hint" id="fh"></p>
   </div>
-  <p class="foot"><a href="/agb.html" id="lagb"></a> · <a href="/datenschutz.html" id="ldat"></a> · <a href="/impressum.html" id="limp"></a></p>
+  <p class="foot"><a href="/widerruf.html" id="lwid"></a> · <a href="/agb.html" id="lagb"></a> · <a href="/datenschutz.html" id="ldat"></a> · <a href="/impressum.html" id="limp"></a></p>
 </div>
 <script>
 (() => {
@@ -97,7 +97,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
     const alle = Object.entries(CFG?.artikel || {}), tl = alle.filter(([, x]) => x.teilVon === item), g = a && a.teilVon && CFG.artikel[a.teilVon];
     $('teile').hidden = !tl.length; $('teilet').textContent = t.teile; $('teilel').replaceChildren(...tl.map(x => kachel(x, true))); $('ganz').hidden = !g; if (g) { const l = $('ganz').firstChild; l.href = '?item=' + encodeURIComponent(a.teilVon) + (en ? '&lang=en' : '&lang=de'); l.textContent = t.ganz + ' (' + fmt(g.price) + ')'; }
     $('alle').replaceChildren(...alle.filter(([, x]) => !x.teilVon).map(x => kachel(x)));
-    $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/'; $('lagb').href = en ? '/en/terms.html' : '/agb.html'; $('ldat').href = en ? '/en/privacy.html' : '/datenschutz.html';
+    $('lwid').textContent = en ? 'Withdraw from contract' : 'Vertrag widerrufen'; $('lwid').href = '/widerruf.html?lang=' + (en ? 'en' : 'de'); $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/'; $('lagb').href = en ? '/en/terms.html' : '/agb.html'; $('ldat').href = en ? '/en/privacy.html' : '/datenschutz.html';
     $('copy').textContent = t.copy; $('ft').textContent = t.ft; $('fst').textContent = t.fst; $('fsteps').innerHTML = t.fsteps.map(x => `<li>${x}</li>`).join(''); freigabe();
   }
   const freigabe = () => $('pp').classList.toggle('off', bezahlt || !($('c1').checked && $('c2').checked));
