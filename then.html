@@ -64,7 +64,7 @@ ul{padding-left:22px;margin:10px 0}li{margin:7px 0}details{border-top:1px solid 
   </div>
   <section id="danke" hidden tabindex="-1"><h2 id="dT"></h2><p class="ein" id="d1"></p><p id="d2"></p></section>
 </main>
-<footer><a id="fa"></a><a id="fd"></a><a id="fi"></a></footer>
+<footer><a id="fk"></a><a id="fw"></a><a id="fa"></a><a id="fd"></a><a id="fi"></a></footer>
 <script>
 (() => {
   const $ = id => document.getElementById(id), API = 'https://race.seriousspawns.com/', Q = new URLSearchParams(location.search), ECHT = /(^|\.)seriousspawns\.com$/.test(location.hostname);
@@ -106,7 +106,7 @@ ul{padding-left:22px;margin:10px 0}li{margin:7px 0}details{border-top:1px solid 
     if (stufe === 100 && !cfg.gruft && !alter) stufe = 50;
     $('stufen').innerHTML = `<legend hidden>${t.h1}</legend>` + Object.entries(t.st).map(([n, [a, b]]) => `<label class="stufe"><input type="radio" name="stufe" value="${n}"${+n === stufe ? ' checked' : ''}${bezahlt || (+n === 100 && !cfg.gruft && stufe !== 100) ? ' disabled' : ''}><svg viewBox="0 0 80 78" aria-hidden="true">${BILD[n]}</svg><span><b>${a}</b><small>${+n === 100 ? t.gruft(cfg.gruft) : b}</small></span><span class="preis">${t.preis(n)}</span></label>`).join('');
     $('mit').innerHTML = t.mit.map(x => `<li>${x}</li>`).join(''); $('zweck').innerHTML = t.zweck.map(x => `<li>${x}</li>`).join(''); $('liste').innerHTML = t.liste.map(x => `<li>${x}</li>`).join(''); $('los').hidden = alter; $('zahlen').hidden = !alter; wahl();
-    const w = en ? ['/en/terms.html', '/en/privacy.html', '/en/legal-notice.html'] : ['/agb.html', '/datenschutz.html', '/impressum.html']; ['fa', 'fd', 'fi'].forEach((k, i) => { $(k).href = w[i]; $(k).textContent = t.f[i]; }); $('heim').href = en ? '/en/' : '/';
+    const w = en ? ['/en/terms.html', '/en/privacy.html', '/en/legal-notice.html'] : ['/agb.html', '/datenschutz.html', '/impressum.html']; ['fa', 'fd', 'fi'].forEach((k, i) => { $(k).href = w[i]; $(k).textContent = t.f[i]; }); $('fk').href = '/kuendigen.html?lang=' + (en ? 'en' : 'de'); $('fk').textContent = en ? 'Cancel contracts here' : 'Verträge hier kündigen'; $('fw').href = '/widerruf.html?lang=' + (en ? 'en' : 'de'); $('fw').textContent = en ? 'Withdraw from contract' : 'Vertrag widerrufen'; $('heim').href = en ? '/en/' : '/';
     if (letzte) { const g = letzte; fehl(g); } if (fertig) { $('danke').hidden = false; $('d2').textContent = t.d2(fertig.name, fertig.email); }
   }
   const demo = { 'then/config': () => ({ ok: true, frei: true, gruft: 5 }), 'then/start': () => ({ ok: true, sid: 'demo' }), 'then/stand': () => ({ ok: true, alter: true }), 'then/capture': () => ({ ok: true, stufe, name: name(), email: '' }) };
