@@ -47,6 +47,8 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
     <a class="btn ghost" id="polar" target="_blank" rel="noopener"></a>
     <p class="hint" id="h"></p>
     </div>
+    <p class="hint" id="ganz" hidden><a href="#"></a></p>
+    <div id="teile" hidden><div class="oder" id="teilet"></div><div class="alle" id="teilel" style="margin-top:0"></div></div>
     <div class="alle" id="alle"></div>
   </div>
   <div class="card" id="fertig" hidden>
@@ -67,7 +69,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
       c1: 'Ich habe die <a href="/agb.html" target="_blank">AGB</a> und die <a href="/datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen.',
       c2: 'Ich stimme ausdrücklich zu, dass ihr vor Ablauf der Widerrufsfrist mit der Vertragserfüllung beginnt (Schlüssel gleich nach dem Kauf). Mir ist bekannt, dass ich durch diese Zustimmung mit Beginn der Vertragserfüllung mein Widerrufsrecht verliere (<a href="/agb.html#widerruf" target="_blank">Widerrufsbelehrung</a>).',
       h: 'Verkäufer bei PayPal-Zahlung: SeriousZocking (Kleinunternehmer, keine USt. nach § 19 UStG), Rechnung per E-Mail. Bei Karte & Co. ist Polar der Verkäufer.',
-      oder: 'oder', polar: 'Mit Karte, Apple Pay oder Google Pay zahlen (Polar)', nicht: 'PayPal ist gerade nicht erreichbar. Du kannst mit Karte über Polar zahlen.', laden: 'PayPal wird geladen …', pruef: 'Zahlung bestätigt – dein Schlüssel wird erstellt …', weg: 'Diesen Artikel gibt es nicht (mehr).',
+      oder: 'oder', teile: 'Teile einzeln kaufen', ganz: 'Zum ganzen Kostüm', polar: 'Mit Karte, Apple Pay oder Google Pay zahlen (Polar)', nicht: 'PayPal ist gerade nicht erreichbar. Du kannst mit Karte über Polar zahlen.', laden: 'PayPal wird geladen …', pruef: 'Zahlung bestätigt – dein Schlüssel wird erstellt …', weg: 'Diesen Artikel gibt es nicht (mehr).',
       ft: 'Danke für deinen Kauf! 🎉', fst: 'Das ist dein Schlüssel:', copy: 'Schlüssel kopieren', kopiert: '✓ Kopiert', fsteps: ['SeriousSpawns öffnen', 'Links auf „Shop“ klicken', 'Schlüssel einfügen und auf „Einlösen“ klicken'],
       fh: e => `Schlüssel und Rechnung schicken wir dir auch per E-Mail${e ? ' an ' + e : ''}.`, alt: e => `Dein Schlüssel wurde schon früher per E-Mail${e ? ' an ' + e : ''} verschickt.`,
       fehler: 'Etwas ist schiefgelaufen. Wenn PayPal abgebucht hat, kommt dein Schlüssel per E-Mail. Sonst schreib an support@seriousspawns.com.', abbruch: 'Zahlung abgebrochen – es wurde nichts abgebucht.', agb: 'AGB', dat: 'Datenschutz', imp: 'Impressum', lang: 'English' },
@@ -75,7 +77,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
       c1: 'I have read the <a href="/en/terms.html" target="_blank">terms</a> and the <a href="/en/privacy.html" target="_blank">privacy policy</a>.',
       c2: 'I expressly agree that you begin performing the contract before the end of the withdrawal period (key immediately after purchase). I understand that by giving this consent I lose my right of withdrawal once performance begins (<a href="/en/terms.html#withdrawal" target="_blank">withdrawal policy</a>).',
       h: 'Seller for PayPal payments: SeriousZocking (German small business, no VAT under § 19 UStG), invoice by email. For card and other payments the seller is Polar.',
-      oder: 'or', polar: 'Pay by card, Apple Pay or Google Pay (Polar)', nicht: 'PayPal is not available right now. You can pay by card via Polar.', laden: 'Loading PayPal …', pruef: 'Payment confirmed – creating your key …', weg: 'This item is not available (any more).',
+      oder: 'or', teile: 'Buy single pieces', ganz: 'See the whole costume', polar: 'Pay by card, Apple Pay or Google Pay (Polar)', nicht: 'PayPal is not available right now. You can pay by card via Polar.', laden: 'Loading PayPal …', pruef: 'Payment confirmed – creating your key …', weg: 'This item is not available (any more).',
       ft: 'Thank you for your purchase! 🎉', fst: 'This is your key:', copy: 'Copy key', kopiert: '✓ Copied', fsteps: ['Open SeriousSpawns', 'Click “Shop” on the left', 'Paste the key and click “Redeem”'],
       fh: e => `We also send the key and the invoice by email${e ? ' to ' + e : ''}.`, alt: e => `Your key was already sent by email${e ? ' to ' + e : ''}.`,
       fehler: 'Something went wrong. If PayPal charged you, your key will arrive by email. Otherwise write to support@seriousspawns.com.', abbruch: 'Payment cancelled – nothing was charged.', agb: 'Terms', dat: 'Privacy', imp: 'Imprint', lang: 'Deutsch' } };
@@ -85,10 +87,16 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
   function render() {
     const t = T(), a = A(); document.documentElement.lang = en ? 'en' : 'de';
     $('t').textContent = a ? (en ? a.en : a.de) : CFG ? t.weg : '…'; document.title = (a ? (en ? a.en : a.de) + ' – ' : '') + 'SeriousSpawns Shop'; $('st').textContent = a ? (en ? a.textEn : a.textDe) : '';
-    $('bild').hidden = !a; if (a) $('bild').src = 'assets/shop/' + a.bild; $('kasse').hidden = !a; $('preis').textContent = a ? fmt(a.price) : ''; $('preisz').textContent = a ? t.einmal : '';
+    $('bild').hidden = !a; $('kasse').hidden = !a; $('preis').textContent = a ? fmt(a.price) : ''; $('preisz').textContent = a ? t.einmal : '';
     $('liste').innerHTML = a ? t.liste.map((x, i) => i === 0 && a.alle ? (a.alle === 'browser' ? t.browser : t.alle) : x).map(x => `<li>${x}</li>`).join('') : ''; $('c1t').innerHTML = t.c1; $('c2t').innerHTML = t.c2; $('h').textContent = t.h; $('oder').textContent = t.oder; $('polar').textContent = t.polar;
     if (a) $('polar').href = a.polar; else $('polar').removeAttribute('href');
-    $('alle').replaceChildren(...Object.entries(CFG?.artikel || {}).map(([id, x]) => { const l = document.createElement('a'), i = document.createElement('img'); l.href = '?item=' + encodeURIComponent(id) + (en ? '&lang=en' : '&lang=de'); l.className = id === item ? 'on' : ''; i.src = 'assets/shop/' + x.bild; i.alt = ''; i.loading = 'lazy'; l.append(i, (en ? x.en : x.de).replace(/^.*[„“](.+)[“”]$/, '$1')); return l; }));
+    const LEER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', bildAn = (i, x) => { const f = x.feld; i.src = f >= 0 ? LEER : 'assets/shop/' + x.bild; i.style.background = f >= 0 ? `url(assets/shop/${x.bild}) ${f % 15 * 100 / 14}% ${Math.floor(f / 15) * 100 / 11}%/1500% 1200%` : ''; };   // Einzelteile liegen zusammen in einem Sammelbild, 15 x 12 Felder
+    if (a) bildAn($('bild'), a);
+    const kachel = ([id, x], preis) => { const l = document.createElement('a'), i = document.createElement('img'); l.href = '?item=' + encodeURIComponent(id) + (en ? '&lang=en' : '&lang=de'); l.className = id === item ? 'on' : ''; bildAn(i, x); i.alt = ''; i.loading = 'lazy'; l.append(i, (en ? x.en : x.de).replace(/^.*[„“](.+)[“”]$/, '$1')); if (preis) l.append(document.createElement('br'), fmt(x.price)); return l; };
+    // 🧩 2027-01-02: Einzelteile stehen nur bei ihrem Kostüm, nicht in der großen Übersicht
+    const alle = Object.entries(CFG?.artikel || {}), tl = alle.filter(([, x]) => x.teilVon === item), g = a && a.teilVon && CFG.artikel[a.teilVon];
+    $('teile').hidden = !tl.length; $('teilet').textContent = t.teile; $('teilel').replaceChildren(...tl.map(x => kachel(x, true))); $('ganz').hidden = !g; if (g) { const l = $('ganz').firstChild; l.href = '?item=' + encodeURIComponent(a.teilVon) + (en ? '&lang=en' : '&lang=de'); l.textContent = t.ganz + ' (' + fmt(g.price) + ')'; }
+    $('alle').replaceChildren(...alle.filter(([, x]) => !x.teilVon).map(x => kachel(x)));
     $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/'; $('lagb').href = en ? '/en/terms.html' : '/agb.html'; $('ldat').href = en ? '/en/privacy.html' : '/datenschutz.html';
     $('copy').textContent = t.copy; $('ft').textContent = t.ft; $('fst').textContent = t.fst; $('fsteps').innerHTML = t.fsteps.map(x => `<li>${x}</li>`).join(''); freigabe();
   }
