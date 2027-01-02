@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THEN: The Healed</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="assets/favicon.png">
+<!-- 🪦 Unterstützer-Seite für THEN: The Healed (2027-01-02, by SeriousZocking). Server: race-relay/then.js.
+     Gesperrt, bis THEN_FREI gesetzt ist und die Go.cam-Zugänge da sind. Außerhalb von seriousspawns.com läuft sie als Vorschau ohne Server und ohne Zahlung. -->
+<style>
+:root{--bg:#0d1210;--tief:#090d0b;--karte:#151c18;--linie:#2c3830;--text:#e9ece4;--matt:#a3aea3;--licht:#e6a552;--licht2:#f4c987;--gut:#9fd6a6;--schlecht:#f0a08c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,sans-serif}a{color:var(--licht2)}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--licht2);outline-offset:3px}
+header{position:relative;overflow:hidden;background:linear-gradient(#26332f 0,#4f5a4c 42%,#a5794a 72%,#2a2a20 100%);min-height:440px;display:flex;flex-direction:column}
+header svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%}
+.leiste,.kopf{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:16px 20px}.leiste{display:flex;justify-content:space-between;gap:12px}.leiste a,.leiste button{color:#fff;text-decoration:none;background:none;border:0;padding:6px 0;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.leiste button{text-decoration:underline;text-underline-offset:4px}
+.kopf{margin-top:34px;text-shadow:0 2px 18px rgba(0,0,0,.65)}h1{margin:0;font:700 clamp(58px,19vw,128px)/.86 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:#fff}h1 span{display:block;font-size:.36em;line-height:1.2;font-weight:400;font-style:italic;margin-top:.25em}
+main{max-width:760px;margin:0 auto;padding:30px 20px 50px}.ein{font-size:19px;max-width:60ch;margin:0 0 14px}.ruhig{color:var(--matt)}
+h2{font:700 27px/1.25 Georgia,serif;margin:42px 0 6px}
+#stufen{border:0;padding:0;margin:16px 0 0;display:grid;gap:10px}.stufe{position:relative;display:grid;grid-template-columns:74px 1fr auto;gap:14px;align-items:center;background:var(--karte);border:2px solid var(--linie);border-radius:10px;padding:12px 16px 12px 10px;cursor:pointer}
+.stufe:has(input:checked){border-color:var(--licht);background:#211f16}.stufe:has(input:focus-visible){outline:3px solid var(--licht2);outline-offset:3px}.stufe:has(input:disabled){opacity:.5;cursor:default}.stufe input{position:absolute;opacity:0}
+.stufe svg{width:74px;height:74px;display:block}.stufe b{display:block;font-size:18px;line-height:1.3}.stufe small{display:block;color:var(--matt);font-size:15px;line-height:1.4}.preis{font:700 25px Georgia,serif;color:var(--licht2);white-space:nowrap}
+.feld{display:block;margin:16px 0 4px;font-weight:600}input[type=text]{width:100%;max-width:380px;background:var(--tief);border:2px solid var(--linie);border-radius:8px;padding:12px 14px;font-size:18px}input[type=text]:focus{border-color:var(--licht)}
+.haken{display:flex;gap:12px;align-items:flex-start;margin:16px 0;font-size:16px}.haken input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--licht)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:8px;background:var(--licht);color:#1b1206;font-weight:700;font-size:18px;cursor:pointer}.knopf:hover{background:var(--licht2)}.knopf:disabled{background:#39433c;color:#98a298;cursor:default}
+#meldung{min-height:28px;margin:14px 0}#meldung.fehler{color:var(--schlecht)}#meldung.gut{color:var(--gut)}#pp{max-width:420px;min-height:52px;margin-top:8px}
+ul{padding-left:22px;margin:10px 0}li{margin:7px 0}details{border-top:1px solid var(--linie);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.vorschau{background:var(--licht2);color:#1b1206;text-align:center;font-weight:600;padding:8px 16px;font-size:15px}footer{border-top:1px solid var(--linie);text-align:center;padding:22px 16px;font-size:15px}footer a{margin:0 9px;display:inline-block;padding:6px 0}
+@media(max-width:430px){.stufe{grid-template-columns:58px 1fr auto;gap:10px;padding-right:12px}.stufe svg{width:58px;height:58px}.stufe b{font-size:17px}.preis{font-size:21px}header{min-height:400px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="vorschau" id="vorschau" hidden></div>
+<header>
+  <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b27a" stop-opacity="0"/><stop offset=".6" stop-color="#d9b27a" stop-opacity=".38"/><stop offset="1" stop-color="#d9b27a" stop-opacity="0"/></linearGradient>
+      <path id="f" d="M0-96 7-72 3-73 14-50 7-52 20-25 10-28 25 0H3V9H-3V0H-25L-10-28-20-25-7-52-14-50-3-73-7-72Z"/></defs>
+    <path d="M0 290 160 190 290 250 430 150 560 236 700 176 850 256 1010 166 1200 270V440H0Z" fill="#4b5043"/><rect y="220" width="1200" height="120" fill="url(#n)"/>
+    <g fill="#2c352c" id="w1"></g><rect y="290" width="1200" height="100" fill="url(#n)"/><path d="M0 400Q300 366 600 392T1200 384V440H0Z" fill="#0d1210"/><g fill="#0d1210" id="w2"></g>
+  </svg>
+  <div class="leiste"><a href="/" id="heim">SeriousZocking</a><button type="button" id="lang"></button></div>
+  <div class="kopf"><h1>THEN<span>The Healed</span></h1></div>
+</header>
+<main>
+  <p class="ein" id="e1"></p>
+  <p class="ruhig" id="zu" hidden></p>
+  <div id="offen" hidden>
+    <p class="ein" id="e2"></p>
+    <form id="form" novalidate>
+      <h2 id="h1"></h2><p class="ruhig" id="h1b"></p>
+      <fieldset id="stufen"></fieldset>
+      <div id="nameBox" hidden><label class="feld" for="name" id="nameL"></label><input type="text" id="name" maxlength="24" autocomplete="off" aria-describedby="nameH"><div class="ruhig" id="nameH"></div></div>
+      <h2 id="h2"></h2><p id="h2b"></p>
+      <label class="haken"><input type="checkbox" id="agb"><span id="agbT"></span></label>
+      <button class="knopf" id="los"></button>
+    </form>
+    <p id="meldung" role="status"></p>
+    <section id="zahlen" hidden><h2 id="h3"></h2><p id="h3b"></p><div id="pp"></div><p class="ruhig" id="h3c"></p></section>
+    <section id="wissen"><h2 id="h4"></h2><ul id="liste"></ul><details><summary id="dsT"></summary><p id="ds"></p></details></section>
+  </div>
+  <section id="danke" hidden tabindex="-1"><h2 id="dT"></h2><p class="ein" id="d1"></p><p id="d2"></p></section>
+</main>
+<footer><a id="fa"></a><a id="fd"></a><a id="fi"></a></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), API = 'https://race.seriousspawns.com/', Q = new URLSearchParams(location.search), ECHT = /(^|\.)seriousspawns\.com$/.test(location.hostname);
+  const lager = { get(k) { try { return sessionStorage.getItem('then-' + k); } catch { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem('then-' + k) : sessionStorage.setItem('then-' + k, v); } catch {} } };
+  let en = Q.get('lang') ? Q.get('lang') === 'en' : !/^de/i.test(navigator.language || 'de'), stand = 'laden', cfg = {}, sid = '', stufe = 25, alter = false, bezahlt = false, arbeitet = false, fertig = null, letzte = null;
+  const L = {
+    de: { lang: 'English', vorschau: 'Vorschau: Hier wird nichts geprüft und nichts bezahlt.', e1: '2030 wurde Krebs geheilt. 25 Jahre später sterben die Geheilten und stehen wieder auf. Du suchst auf einer abgelegenen Insel nach deiner Frau. Sammle, baue, überlebe und finde den Weg aus dem Tal.', laden: 'Einen Moment …', zu: 'Die Unterstützer-Seite öffnet bald. Schau später noch einmal vorbei.', nicht: 'Die Seite ist gerade nicht erreichbar. Bitte versuch es später noch einmal.',
+      e2: 'Als Unterstützer spielst du die Demo vor allen anderen und hilfst uns, Fehler zu finden. Die Demo ist noch in Arbeit, einen festen Termin gibt es noch nicht.', h1: 'Deine Stufe', h1b: 'Alle Stufen bekommen die Demo zuerst und danach jedes Demo-Update ohne Aufpreis.',
+      st: { 5: ['Demo zuerst spielen', ''], 10: ['Name im Abspann', 'Dazu die Demo'], 25: ['Kleiner Grabstein', 'Mit deinem Namen, dazu Abspann und Demo'], 50: ['Großer Grabstein mit Kerzen', 'Mit deinem Namen, dazu Abspann und Demo'], 100: ['Gruft mit Statue', ''] }, gruft: n => n ? `Mit deinem Namen, dazu Abspann und Demo. Noch ${n} von 5 frei` : 'Alle 5 sind vergeben', preis: n => n + ' €',
+      nameL: 'Dein Wunschname', nameH: '2 bis 24 Zeichen. Wir prüfen ihn, bevor er ins Spiel kommt.', h2: 'Alter prüfen', h2b: 'THEN ist ab 18. Die Prüfung übernimmt der Dienst Go.cam mit einem Selfie oder deinem Ausweis. Wir bekommen nur die Antwort, ob du alt genug bist.',
+      agb: 'Ich habe die <a href="/agb.html" target="_blank">AGB</a> und den Datenschutz-Hinweis unten gelesen. Ich kann 14 Tage lang widerrufen und bekomme mein Geld zurück (<a href="/agb.html#widerruf" target="_blank">Widerrufsbelehrung</a>).', los: 'Alter prüfen', offen: 'Altersprüfung wird geöffnet …', warten: 'Ergebnis wird bestätigt …', gut: 'Alter bestätigt.', h3: 'Bezahlen', h3b: (s, n) => `${s} €, einmalig${n ? `, für „${n}“` : ''}`, h3c: 'Verkäufer: SeriousZocking (Kleinunternehmer, keine USt. nach § 19 UStG). Die Rechnung kommt per E-Mail.',
+      h4: 'Gut zu wissen', liste: ['Für Windows-PC, die Demo ist nur für Einzelspieler', 'Das Spiel ist in Arbeit, Fehler gehören dazu', 'Grabsteine und Gruft stehen auf dem Friedhof der Unterstützer im Tal. Sie bringen keine Spielvorteile', 'Das fertige Spiel ist nicht enthalten', 'Dein Beitrag ist ein Kauf, keine Spende. Eine Spendenquittung gibt es nicht'],
+      dsT: 'Datenschutz auf dieser Seite', ds: 'Erst wenn du auf „Alter prüfen“ klickst, lädt die Seite den Dienst Go.cam (GSI Développement SarL). Go.cam nutzt dafür deine Kamera und setzt ein Cookie. An uns meldet Go.cam nur, ob die Prüfung bestanden ist und auf welchem Weg. Ein Bild, ein Geburtsdatum oder Ausweisdaten speichern wir nicht. Zum Bezahlen wird PayPal geladen. Wir speichern deinen Namen und deine E-Mail-Adresse bei PayPal, deine Stufe und deinen Wunschnamen auf unserem Server bei Cloudflare. Die Mail verschickt der Dienst Resend. Alles Weitere steht in der <a href="/datenschutz.html" target="_blank">Datenschutzerklärung</a>.',
+      dT: 'Danke, dass du dabei bist!', d1: 'Sobald die Demo fertig ist, bekommst du den Zugang per E-Mail. Danach erhältst du jedes Demo-Update zuerst.', d2: (n, m) => `${n ? `Dein Wunschname: ${n}. ` : ''}Die Rechnung schicken wir dir per E-Mail${m ? ' an ' + m : ''}.`, buchen: 'Zahlung wird bestätigt …', demoZahl: 'Zahlung ausprobieren (Vorschau)', f: ['AGB', 'Datenschutz', 'Impressum'],
+      fe: { name: 'Bitte gib einen Wunschnamen mit 2 bis 24 Zeichen ein. Erlaubt sind Buchstaben, Zahlen, Leerzeichen, Punkt, Binde- und Unterstrich.', haken: 'Bitte bestätige zuerst AGB und Datenschutz.', gruft: 'Die letzte Gruft ist gerade vergeben oder reserviert. Bitte wähle eine andere Stufe.', alter: 'Die Altersprüfung wurde nicht bestätigt. Bitte versuch es noch einmal.', weg: 'Bitte prüfe dein Alter mit Selfie oder Ausweis. Kreditkarte und E-Mail reichen hier nicht.', sitzung: 'Deine Altersprüfung ist abgelaufen. Bitte prüfe dein Alter noch einmal.', gesperrt: 'Die Unterstützer-Seite ist gerade geschlossen.', konto: 'Mit diesem PayPal-Konto ist kein Kauf möglich. Bitte schreib an support@seriousspawns.com.', zu: 'Altersprüfung geschlossen. Du kannst sie jederzeit neu starten.', abbruch: 'Zahlung abgebrochen, es wurde nichts abgebucht.', gocam: 'Die Altersprüfung lädt nicht. Schalte einen Werbeblocker kurz aus und versuch es noch einmal.', warten: 'Zu viele Versuche. Bitte warte eine Minute.', rest: 'Das hat nicht geklappt. Bitte versuch es noch einmal.', bezahlt: id => `Die Bestätigung dauert länger. Wenn PayPal abgebucht hat, kommt in wenigen Minuten eine E-Mail. Sonst schreib an support@seriousspawns.com (${id}).` } },
+    en: { lang: 'Deutsch', vorschau: 'Preview: nothing is checked or charged here.', e1: 'In 2030, cancer was cured. 25 years later, the healed are dying and rising again. You are searching a remote island for your wife. Gather, build, survive and find your way out of the valley.', laden: 'One moment …', zu: 'The supporter page opens soon. Please check back later.', nicht: 'This page is not available right now. Please try again later.',
+      e2: 'As a supporter, you play the demo before anyone else and help us track down bugs. The demo is still in development and has no fixed release date yet.', h1: 'Your tier', h1b: 'Every tier gets the demo first, and every demo update after that at no extra cost.',
+      st: { 5: ['Play the demo first', ''], 10: ['Your name in the credits', 'Plus the demo'], 25: ['Small gravestone', 'With your name, plus credits and demo'], 50: ['Large gravestone with candles', 'With your name, plus credits and demo'], 100: ['Crypt with a statue', ''] }, gruft: n => n ? `With your name, plus credits and demo. ${n} of 5 left` : 'All 5 are taken', preis: n => '€' + n,
+      nameL: 'Your chosen name', nameH: '2 to 24 characters. We review it before it goes into the game.', h2: 'Check your age', h2b: 'THEN is for ages 18 and up. The service Go.cam checks your age with a selfie or your ID. We only receive the answer whether you are old enough.',
+      agb: 'I have read the <a href="/en/terms.html" target="_blank">terms</a> and the privacy note below. I can withdraw within 14 days and get my money back (<a href="/en/terms.html#withdrawal" target="_blank">withdrawal policy</a>).', los: 'Check my age', offen: 'Opening the age check …', warten: 'Confirming the result …', gut: 'Age confirmed.', h3: 'Payment', h3b: (s, n) => `€${s}, one-time${n ? `, for “${n}”` : ''}`, h3c: 'Seller: SeriousZocking (German small business, no VAT under § 19 UStG). The invoice arrives by email.',
+      h4: 'Good to know', liste: ['For Windows PC, the demo is single-player only', 'The game is in development, so expect bugs', 'Gravestones and crypts stand in the supporters’ cemetery in the valley. They give no gameplay advantage', 'The finished game is not included', 'Your contribution is a purchase, not a donation. We can’t issue donation receipts'],
+      dsT: 'Privacy on this page', ds: 'The page only loads the service Go.cam (GSI Développement SarL) once you click “Check my age”. Go.cam uses your camera and sets a cookie. Go.cam only tells us whether the check was passed and by which method. We do not store a picture, a date of birth or ID data. PayPal is loaded for the payment. We store your PayPal name and email address, your tier and your chosen name on our server at Cloudflare. The email is sent by the service Resend. Everything else is in the <a href="/en/privacy.html" target="_blank">privacy policy</a>.',
+      dT: 'Thank you for being part of this!', d1: 'As soon as the demo is ready, you will get your access by email. After that you receive every demo update first.', d2: (n, m) => `${n ? `Your chosen name: ${n}. ` : ''}We will send the invoice by email${m ? ' to ' + m : ''}.`, buchen: 'Confirming your payment …', demoZahl: 'Try the payment step (preview)', f: ['Terms', 'Privacy', 'Imprint'],
+      fe: { name: 'Please enter a name with 2 to 24 characters. Letters, numbers, spaces, dots, hyphens and underscores are allowed.', haken: 'Please confirm the terms and privacy note first.', gruft: 'The last crypt has just been taken or reserved. Please choose another tier.', alter: 'Your age was not confirmed. Please try again.', weg: 'Please check your age with a selfie or your ID. Credit card and email are not enough here.', sitzung: 'Your age check has expired. Please check your age again.', gesperrt: 'The supporter page is closed right now.', konto: 'This PayPal account cannot be used here. Please write to support@seriousspawns.com.', zu: 'Age check closed. You can start it again at any time.', abbruch: 'Payment cancelled, nothing was charged.', gocam: 'The age check does not load. Turn off your ad blocker for a moment and try again.', warten: 'Too many attempts. Please wait a minute.', rest: 'That did not work. Please try again.', bezahlt: id => `Confirmation is taking longer. If PayPal charged you, an email will arrive within a few minutes. Otherwise write to support@seriousspawns.com (${id}).` } } };
+  const T = () => L[en ? 'en' : 'de'], nameOk = n => { n = n.normalize('NFC').replace(/\s+/g, ' ').trim(); return n.length >= 2 && n.length <= 24 && /^[\p{L}\p{N}][\p{L}\p{N} ._\-]*$/u.test(n) ? n : ''; }, name = () => stufe >= 10 ? nameOk($('name').value) : '';
+  const S = '#8d978c', D = '#5f6a61', K = '#f4c987', stein = (x, y, w, h) => `<path d="M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}Z" fill="${S}"/><path d="M${x + w * .27} ${y + h * .5}h${w * .46}M${x + w * .27} ${y + h * .64}h${w * .46}" stroke="${D}" stroke-width="2.5"/>`, kerze = (x, h) => `<rect x="${x}" y="${66 - h}" width="5" height="${h}" fill="#e9e2d0"/><path d="M${x + 2.5} ${54 - h}q5 7 0 11q-5-4 0-11" fill="${K}"/>`, boden = `<path d="M4 68Q40 61 76 68V74H4Z" fill="#33423a"/>`;
+  const BILD = { 5: `<rect x="12" y="20" width="56" height="37" rx="4" fill="${S}"/><rect x="17" y="25" width="46" height="27" fill="#1d2822"/><path d="M35 31v15l13-7.500z" fill="${K}"/><path d="M34 57h12l3 9H31z" fill="${D}"/>`, 10: `<path d="M18 10h44v58H18z" fill="${S}"/><path d="M27 21h26M31 29h18M27 47h26M31 55h18" stroke="${D}" stroke-width="2.500"/><path d="M25 38h30" stroke="${K}" stroke-width="5"/>`, 25: boden + stein(27, 34, 26, 33), 50: boden + stein(22, 10, 36, 57) + kerze(11, 12) + kerze(64, 17), 100: boden + `<path d="M12 68V38L40 24 68 38V68Z" fill="${S}"/><path d="M7 39 40 21 73 39" stroke="${D}" stroke-width="5" fill="none"/><path d="M32 68V50a8 8 0 0 1 16 0V68Z" fill="#1d2822"/><circle cx="40" cy="7" r="4" fill="${K}"/><path d="M34 22q0-11 6-11t6 11z" fill="${K}"/>` };
+  for (const [g, n, y, s0] of [['w1', 34, 342, .75], ['w2', 17, 428, 1.5]]) { let z = g === 'w1' ? 7 : 21; const r = () => (z = (z * 16807) % 2147483647) / 2147483647; $(g).innerHTML = Array.from({ length: n }, (_, i) => `<use href="#f" transform="translate(${(i * 1200 / n + r() * 26).toFixed(0)} ${(y + r() * 16).toFixed(0)}) scale(${(s0 * (.7 + r() * .6)).toFixed(2)})"/>`).join(''); }
+  const melde = (t, art) => { $('meldung').textContent = t || ''; $('meldung').className = art || ''; letzte = null; }, fehl = g => { melde(T().fe[g] || T().fe.rest, 'fehler'); letzte = g; };
+  function wahl() { $('nameBox').hidden = stufe < 10; $('h3b').textContent = T().h3b(stufe, name()); }
+  function render() {
+    const t = T(); document.documentElement.lang = en ? 'en' : 'de'; $('lang').textContent = t.lang; $('vorschau').hidden = ECHT; $('vorschau').textContent = t.vorschau; $('e1').textContent = t.e1;
+    $('zu').hidden = stand === 'offen' || !!fertig; $('zu').textContent = t[stand] || ''; $('offen').hidden = stand !== 'offen' || !!fertig;
+    for (const k of ['e2', 'h1', 'h1b', 'nameL', 'nameH', 'h2', 'h2b', 'los', 'h3', 'h3c', 'h4', 'dsT', 'dT', 'd1']) $(k).textContent = t[k]; $('agbT').innerHTML = t.agb; $('ds').innerHTML = t.ds;
+    if (stufe === 100 && !cfg.gruft && !alter) stufe = 50;
+    $('stufen').innerHTML = `<legend hidden>${t.h1}</legend>` + Object.entries(t.st).map(([n, [a, b]]) => `<label class="stufe"><input type="radio" name="stufe" value="${n}"${+n === stufe ? ' checked' : ''}${bezahlt || (+n === 100 && !cfg.gruft && stufe !== 100) ? ' disabled' : ''}><svg viewBox="0 0 80 78" aria-hidden="true">${BILD[n]}</svg><span><b>${a}</b><small>${+n === 100 ? t.gruft(cfg.gruft) : b}</small></span><span class="preis">${t.preis(n)}</span></label>`).join('');
+    $('liste').innerHTML = t.liste.map(x => `<li>${x}</li>`).join(''); $('los').hidden = alter; $('zahlen').hidden = !alter; wahl();
+    const w = en ? ['/en/terms.html', '/en/privacy.html', '/en/legal-notice.html'] : ['/agb.html', '/datenschutz.html', '/impressum.html']; ['fa', 'fd', 'fi'].forEach((k, i) => { $(k).href = w[i]; $(k).textContent = t.f[i]; }); $('heim').href = en ? '/en/' : '/';
+    if (letzte) { const g = letzte; fehl(g); } if (fertig) { $('danke').hidden = false; $('d2').textContent = t.d2(fertig.name, fertig.email); }
+  }
+  const demo = { 'then/config': () => ({ ok: true, frei: true, gruft: 5 }), 'then/start': () => ({ ok: true, sid: 'demo' }), 'then/stand': () => ({ ok: true, alter: true }), 'then/capture': () => ({ ok: true, stufe, name: name(), email: '' }) };
+  async function ruf(w, b) { if (!ECHT) { await new Promise(r => setTimeout(r, 500)); return demo[w](); } const r = await fetch(API + w, b ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) } : {}); return r.json(); }
+  const skript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('gocam')); document.body.append(s); });
+  // Go.cam im gesteuerten Modus: erst nach dem Klick laden. „success“ im Browser zählt nicht, gültig ist nur die Meldung von Go.cam an unseren Server.
+  async function goCam() {
+    await skript(`https://go.cam/static/js/app/avsHosted.js?p=${encodeURIComponent(cfg.gocam.p)}&key=${encodeURIComponent(cfg.gocam.key)}&language=${en ? 'en' : 'de'}&userId=${sid}`); const A = window.AvsGoCamHosted; if (!A?.event) throw new Error('gocam');
+    return new Promise((ok, no) => {
+      const uhr = setTimeout(() => no(new Error('gocam')), 30000); let auf = false; const zeig = () => { if (auf) return; auf = true; clearTimeout(uhr); if (A.isAlreadyGoCamVerified?.()) { if (!lager.get('neu')) { lager.set('neu', '1'); lager.set('wahl', JSON.stringify([stufe, $('name').value, en])); A.forceVerification(); return location.reload(); } } lager.set('neu', null); melde(''); A.showOverlay(); };
+      A.event.on('resourcesLoaded', zeig); A.event.on('success', () => ok()); A.event.on('error', () => no(new Error('alter'))); A.event.on('closed', () => setTimeout(() => no(new Error('zu')), 1500));   // nach „success“ hat „closed“ keine Wirkung mehr
+    });
+  }
+  async function pruefen() {
+    if (arbeitet) return; if (stufe >= 10 && !name()) { fehl('name'); return $('name').focus(); } if (!$('agb').checked) { fehl('haken'); return $('agb').focus(); }
+    if (window.AvsGoCamHosted) { lager.set('wahl', JSON.stringify([stufe, $('name').value, en])); return location.reload(); }   // zweiter Versuch: Go.cam braucht eine frische Seite
+    arbeitet = true; $('los').disabled = true; melde(T().offen);
+    try {
+      const s = await ruf('then/start', {}); if (!s.ok) throw new Error(s.g); sid = s.sid; if (ECHT) await goCam(); melde(T().warten); let r;
+      for (let i = 0; i < 20; i++) { r = await ruf('then/stand', { sid }); if (!r.ok) throw new Error(r.g); if (r.alter) break; if (r.abgelehnt) throw new Error(r.abgelehnt); await new Promise(x => setTimeout(x, 1500)); }
+      if (!r.alter) throw new Error('alter'); alter = true; render(); melde(T().gut, 'gut'); await kasse(); $('zahlen').scrollIntoView({ block: 'center' });
+    } catch (e) { fehl(e.message); } finally { arbeitet = false; $('los').disabled = false; }
+  }
+  async function kasse() {
+    if (!ECHT) { const b = document.createElement('button'); b.className = 'knopf'; b.textContent = T().demoZahl; b.onclick = () => stufe >= 10 && !name() ? fehl('name') : holen('VORSCHAU'); return $('pp').replaceChildren(b); }
+    if (!window.paypal) try { await skript(`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.clientId)}&intent=capture&currency=EUR&components=buttons&disable-funding=sepa`); } catch { throw new Error('rest'); }
+    let grund = ''; await paypal.Buttons({ style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'pay' },
+      onClick: (d, a) => { grund = ''; if (stufe >= 10 && !name()) { fehl('name'); return a.reject(); } if (!$('agb').checked) { fehl('haken'); return a.reject(); } return a.resolve(); },
+      createOrder: async () => { const j = await ruf('then/create', { sid, stufe, name: name(), lang: en ? 'en' : 'de' }); if (!j.ok) { grund = j.g; if (['sitzung', 'alter'].includes(j.g)) { alter = false; render(); } throw new Error(j.g); } return j.id; },
+      onApprove: d => holen(d.orderID), onCancel: () => fehl('abbruch'), onError: () => { if (!bezahlt) fehl(grund || 'rest'); } }).render('#pp');
+  }
+  async function holen(id) {
+    bezahlt = true; melde(T().buchen);
+    for (let i = 0; i < 4; i++) { try { const j = await ruf('then/capture', { orderID: id, zustimmung: { agb: $('agb').checked } }); if (j.ok) { fertig = j; render(); $('danke').focus(); return scrollTo(0, 0); } if (['gruft', 'konto', 'gesperrt', 'alter'].includes(j.g)) { bezahlt = false; return fehl(j.g); } } catch {} await new Promise(r => setTimeout(r, 3000)); }
+    melde(T().fe.bezahlt(id), 'fehler');
+  }
+  $('lang').onclick = () => { en = !en; render(); }; $('stufen').onchange = e => { stufe = +e.target.value; wahl(); }; $('name').oninput = wahl; $('form').onsubmit = e => { e.preventDefault(); pruefen(); };
+  try { const w = JSON.parse(lager.get('wahl') || 'null'); if (w) { stufe = w[0]; $('name').value = w[1]; en = w[2]; } lager.set('wahl', null); } catch {}
+  render(); ruf('then/config').then(c => { cfg = c; stand = c.frei ? 'offen' : 'zu'; render(); }).catch(() => { stand = 'nicht'; render(); });
+})();
+</script>
+</body>
+</html>
