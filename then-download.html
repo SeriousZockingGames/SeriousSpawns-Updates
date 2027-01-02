@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THEN: The Healed – Demo</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="assets/favicon.png">
+<!-- 🔐 Download-Seite der THEN-Demo (2027-01-02, by SeriousZocking). Server: race-relay/then-demo.js. Aussehen wie then.html.
+     Außerhalb von seriousspawns.com läuft sie als Vorschau ohne Server. -->
+<style>
+:root{--bg:#0d1210;--tief:#090d0b;--karte:#151c18;--linie:#2c3830;--text:#e9ece4;--matt:#a3aea3;--licht:#e6a552;--licht2:#f4c987;--gut:#9fd6a6;--schlecht:#f0a08c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,sans-serif}a{color:var(--licht2)}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--licht2);outline-offset:3px}
+header{position:relative;overflow:hidden;background:linear-gradient(#26332f 0,#4f5a4c 42%,#a5794a 72%,#2a2a20 100%);min-height:440px;display:flex;flex-direction:column}
+header svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%}
+.leiste,.kopf{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:16px 20px}.leiste{display:flex;justify-content:space-between;gap:12px}.leiste a,.leiste button{color:#fff;text-decoration:none;background:none;border:0;padding:6px 0;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.leiste button{text-decoration:underline;text-underline-offset:4px}
+.kopf{margin-top:34px;text-shadow:0 2px 18px rgba(0,0,0,.65)}h1{margin:0;font:700 clamp(58px,19vw,128px)/.86 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:#fff}h1 span{display:block;font-size:.36em;line-height:1.2;font-weight:400;font-style:italic;margin-top:.25em}
+main{max-width:760px;margin:0 auto;padding:30px 20px 50px}.ein{font-size:19px;max-width:60ch;margin:0 0 14px}.ruhig{color:var(--matt)}
+h2{font:700 27px/1.25 Georgia,serif;margin:42px 0 6px}
+#stufen{border:0;padding:0;margin:16px 0 0;display:grid;gap:10px}.stufe{position:relative;display:grid;grid-template-columns:74px 1fr auto;gap:14px;align-items:center;background:var(--karte);border:2px solid var(--linie);border-radius:10px;padding:12px 16px 12px 10px;cursor:pointer}
+.stufe:has(input:checked){border-color:var(--licht);background:#211f16}.stufe:has(input:focus-visible){outline:3px solid var(--licht2);outline-offset:3px}.stufe:has(input:disabled){opacity:.5;cursor:default}.stufe input{position:absolute;opacity:0}
+.stufe svg{width:74px;height:74px;display:block}.stufe b{display:block;font-size:18px;line-height:1.3}.stufe small{display:block;color:var(--matt);font-size:15px;line-height:1.4}.preis{font:700 25px Georgia,serif;color:var(--licht2);white-space:nowrap}
+.feld{display:block;margin:16px 0 4px;font-weight:600}input[type=text]{width:100%;max-width:380px;background:var(--tief);border:2px solid var(--linie);border-radius:8px;padding:12px 14px;font-size:18px}input[type=text]:focus{border-color:var(--licht)}
+.haken{display:flex;gap:12px;align-items:flex-start;margin:16px 0;font-size:16px}.haken input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--licht)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:8px;background:var(--licht);color:#1b1206;font-weight:700;font-size:18px;cursor:pointer}.knopf:hover{background:var(--licht2)}.knopf:disabled{background:#39433c;color:#98a298;cursor:default}
+#meldung{min-height:28px;margin:14px 0}#meldung.fehler{color:var(--schlecht)}#meldung.gut{color:var(--gut)}#pp{max-width:420px;min-height:52px;margin-top:8px}
+ul{padding-left:22px;margin:10px 0}li{margin:7px 0}details{border-top:1px solid var(--linie);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.vorschau{background:var(--licht2);color:#1b1206;text-align:center;font-weight:600;padding:8px 16px;font-size:15px}footer{border-top:1px solid var(--linie);text-align:center;padding:22px 16px;font-size:15px}footer a{margin:0 9px;display:inline-block;padding:6px 0}
+@media(max-width:430px){.stufe{grid-template-columns:58px 1fr auto;gap:10px;padding-right:12px}.stufe svg{width:58px;height:58px}.stufe b{font-size:17px}.preis{font-size:21px}header{min-height:400px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#key{max-width:440px;font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.03em}#key::placeholder{color:#6f7b71}
+</style>
+</head>
+<body>
+<div class="vorschau" id="vorschau" hidden></div>
+<header>
+  <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b27a" stop-opacity="0"/><stop offset=".6" stop-color="#d9b27a" stop-opacity=".38"/><stop offset="1" stop-color="#d9b27a" stop-opacity="0"/></linearGradient>
+      <path id="f" d="M0-96 7-72 3-73 14-50 7-52 20-25 10-28 25 0H3V9H-3V0H-25L-10-28-20-25-7-52-14-50-3-73-7-72Z"/></defs>
+    <path d="M0 290 160 190 290 250 430 150 560 236 700 176 850 256 1010 166 1200 270V440H0Z" fill="#4b5043"/><rect y="220" width="1200" height="120" fill="url(#n)"/>
+    <g fill="#2c352c" id="w1"></g><rect y="290" width="1200" height="100" fill="url(#n)"/><path d="M0 400Q300 366 600 392T1200 384V440H0Z" fill="#0d1210"/><g fill="#0d1210" id="w2"></g>
+  </svg>
+  <div class="leiste"><a href="/" id="heim">SeriousZocking</a><button type="button" id="lang"></button></div>
+  <div class="kopf"><h1>THEN<span>The Healed</span></h1></div>
+</header>
+<main>
+  <p class="ein" id="e1"></p>
+  <p class="ruhig" id="zu" hidden></p>
+  <form id="form" novalidate hidden>
+    <label class="feld" for="key" id="keyL"></label>
+    <input type="text" id="key" placeholder="THEN-XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="keyH">
+    <div class="ruhig" id="keyH"></div>
+    <h2 id="h2"></h2><p id="h2b"></p>
+    <button class="knopf" id="los"></button>
+  </form>
+  <p id="meldung" role="status"></p>
+  <section id="fertig" hidden tabindex="-1"><h2 id="fT"></h2><p id="f1"></p><p><a class="knopf" id="laden" style="text-decoration:none"></a></p><p class="ruhig" id="f2"></p></section>
+  <section id="wissen" hidden><h2 id="h4"></h2><ul id="liste"></ul><details><summary id="dsT"></summary><p id="ds"></p></details></section>
+</main>
+<footer><a id="fa"></a><a id="fd"></a><a id="fi"></a></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), API = 'https://race.seriousspawns.com/then/demo/', Q = new URLSearchParams(location.search), ECHT = /(^|\.)seriousspawns\.com$/.test(location.hostname);
+  const lager = { get(k) { try { return sessionStorage.getItem('thend-' + k); } catch { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem('thend-' + k) : sessionStorage.setItem('thend-' + k, v); } catch {} } };
+  let en = Q.get('lang') ? Q.get('lang') === 'en' : !/^de/i.test(navigator.language || 'de'), stand = 'laden', cfg = {}, arbeitet = false, url = '', letzte = null;
+  const L = {
+    de: { lang: 'English', vorschau: 'Vorschau: Hier wird nichts geprüft und nichts geladen.', laden: 'Einen Moment …', zu: 'Die Demo ist noch nicht fertig. Sobald es losgeht, bekommst du deinen Schlüssel per E-Mail.', nicht: 'Die Seite ist gerade nicht erreichbar. Bitte versuch es später noch einmal.', e1: 'Hier laden Unterstützer die Demo herunter.', keyL: 'Dein Schlüssel', keyH: 'Er steht in der E-Mail, die du von uns bekommen hast.', h2: 'Alter prüfen', h2b: 'THEN ist ab 18. Der Dienst Go.cam prüft dein Alter mit einem Selfie oder deinem Ausweis. Wir bekommen nur die Antwort, ob du alt genug bist.', los: 'Weiter zur Altersprüfung', offen: 'Altersprüfung wird geöffnet …', warten: 'Ergebnis wird bestätigt …',
+      fT: 'Dein Download ist bereit', f1: (v, g) => `Version ${v}, ${g}, für Windows`, knopf: 'Demo herunterladen', f2: 'Der Link gilt 10 Minuten und nur für dich. Bricht der Download ab, kannst du ihn im Browser fortsetzen.', h4: 'So geht es weiter', liste: ['Entpack die ZIP-Datei in einen eigenen Ordner und starte das Spiel', 'Gib beim ersten Start deinen Schlüssel ein. Dafür brauchst du Internet', 'Der Schlüssel gilt für 2 PCs. Nutzt du einen davon 14 Tage nicht, wird sein Platz wieder frei', 'Neue Versionen meldet dir das Spiel beim Start', 'Gib den Schlüssel nicht weiter und zeig ihn nicht im Stream. Taucht er öffentlich auf, sperren wir ihn'],
+      dsT: 'Datenschutz auf dieser Seite', ds: 'Erst wenn du auf „Weiter zur Altersprüfung“ klickst, lädt die Seite den Dienst Go.cam (GSI Développement SarL). Go.cam nutzt dafür deine Kamera und setzt ein Cookie. An uns meldet Go.cam nur, ob die Prüfung bestanden ist und auf welchem Weg. Nach dem Erstellen des Links löschen wir diese Meldung. Zu deinem Schlüssel speichern wir auf unserem Server bei Cloudflare, wie viele Links du geholt hast. Startest du das Spiel, kommt ein Prüfwert deines PCs dazu, aus dem sich die Gerätekennung nicht ablesen lässt, und wann er zuletzt benutzt wurde. Alles Weitere steht in der <a href="/datenschutz.html" target="_blank">Datenschutzerklärung</a>.', fuss: ['AGB', 'Datenschutz', 'Impressum'],
+      fe: { schluessel: 'Diesen Schlüssel kennen wir nicht. Bitte kopiere ihn genau so aus der E-Mail.', gesperrt: 'Dieser Schlüssel ist gesperrt oder wurde ersetzt. Bitte schreib an support@seriousspawns.com.', bald: 'Die Demo ist gerade nicht verfügbar. Bitte versuch es später noch einmal.', links: 'Für heute sind alle Download-Links verbraucht. Morgen geht es weiter.', sitzung: 'Deine Altersprüfung ist abgelaufen. Bitte fang noch einmal an.', alter: 'Dein Alter wurde nicht bestätigt. Bitte versuch es noch einmal.', weg: 'Bitte prüfe dein Alter mit Selfie oder Ausweis. Kreditkarte und E-Mail reichen hier nicht.', zu: 'Altersprüfung geschlossen. Du kannst sie jederzeit neu starten.', gocam: 'Die Altersprüfung lädt nicht. Schalte einen Werbeblocker kurz aus und versuch es noch einmal.', warten: 'Zu viele Versuche. Bitte warte eine Minute.', rest: 'Das hat nicht geklappt. Bitte versuch es noch einmal.' } },
+    en: { lang: 'Deutsch', vorschau: 'Preview: nothing is checked or downloaded here.', laden: 'One moment …', zu: 'The demo is not ready yet. As soon as it is, you will get your key by email.', nicht: 'This page is not available right now. Please try again later.', e1: 'Supporters download the demo here.', keyL: 'Your key', keyH: 'You will find it in the email you received from us.', h2: 'Check your age', h2b: 'THEN is for ages 18 and up. The service Go.cam checks your age with a selfie or your ID. We only receive the answer whether you are old enough.', los: 'Continue to the age check', offen: 'Opening the age check …', warten: 'Confirming the result …',
+      fT: 'Your download is ready', f1: (v, g) => `Version ${v}, ${g}, for Windows`, knopf: 'Download the demo', f2: 'The link works for 10 minutes and is only for you. If the download stops, you can resume it in your browser.', h4: 'What happens next', liste: ['Unzip the file into its own folder and start the game', 'Enter your key when you start it for the first time. You need an internet connection for this', 'The key works on 2 PCs. If you do not use one of them for 14 days, its place becomes free again', 'The game tells you about new versions when it starts', 'Please do not share your key or show it on stream. If it appears in public, we will block it'],
+      dsT: 'Privacy on this page', ds: 'The page only loads the service Go.cam (GSI Développement SarL) once you click “Continue to the age check”. Go.cam uses your camera and sets a cookie. Go.cam only tells us whether the check was passed and by which method. We delete this message once your link has been created. For your key we store on our server at Cloudflare how many links you requested. When you start the game, we add a check value of your PC that does not reveal its device ID, and when it was last used. Everything else is in the <a href="/en/privacy.html" target="_blank">privacy policy</a>.', fuss: ['Terms', 'Privacy', 'Imprint'],
+      fe: { schluessel: 'We do not know this key. Please copy it exactly as shown in the email.', gesperrt: 'This key has been blocked or replaced. Please write to support@seriousspawns.com.', bald: 'The demo is not available right now. Please try again later.', links: 'You have used all download links for today. Please come back tomorrow.', sitzung: 'Your age check has expired. Please start again.', alter: 'Your age was not confirmed. Please try again.', weg: 'Please check your age with a selfie or your ID. Credit card and email are not enough here.', zu: 'Age check closed. You can start it again at any time.', gocam: 'The age check does not load. Turn off your ad blocker for a moment and try again.', warten: 'Too many attempts. Please wait a minute.', rest: 'That did not work. Please try again.' } } };
+  for (const [g, n, y, s0] of [['w1', 34, 342, .75], ['w2', 17, 428, 1.5]]) { let z = g === 'w1' ? 7 : 21; const r = () => (z = (z * 16807) % 2147483647) / 2147483647; $(g).innerHTML = Array.from({ length: n }, (_, i) => `<use href="#f" transform="translate(${(i * 1200 / n + r() * 26).toFixed(0)} ${(y + r() * 16).toFixed(0)}) scale(${(s0 * (.7 + r() * .6)).toFixed(2)})"/>`).join(''); }
+  const T = () => L[en ? 'en' : 'de'], melde = (t, art) => { $('meldung').textContent = t || ''; $('meldung').className = art || ''; letzte = null; }, fehl = g => { melde(T().fe[g] || T().fe.rest, 'fehler'); letzte = g; };
+  const groesse = b => b >= 1e9 ? (b / 1e9).toFixed(1).replace('.', en ? '.' : ',') + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB';
+  function render() {
+    const t = T(); document.documentElement.lang = en ? 'en' : 'de'; $('lang').textContent = t.lang; $('vorschau').hidden = ECHT; $('vorschau').textContent = t.vorschau;
+    $('zu').hidden = stand === 'offen'; $('zu').textContent = t[stand] || ''; $('form').hidden = stand !== 'offen' || !!url; $('wissen').hidden = stand !== 'offen'; $('fertig').hidden = !url;
+    for (const k of ['e1', 'keyL', 'keyH', 'h2', 'h2b', 'los', 'fT', 'f2', 'h4', 'dsT']) $(k).textContent = t[k]; $('ds').innerHTML = t.ds; $('liste').innerHTML = t.liste.map(x => `<li>${x}</li>`).join('');
+    $('laden').textContent = t.knopf; if (url) { $('laden').href = url; $('f1').textContent = t.f1(cfg.version, groesse(cfg.size)); }
+    const w = en ? ['/en/terms.html', '/en/privacy.html', '/en/legal-notice.html'] : ['/agb.html', '/datenschutz.html', '/impressum.html']; ['fa', 'fd', 'fi'].forEach((k, i) => { $(k).href = w[i]; $(k).textContent = t.fuss[i]; }); $('heim').href = en ? '/en/' : '/'; if (letzte) { const g = letzte; fehl(g); }
+  }
+  const demo = { info: { ok: true, bereit: true, version: '0.1.0', size: 1.4e9 }, start: { ok: true, sid: 'demo' }, stand: { ok: true, alter: true }, link: { ok: true, url: '#' } };
+  async function ruf(w, b) { if (!ECHT) { await new Promise(r => setTimeout(r, 400)); return demo[w]; } const r = await fetch(API + w, b ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) } : {}); return r.json(); }
+  const skript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('gocam')); document.body.append(s); });
+  // Go.cam wie in then.html: „success“ im Browser zählt nicht, gültig ist nur die Meldung von Go.cam an unseren Server.
+  async function goCam(sid) {
+    await skript(`https://go.cam/static/js/app/avsHosted.js?p=${encodeURIComponent(cfg.gocam.p)}&key=${encodeURIComponent(cfg.gocam.key)}&language=${en ? 'en' : 'de'}&userId=${sid}`); const A = window.AvsGoCamHosted; if (!A?.event) throw new Error('gocam');
+    return new Promise((ok, no) => {
+      const uhr = setTimeout(() => no(new Error('gocam')), 30000); let auf = false; const zeig = () => { if (auf) return; auf = true; clearTimeout(uhr); if (A.isAlreadyGoCamVerified?.() && !lager.get('neu')) { lager.set('neu', '1'); merken(); A.forceVerification(); return location.reload(); } lager.set('neu', null); melde(''); A.showOverlay(); };
+      A.event.on('resourcesLoaded', zeig); A.event.on('success', () => ok()); A.event.on('error', () => no(new Error('alter'))); A.event.on('closed', () => setTimeout(() => no(new Error('zu')), 1500));
+    });
+  }
+  const merken = () => lager.set('wahl', JSON.stringify([$('key').value, en]));
+  async function los() {
+    if (arbeitet) return; const key = $('key').value.trim(); if (key.replace(/[^a-z0-9]/gi, '').length < 20) { fehl('schluessel'); return $('key').focus(); }
+    if (window.AvsGoCamHosted) { merken(); return location.reload(); }
+    arbeitet = true; $('los').disabled = true; melde(T().offen);
+    try {
+      const s = await ruf('start', { key }); if (!s.ok) throw new Error(s.g); if (ECHT) await goCam(s.sid); melde(T().warten); let r;
+      for (let i = 0; i < 20; i++) { r = await ruf('stand', { sid: s.sid }); if (!r.ok) throw new Error(r.g); if (r.alter) break; if (r.abgelehnt) throw new Error(r.abgelehnt); await new Promise(x => setTimeout(x, 1500)); }
+      if (!r.alter) throw new Error('alter'); const l = await ruf('link', { sid: s.sid, key }); if (!l.ok) throw new Error(l.g); url = l.url; melde(''); render(); $('fertig').focus();
+    } catch (e) { fehl(e.message); } finally { arbeitet = false; $('los').disabled = false; }
+  }
+  $('lang').onclick = () => { en = !en; render(); }; $('form').onsubmit = e => { e.preventDefault(); los(); };
+  try { const w = JSON.parse(lager.get('wahl') || 'null'); if (w) { $('key').value = w[0]; en = w[1]; } lager.set('wahl', null); } catch {}
+  render(); ruf('info').then(c => { cfg = c; stand = c.bereit ? 'offen' : c.ok ? 'zu' : 'nicht'; render(); }).catch(() => { stand = 'nicht'; render(); });
+})();
+</script>
+</body>
+</html>
