@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verträge hier kündigen – SeriousSpawns</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png">
+<!-- ⚖ Kündigungsbutton (§ 312k BGB, 2027-01-02, by SeriousZocking): ohne Anmeldung, nur die erlaubten Angaben, Knopf heißt genau „jetzt kündigen“. Server: race-relay/pay.js /pay/kuendigung -->
+<style>
+:root{--bg:#0b0b10;--card:#15151d;--line:#262634;--text:#ececf3;--mute:#9a9aab;--red:#b3121f;--red2:#8b0f1a;--cyan:#25f4ee;--ok:#7dffb8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#3a0a12 0%,var(--bg) 60%);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+.w{max-width:620px;margin:0 auto;padding:28px 18px 60px}a{color:var(--cyan)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.logo{font:800 22px "Segoe UI",system-ui;letter-spacing:.3px;color:#fff;text-decoration:none}.logo span{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 18px}
+label.f{display:block;font-weight:600;margin:16px 0 4px}label.f small{display:block;font-weight:400;color:var(--mute)}
+input,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#0f0f16;color:var(--text);font-family:inherit;font-size:16px;line-height:1.4}textarea{min-height:90px;resize:vertical;font-family:inherit}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn{display:block;width:100%;margin-top:20px;padding:14px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 17px "Segoe UI",system-ui,sans-serif;cursor:pointer}.btn:disabled{opacity:.5;cursor:default}
+.hint{font-size:14px;color:var(--mute);margin-top:14px}.err{background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.4);border-radius:12px;padding:12px;margin-top:14px}.foot{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}
+dl{margin:14px 0}dt{color:var(--mute);font-size:14px}dd{margin:0 0 10px;white-space:pre-wrap;word-break:break-word}
+select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#0f0f16;color:var(--text);font-family:inherit;font-size:16px;line-height:1.4}select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;padding:0;margin-bottom:4px}label.r{display:flex;gap:10px;align-items:flex-start;margin:6px 0}label.r input{width:18px;height:18px;margin-top:4px;accent-color:var(--red);flex:none}input[type=date]{max-width:220px;color-scheme:dark}
+.btn.ghost{background:transparent;border:1px solid var(--line);font-size:15px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><a class="logo" href="/" id="home">Serious<span>Spawns</span></a><a href="#" id="lang" style="font-size:14px">English</a></div>
+  <form class="card" id="form" novalidate>
+    <h1 id="t"></h1><p class="sub" id="st"></p>
+    <label class="f" for="name" id="ln"></label><input id="name" autocomplete="name" maxlength="120">
+    <label class="f" for="email"><span id="le"></span><small id="les"></small></label><input id="email" type="email" autocomplete="email" maxlength="120">
+    <label class="f" for="abo" id="la"></label><select id="abo"><option value=""></option><option>TikTok Bundle (SeriousSpawns Pro)</option><option>Twitch Bundle</option><option>TikTok + Twitch Bundle</option><option>Gamer Bundle</option><option value="anderer" id="oa"></option></select>
+    <label class="f" for="kennung"><span id="lk"></span><small id="lks"></small></label><input id="kennung" autocomplete="off" spellcheck="false" maxlength="120">
+    <fieldset><legend id="lart"></legend><label class="r"><input type="radio" name="art" value="ordentlich" checked><span id="a1"></span></label><label class="r"><input type="radio" name="art" value="ausserordentlich" id="ra"><span id="a2"></span></label></fieldset>
+    <div id="gbox" hidden><label class="f" for="grund" id="lg"></label><textarea id="grund" maxlength="600"></textarea></div>
+    <fieldset><legend id="lz"></legend><label class="r"><input type="radio" name="zeit" value="frueh" checked><span id="z1"></span></label><label class="r"><input type="radio" name="zeit" value="tag" id="rz"><span id="z2"></span></label></fieldset>
+    <input type="date" id="zum" aria-labelledby="z2" hidden>
+    <button class="btn" id="ok" type="submit"></button>
+    <div id="msg" role="alert"></div>
+    <p class="hint" id="h"></p>
+  </form>
+  <div class="card" id="fertig" role="status" hidden><h1 id="ft"></h1><p id="fw" style="font-weight:600"></p><p id="fst"></p><dl id="fd"></dl><button class="btn ghost" type="button" id="sp"></button></div>
+  <p class="foot"><a id="lwid"></a> · <a id="lagb"></a> · <a id="ldat"></a> · <a id="limp"></a></p>
+</div>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+  let en = Q.get('lang') === 'en' || (!Q.get('lang') && !/^de/i.test(navigator.language || 'de')), fertig = null, fehler = '';
+  const MAIL = 'support@seriousspawns.com', L = {
+    de: { t: 'Verträge hier kündigen', st: 'Hier kannst du dein SeriousSpawns-Abo kündigen, egal ob du über PayPal oder Polar gekauft hast.', ln: 'Dein Name', le: 'Deine E-Mail-Adresse', les: 'Am besten die vom Kauf. Dorthin schicken wir sofort die Bestätigung.', la: 'Welchen Vertrag möchtest du kündigen?', oa: 'Anderer Vertrag', lk: 'Lizenzschlüssel oder Rechnungsnummer', lks: 'Freiwillig. Mit dem Lizenzschlüssel (SSPP-…) wird ein PayPal-Abo sofort gekündigt.',
+      lart: 'Art der Kündigung', a1: 'Ordentliche Kündigung', a2: 'Außerordentliche Kündigung aus wichtigem Grund', lg: 'Grund der außerordentlichen Kündigung', lz: 'Wann soll der Vertrag enden?', z1: 'Zum frühestmöglichen Zeitpunkt', z2: 'Zu einem bestimmten Datum', ok: 'jetzt kündigen', warte: 'Wird gesendet …', h: 'Bei einer ordentlichen Kündigung läuft dein Abo bis zum Ende des schon bezahlten Zeitraums weiter. Danach bleibt dir die Free-Version.',
+      ft: 'Deine Kündigung ist eingegangen', fst: e => 'Die Bestätigung geht an ' + e + '. Kommt sie nicht an, sieh im Spam-Ordner nach oder schreib an ' + MAIL + '.', d: ['Vorgangsnummer', 'Eingegangen am', 'Name', 'Vertrag', 'Art', 'Kündigung zum', 'Grund'], frueh: 'frühestmöglichen Zeitpunkt', sp: 'Kündigung speichern', datei: 'Kuendigung',
+      feld: 'Bitte gib Namen, E-Mail-Adresse und Vertrag an.', gfeld: 'Bitte gib den Grund der außerordentlichen Kündigung an.', zfeld: 'Bitte wähle ein Datum ab heute.', viel: 'Von deinem Anschluss kamen heute schon viele Anfragen. Schick deine Kündigung bitte per E-Mail an ' + MAIL + '.', netz: 'Das hat nicht geklappt, deine Kündigung ist noch nicht eingegangen. Versuch es noch einmal oder schick sie per E-Mail an ' + MAIL + '.', wid: 'Vertrag widerrufen', agb: 'AGB', dat: 'Datenschutz', imp: 'Impressum', lang: 'English' },
+    en: { t: 'Cancel contracts here', st: 'Here you can cancel your SeriousSpawns subscription, no matter whether you bought it via PayPal or Polar.', ln: 'Your name', le: 'Your email address', les: 'Ideally the one you used to buy. We send the confirmation there immediately.', la: 'Which contract do you want to cancel?', oa: 'Another contract', lk: 'Licence key or invoice number', lks: 'Optional. With the licence key (SSPP-…), a PayPal subscription is cancelled immediately.',
+      lart: 'Type of cancellation', a1: 'Ordinary cancellation', a2: 'Extraordinary cancellation for cause', lg: 'Reason for the extraordinary cancellation', lz: 'When should the contract end?', z1: 'At the earliest possible date', z2: 'On a specific date', ok: 'cancel now', warte: 'Sending …', h: 'With an ordinary cancellation, your subscription continues until the end of the period you have already paid for. After that you keep the free version.',
+      ft: 'We have received your cancellation', fst: e => 'The confirmation is on its way to ' + e + '. If it does not arrive, check your spam folder or write to ' + MAIL + '.', d: ['Reference', 'Received on', 'Name', 'Contract', 'Type', 'Cancel as of', 'Reason'], frueh: 'earliest possible date', sp: 'Save cancellation', datei: 'Cancellation',
+      feld: 'Please enter your name, email address and contract.', gfeld: 'Please enter the reason for the extraordinary cancellation.', zfeld: 'Please choose a date from today onwards.', viel: 'There have been many requests from your connection today. Please send your cancellation by email to ' + MAIL + '.', netz: 'That did not work, your cancellation has not been received yet. Please try again or send it by email to ' + MAIL + '.', wid: 'Withdraw from contract', agb: 'Terms', dat: 'Privacy', imp: 'Legal notice', lang: 'Deutsch' } };
+  const T = () => L[en ? 'en' : 'de'], tag = d => new Date(d + 'T12:00:00').toLocaleDateString(en ? 'en-GB' : 'de-DE', { dateStyle: 'long' });
+  const zeilen = () => { const t = T(), f = fertig, w = [f.nr, new Date(f.zeit).toLocaleString(en ? 'en-GB' : 'de-DE', { dateStyle: 'long', timeStyle: 'medium' }), f.name, f.abo, f.art === 'ordentlich' ? t.a1 : t.a2, f.zum ? tag(f.zum) : t.frueh, f.grund]; return t.d.map((x, i) => [x, w[i]]).filter(x => x[1]); };
+  function render() {
+    const t = T(); document.documentElement.lang = en ? 'en' : 'de'; document.title = t.t + ' – SeriousSpawns';
+    for (const k of ['t', 'st', 'ln', 'le', 'les', 'la', 'oa', 'lk', 'lks', 'lart', 'a1', 'a2', 'lg', 'lz', 'z1', 'z2', 'ok', 'h', 'ft', 'sp', 'lang']) $(k).textContent = t[k];
+    $('gbox').hidden = !$('ra').checked; $('zum').hidden = !$('rz').checked; const jetzt = new Date(); $('zum').min = new Date(jetzt - jetzt.getTimezoneOffset() * 60e3).toISOString().slice(0, 10);
+    $('home').href = en ? '/en/' : '/'; $('lwid').textContent = t.wid; $('lwid').href = '/widerruf.html?lang=' + (en ? 'en' : 'de'); $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp;
+    $('lagb').href = en ? '/en/terms.html' : '/agb.html'; $('ldat').href = en ? '/en/privacy.html' : '/datenschutz.html'; $('limp').href = en ? '/en/legal-notice.html' : '/impressum.html';
+    $('msg').className = fehler ? 'err' : ''; $('msg').textContent = fehler ? t[fehler] : ''; $('form').hidden = !!fertig; $('fertig').hidden = !fertig;
+    if (fertig) { $('fw').textContent = fertig.text; $('fst').textContent = t.fst(fertig.email); $('fd').replaceChildren(...zeilen().flatMap(([x, y]) => { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = x; b.textContent = y; return [a, b]; })); }
+  }
+  document.querySelectorAll('input[type=radio]').forEach(r => { r.onchange = render; });
+  $('lang').onclick = e => { e.preventDefault(); en = !en; render(); };
+  $('sp').onclick = () => { const t = T(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t.ft + ' – SeriousSpawns\r\n\r\n' + fertig.text + '\r\n\r\n' + zeilen().map(x => x.join(': ')).join('\r\n') + '\r\n'], { type: 'text/plain;charset=utf-8' })); a.download = t.datei + '-' + fertig.nr + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  $('form').onsubmit = async e => {
+    e.preventDefault(); const s = $('abo'), d = { name: $('name').value.trim(), email: $('email').value.trim(), abo: s.value && s.selectedOptions[0].textContent, kennung: $('kennung').value.trim(), art: $('ra').checked ? 'ausserordentlich' : 'ordentlich', grund: $('ra').checked ? $('grund').value.trim() : '', zum: $('rz').checked ? $('zum').value : '' };
+    fehler = !d.name || !d.abo || !d.email || !$('email').checkValidity() ? 'feld' : $('ra').checked && !d.grund ? 'gfeld' : $('rz').checked && (!d.zum || d.zum < $('zum').min) ? 'zfeld' : ''; render(); if (fehler) return;
+    $('ok').disabled = true; $('ok').textContent = T().warte;
+    try { const r = await fetch('https://race.seriousspawns.com/pay/kuendigung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...d, lang: en ? 'en' : 'de' }) }), j = await r.json(); if (j.ok) fertig = { ...d, nr: j.nr, zeit: j.zeit, text: j.text }; else fehler = j.error === 'daten' ? 'feld' : r.status === 429 ? 'viel' : 'netz'; } catch { fehler = 'netz'; }
+    $('ok').disabled = false; render(); if (fertig) scrollTo(0, 0);
+  };
+  render();
+})();
+</script>
+</body>
+</html>
