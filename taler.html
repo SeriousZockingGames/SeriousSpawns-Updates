@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zock-Taler aufladen – SeriousSpawns</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/favicon.png">
+<!-- 💰 Ladeseite für Zock-Taler (2027-01-02, by SeriousZocking): Das Programm öffnet sie mit ?n=500&lang=de#t=<Ausweis>. Der Ausweis gilt 2 Stunden und kann nur Guthaben aufladen, nie ausgeben. -->
+<style>
+:root{--bg:#0b0b10;--card:#15151d;--line:#262634;--text:#ececf3;--mute:#9a9aab;--red:#b3121f;--red2:#8b0f1a;--cyan:#25f4ee;--ok:#7dffb8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#3a0a12 0%,var(--bg) 60%);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+.w{max-width:620px;margin:0 auto;padding:28px 18px 60px}a{color:var(--cyan)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.logo{font:800 22px "Segoe UI",system-ui;letter-spacing:.3px;color:#fff;text-decoration:none}.logo span{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 18px}
+.price{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}.price b{font-size:34px}.price span{color:var(--mute)}
+.per{display:flex;gap:8px;margin:12px 0 18px}.per button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0f0f16;color:var(--text);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}.per button.on{border-color:var(--red);background:rgba(179,18,31,.18)}
+ul{margin:8px 0 16px;padding-left:20px;color:#d7d7e2}li{margin:3px 0}
+label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcfdc;margin:10px 0}label.ok input{margin-top:4px;width:18px;height:18px;accent-color:var(--red)}
+#pp{margin-top:16px;min-height:50px;transition:opacity .2s}#pp.off{opacity:.35;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin-top:12px}.err{background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.4);border-radius:12px;padding:12px;margin-top:14px}
+.key{font:17px/1.4 Consolas,monospace;background:#0b0b10;border:1px solid var(--red);border-radius:12px;padding:14px;color:var(--ok);word-break:break-all;margin:10px 0}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 15px inherit;cursor:pointer;text-decoration:none}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;padding-left:34px;position:relative;margin:8px 0}.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--red2);color:#fff;font:700 13px/24px inherit;text-align:center}
+.code{display:flex;gap:8px;margin:6px 0 4px}.code input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0f0f16;color:var(--text);font:600 15px inherit;text-transform:uppercase;letter-spacing:.04em}.code input::placeholder{text-transform:none;letter-spacing:0;font-weight:400;color:var(--mute)}.code .btn{padding:10px 16px}
+#codeMsg{font-size:14px;min-height:0;margin:2px 0 8px}#codeMsg.ok{color:var(--ok)}#codeMsg.bad{color:#ff8f8f}.price s{color:var(--mute);font-size:20px;font-weight:600}.rab{display:inline-block;background:rgba(125,255,184,.12);border:1px solid rgba(125,255,184,.4);color:var(--ok);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+.foot{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}
+.art{display:flex;gap:18px;align-items:center}.art img{width:190px;height:190px;border-radius:14px;border:1px solid var(--line);object-fit:cover;background:#0b0b10}@media(max-width:480px){.art{flex-direction:column;align-items:flex-start}.art img{width:100%;height:auto;aspect-ratio:1}}
+.oder{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:16px 0}.oder:before,.oder:after{content:"";flex:1;height:1px;background:var(--line)}
+#polar{display:block;text-align:center}.alle{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:18px}.alle a{display:block;text-align:center;font-size:12px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:6px}.alle a.on{border-color:var(--red);color:var(--text)}.alle img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px}
+#pakete{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}#pakete button{padding:14px 8px;border-radius:14px;border:1px solid var(--line);background:#0f0f16;color:var(--text);font-family:inherit;font-weight:700;font-size:20px;cursor:pointer}#pakete button small{display:block;font-size:14px;font-weight:500;color:var(--mute)}#pakete button[aria-pressed=true]{border-color:#ffd24a;background:rgba(255,210,74,.12)}#pakete button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><a class="logo" href="/" id="home">Serious<span>Spawns</span></a><a href="#" id="lang" style="font-size:14px">English</a></div>
+  <div class="card" id="kauf">
+    <h1 id="t"></h1><p class="sub" id="st"></p>
+    <div id="kasse" hidden>
+      <div id="pakete"></div>
+      <ul id="liste"></ul>
+      <label class="ok"><input type="checkbox" id="c1"><span id="c1t"></span></label>
+      <label class="ok"><input type="checkbox" id="c2"><span id="c2t"></span></label>
+      <div id="pp" class="off"></div>
+      <p class="hint" id="h"></p>
+    </div>
+    <div id="msg" role="status"></div>
+  </div>
+  <div class="card" id="fertig" hidden><h1 id="ft"></h1><p id="fst"></p><p class="hint" id="fh"></p></div>
+  <p class="foot"><a href="/agb.html" id="lagb"></a> · <a href="/datenschutz.html" id="ldat"></a> · <a href="/impressum.html" id="limp"></a></p>
+</div>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id), API = 'https://race.seriousspawns.com/', T0 = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+  let en = Q.get('lang') === 'en' || (!Q.get('lang') && !/^de/i.test(navigator.language || 'de')), n = Math.round(+Q.get('n')) || 500, konto = '', stand = 'laden', bezahlt = false, clientId = '';
+  if (!(n >= 99 && n <= 5000)) n = 500; const wahl = [...new Set([n, 200, 500, 1000, 2000])].sort((a, b) => a - b);
+  const L = {
+    de: { t: 'Zock-Taler aufladen', st: k => `Für dein Konto ${k}`, liste: ['1 Zock-Taler = 1 Cent, kein Aufpreis', 'Gelten im SeriousSpawns-Shop für deinen Zockling', 'Das Guthaben ist sofort auf deinem Konto'],
+      c1: 'Ich habe die <a href="/agb.html" target="_blank">AGB</a> und die <a href="/datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen. Noch nicht ausgegebene Taler kann ich 14 Tage lang zurückgeben (<a href="/agb.html#widerruf" target="_blank">Widerrufsbelehrung</a>).', c2: 'Ich bin mindestens 18 Jahre alt oder meine Eltern sind mit dem Kauf einverstanden.',
+      h: 'Verkäufer: SeriousZocking (Kleinunternehmer, keine USt. nach § 19 UStG). Die Rechnung kommt per E-Mail.', laden: 'Einen Moment …', link: 'Dieser Link ist abgelaufen. Klick im Programm unter „Shop“ noch einmal auf „Aufladen“.', nicht: 'PayPal ist gerade nicht erreichbar. Bitte versuch es später noch einmal.', pruef: 'Zahlung bestätigt, dein Guthaben wird aufgeladen …',
+      ft: 'Danke! 🎉', fst: x => `${x} Zock-Taler sind auf deinem Konto. Du kannst dieses Fenster schließen und im Programm weitermachen.`, fh: e => `Die Rechnung schicken wir dir per E-Mail${e ? ' an ' + e : ''}.`, fehler: 'Etwas ist schiefgelaufen. Wenn PayPal abgebucht hat, kommt dein Guthaben in wenigen Minuten von selbst. Sonst schreib an support@seriousspawns.com.', abbruch: 'Zahlung abgebrochen, es wurde nichts abgebucht.', agb: 'AGB', dat: 'Datenschutz', imp: 'Impressum', lang: 'English' },
+    en: { t: 'Top up Zock Taler', st: k => `For your account ${k}`, liste: ['1 Zock Taler = 1 cent, no extra charge', 'Use them in the SeriousSpawns shop for your Zockling', 'The balance is on your account immediately'],
+      c1: 'I have read the <a href="/en/terms.html" target="_blank">terms</a> and the <a href="/en/privacy.html" target="_blank">privacy policy</a>. I can return Taler I have not spent within 14 days (<a href="/en/terms.html#withdrawal" target="_blank">withdrawal policy</a>).', c2: 'I am at least 18 years old, or my parents agree to this purchase.',
+      h: 'Seller: SeriousZocking (German small business, no VAT under § 19 UStG). The invoice arrives by email.', laden: 'One moment …', link: 'This link has expired. Click “Top up” again in the program under “Shop”.', nicht: 'PayPal is not available right now. Please try again later.', pruef: 'Payment confirmed, topping up your balance …',
+      ft: 'Thank you! 🎉', fst: x => `${x} Zock Taler are on your account. You can close this window and carry on in the program.`, fh: e => `We will send the invoice by email${e ? ' to ' + e : ''}.`, fehler: 'Something went wrong. If PayPal charged you, your balance will arrive automatically within a few minutes. Otherwise write to support@seriousspawns.com.', abbruch: 'Payment cancelled, nothing was charged.', agb: 'Terms', dat: 'Privacy', imp: 'Imprint', lang: 'Deutsch' } };
+  const T = () => L[en ? 'en' : 'de'], fmt = c => en ? '€' + (c / 100).toFixed(2) : (c / 100).toFixed(2).replace('.', ',') + ' €';
+  const msg = (h, err) => { $('msg').replaceChildren(); if (h) { const d = document.createElement('div'); d.className = err ? 'err' : 'hint'; d.textContent = h; $('msg').append(d); } };
+  const freigabe = () => $('pp').classList.toggle('off', bezahlt || !($('c1').checked && $('c2').checked));
+  function render() {
+    const t = T(); document.documentElement.lang = en ? 'en' : 'de'; document.title = t.t + ' – SeriousSpawns'; $('t').textContent = t.t; $('st').textContent = konto ? t.st(konto) : ''; $('kasse').hidden = stand !== 'ok';
+    $('pakete').replaceChildren(...wahl.map(x => { const b = document.createElement('button'), s = document.createElement('small'); b.type = 'button'; b.setAttribute('aria-pressed', x === n); s.textContent = fmt(x); b.append(String(x), s); b.onclick = () => { if (!bezahlt) { n = x; render(); } }; return b; }));
+    $('liste').replaceChildren(...t.liste.map(x => { const l = document.createElement('li'); l.textContent = x; return l; })); $('c1t').innerHTML = t.c1; $('c2t').textContent = t.c2; $('h').textContent = t.h; $('ft').textContent = t.ft;
+    $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/'; $('lagb').href = en ? '/en/terms.html' : '/agb.html'; $('ldat').href = en ? '/en/privacy.html' : '/datenschutz.html';
+    if (!bezahlt) { if (stand === 'laden') msg(t.laden); else if (stand !== 'ok') msg(t[stand], true); } freigabe();
+  }
+  $('c1').onchange = $('c2').onchange = freigabe; $('lang').onclick = e => { e.preventDefault(); en = !en; render(); };
+  const post = (w, b) => fetch(API + w, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
+  async function holen(id) {
+    bezahlt = true; freigabe(); msg(T().pruef);
+    for (let i = 0; i < 4; i++) {
+      try { const j = await (await post('pay/artikel/capture', { orderID: id, zustimmung: { agb: $('c1').checked, widerruf: false, sprache: en ? 'en' : 'de' } })).json(); if (j.ok && j.taler) { $('kauf').hidden = true; $('fertig').hidden = false; $('fst').textContent = T().fst(j.taler); $('fh').textContent = T().fh(j.email); scrollTo(0, 0); return; } } catch {}
+      await new Promise(r => setTimeout(r, 3000));
+    }
+    msg(T().fehler + ' (' + id + ')', true);
+  }
+  render();
+  (async () => {
+    try {
+      const z = await (await post('taler/ziel', { t: T0 })).json(); if (!z.ok) { stand = 'link'; return render(); } konto = z.konto;
+      const c = await (await fetch(API + 'pay/config')).json(); if (!c.ready || !c.clientId) throw 0;
+      await new Promise((ok, no) => { const s = document.createElement('script'); s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(c.clientId)}&intent=capture&currency=EUR&components=buttons&disable-funding=sepa`; s.onload = ok; s.onerror = no; document.head.append(s); });
+      stand = 'ok'; msg(''); render();
+      paypal.Buttons({ style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'buynow' },
+        createOrder: () => post('pay/artikel/create', { item: 'taler.' + n, t: T0, lang: en ? 'en' : 'de' }).then(async r => { const j = await r.json(); if (!j.ok) { if (r.status === 403) { stand = 'link'; render(); } throw new Error(j.error || 'create'); } return j.id; }),
+        onApprove: d => holen(d.orderID), onCancel: () => msg(T().abbruch), onError: () => { if (!bezahlt && stand === 'ok') msg(T().fehler, true); } }).render('#pp');
+    } catch { stand = 'nicht'; render(); }
+  })();
+})();
+</script>
+</body>
+</html>
