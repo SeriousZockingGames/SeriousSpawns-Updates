@@ -54,7 +54,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
     <ol class="steps" id="fsteps"></ol>
     <p class="hint" id="fh"></p>
   </div>
-  <p class="foot"><a href="/agb.html" id="lagb"></a> · <a href="/datenschutz.html" id="ldat"></a> · <a href="/impressum.html" id="limp"></a></p>
+  <p class="foot"><a href="/kuendigen.html" id="lkue"></a> · <a href="/widerruf.html" id="lwid"></a> · <a href="/agb.html" id="lagb"></a> · <a href="/datenschutz.html" id="ldat"></a> · <a href="/impressum.html" id="limp"></a></p>
 </div>
 <script>
 (() => {
@@ -108,7 +108,7 @@ label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfcf
     $('code').placeholder = t.codePh; $('codeBtn').textContent = RAB ? t.codeWeg : t.codeBtn; $('code').readOnly = !!RAB;
     if (RAB) { $('codeMsg').className = 'ok'; $('codeMsg').innerHTML = `<span class="rab">−${RAB.prozent} %</span> ` + (RAB.deal ? t.codeDeal(RAB.name, p ? fmt(p) : '') : t.codeOk(RAB.name, RAB.prozent).replace(/^✓ /, '')); }
     $('c1t').innerHTML = t.c1; $('c2t').innerHTML = t.c2; $('h').textContent = t.h;
-    $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/';
+    $('lkue').textContent = en ? 'Cancel contracts here' : 'Verträge hier kündigen'; $('lkue').href = '/kuendigen.html?lang=' + (en ? 'en' : 'de'); $('lwid').textContent = en ? 'Withdraw from contract' : 'Vertrag widerrufen'; $('lwid').href = '/widerruf.html?lang=' + (en ? 'en' : 'de'); $('lagb').textContent = t.agb; $('ldat').textContent = t.dat; $('limp').textContent = t.imp; $('lang').textContent = t.lang; $('home').href = en ? '/en/' : '/';
     $('copy').textContent = t.copy; $('ft').textContent = t.ft; $('fst').textContent = t.fst; $('fsteps').innerHTML = t.fsteps.map(x => `<li>${x}</li>`).join('');
     freigabe();
   }
